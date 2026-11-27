@@ -63,6 +63,30 @@ export function StartPractice({
 
         <li>
           <Link
+            href="/typing"
+            className="group inline-flex items-center gap-2.5 rounded-[9px] bg-surface-alt px-3.5 py-2.5 text-[13px] font-bold text-ink transition hover:bg-ink hover:text-white"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+              className="flex-none text-brand-blue transition group-hover:text-white"
+            >
+              <rect x="2.5" y="6" width="19" height="12" rx="2" />
+              <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6.5 14h11" />
+            </svg>
+            Typing
+          </Link>
+        </li>
+
+        <li>
+          <Link
             href="/tests?skill=full"
             className={cn(
               "group inline-flex items-center gap-2.5 rounded-[9px] px-3.5 py-2.5 text-[13px] font-bold transition",

@@ -14,7 +14,7 @@ import {
 import type { SpeedConfig } from "@/lib/typing/engine";
 import type { TypingState } from "@/lib/typing/types";
 
-export const VIEWS = ["bosh", "reja", "dars", "mashq", "natija", "hisobot", "qollanma", "tekshir"] as const;
+export const VIEWS = ["home", "plan", "lesson", "practice", "results", "report", "guide", "check"] as const;
 export type View = (typeof VIEWS)[number];
 
 export type SaveStatus = "idle" | "saving" | "saved" | "error";
@@ -56,8 +56,8 @@ export function useTyping(): Store {
 
 function viewFromHash(isAdmin: boolean): View {
   const h = window.location.hash.replace("#", "") as View;
-  if (!VIEWS.includes(h)) return "bosh";
-  if (h === "tekshir" && !isAdmin) return "bosh";
+  if (!VIEWS.includes(h)) return "home";
+  if (h === "check" && !isAdmin) return "home";
   return h;
 }
 
@@ -87,7 +87,7 @@ export function TypingStore({
 }) {
   const [S, setS] = useState<TypingState>(initial);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
-  const [view, setView] = useState<View>("bosh");
+  const [view, setView] = useState<View>("home");
   const [cur, setCur] = useState(initialDay);
   const [repDay, setRepDay] = useState<number | null>(null);
   const [speed, setSpeed] = useState<SpeedConfig>({ dur: 60, set: "common", punct: false, nums: false });

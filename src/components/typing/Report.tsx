@@ -43,7 +43,7 @@ export function ReportView() {
         const data = (await response.json()) as Signed;
         if (live) setSigned(data);
       } catch {
-        if (live) setError("Hisobot kodini olib bo'lmadi. Sahifani yangilab, qayta urinib ko'ring.");
+        if (live) setError("We couldn't get the check code. Refresh the page and try again.");
       }
     })();
     return () => {
@@ -69,7 +69,7 @@ export function ReportView() {
   }, [ready, day, signed, S]);
 
   const fileName = () =>
-    `typing-pro-${(day ?? 0) + 1}-kun-${(signed?.name ?? "oquvchi")
+    `typing-mastery-day-${(day ?? 0) + 1}-${(signed?.name ?? "oquvchi")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "") || "oquvchi"}.png`;
@@ -92,19 +92,19 @@ export function ReportView() {
     canvasRef.current?.toBlob((blob) => {
       if (!blob) return;
       const file = new File([blob], fileName(), { type: "image/png" });
-      navigator.share({ files: [file], title: "Typing Pro hisobot" }).catch(() => {});
+      navigator.share({ files: [file], title: "Typing Mastery report" }).catch(() => {});
     }, "image/png");
 
   return (
     <>
       <div className="dnt-pagehead">
         <div>
-          <h1>Kunlik hisobot</h1>
-          <p className="dnt-muted">Darsni tugatgach, shu kartani rasm qilib o&apos;qituvchingizga yuboring.</p>
+          <h1>Daily report</h1>
+          <p className="dnt-muted">When you finish a lesson, send this card to your teacher as a picture.</p>
         </div>
         <div className="dnt-row">
           <label className="dnt-small dnt-muted" htmlFor="dnt-rep">
-            Kun:
+            Day:
           </label>
           <select
             id="dnt-rep"
@@ -115,7 +115,7 @@ export function ReportView() {
           >
             {list.map((i) => (
               <option key={i} value={i}>
-                {i + 1}-kun · {PROGRAM[i].title}
+                Day {i + 1} · {PROGRAM[i].title}
               </option>
             ))}
           </select>
@@ -124,38 +124,38 @@ export function ReportView() {
 
       <div className="dnt-report-wrap">
         <div className="dnt-report-canvas">
-          <canvas ref={canvasRef} width={1080} height={1350} aria-label="Kunlik hisobot kartasi" />
+          <canvas ref={canvasRef} width={1080} height={1350} aria-label="Daily report card" />
           {!list.length && (
             <div className="dnt-report-empty">
-              Hali birorta kun bajarilmagan. Birinchi darsni tugatganingizdan keyin hisobot kartasi shu yerda paydo
-              bo&apos;ladi.
+              You haven&apos;t finished a lesson yet. Your report card will appear here after your first
+              lesson.
             </div>
           )}
           {list.length > 0 && !ready && (
-            <div className="dnt-report-empty">{error ?? "Hisobot tayyorlanmoqda…"}</div>
+            <div className="dnt-report-empty">{error ?? "Preparing your report…"}</div>
           )}
         </div>
         <div className="dnt-report-side">
           <button className="dnt-btn dnt-btn-pri" type="button" disabled={!ready} onClick={download}>
-            Rasm sifatida yuklab olish (PNG)
+            Download as a picture (PNG)
           </button>
           {canShare && (
             <button className="dnt-btn" type="button" disabled={!ready} onClick={share}>
-              Telegram orqali ulashish
+              Share (Telegram)
             </button>
           )}
           <div className="dnt-card dnt-flat">
-            <h3>Qanday yuboriladi</h3>
+            <h3>How to send it</h3>
             <ol className="dnt-ol" style={{ marginTop: 10 }}>
-              <li>&quot;Rasm sifatida yuklab olish&quot; tugmasini bosing.</li>
-              <li>Yuklangan rasmni Telegram&apos;da o&apos;qituvchingizga yuboring.</li>
+              <li>Click &quot;Download as a picture&quot;.</li>
+              <li>Send the picture to your teacher on Telegram.</li>
               <li>
-                Yoki shu kartani screenshot qiling: Windows&apos;da <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.
+                Or take a screenshot of the card. On Windows, press <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.
               </li>
             </ol>
             <p className="dnt-small dnt-muted" style={{ marginTop: 10 }}>
-              Kartadagi tekshiruv kodi natija haqiqiy ekanini tasdiqlaydi. Kartadagi raqamlarni o&apos;zgartirsangiz,
-              kod mos kelmay qoladi.
+              The check code on the card proves the result is real. If anyone changes a number on the card, the
+              code will no longer match.
             </p>
           </div>
         </div>
@@ -221,7 +221,7 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   const bw = ctx.measureText(`${brand} `).width;
   ctx.font = `500 40px ${SANS}`;
   ctx.fillStyle = MUT;
-  ctx.fillText("Typing Pro", X + bw, 112);
+  ctx.fillText("Typing Mastery", X + bw, 112);
   ctx.textAlign = "right";
   ctx.font = `700 28px ${MONO}`;
   ctx.fillStyle = INK;
@@ -235,10 +235,10 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   ctx.textAlign = "left";
   ctx.fillStyle = ACC;
   ctx.font = `700 24px ${SANS}`;
-  ctx.fillText("KUNLIK HISOBOT", X, 236);
+  ctx.fillText("DAILY REPORT", X, 236);
   ctx.fillStyle = INK;
   ctx.font = `700 128px ${SANS}`;
-  const big = `${i + 1}-kun`;
+  const big = `Day ${i + 1}`;
   ctx.fillText(big, X - 4, 362);
   const bigW = ctx.measureText(big).width;
   ctx.fillStyle = "#a6adbb";
@@ -246,7 +246,7 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   ctx.fillText(`/ ${TOTAL_DAYS}`, X + bigW + 18, 362);
   ctx.fillStyle = MUT;
   ctx.font = `600 30px ${SANS}`;
-  ctx.fillText(`${w + 1}-hafta · ${WEEKS[w].name}`, X, 422);
+  ctx.fillText(`Week ${w + 1} · ${WEEKS[w].name}`, X, 422);
   ctx.fillStyle = INK;
   fitText(ctx, p.title, "700", 40, SANS, R - X);
   ctx.fillText(p.title, X, 476);
@@ -256,7 +256,7 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   ctx.fill();
   ctx.fillStyle = MUT;
   ctx.font = `700 20px ${SANS}`;
-  ctx.fillText("O'QUVCHI", X + 32, 566);
+  ctx.fillText("STUDENT", X + 32, 566);
   ctx.fillStyle = INK;
   fitText(ctx, signed.name, "700", 50, SANS, R - X - 64);
   ctx.fillText(signed.name, X + 32, 624);
@@ -265,18 +265,18 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   if (p.t === "free") {
     const pr = PROMPTS[p.prompt ?? ""];
     stats = [
-      ["Yozilgan so'zlar", String(signed.value), "so'z"],
-      ["Talab", `${pr.words}+`, "so'z"],
-      ["Sarflangan vaqt", fmtDur(st?.wms || st?.ms || 0), "daq"],
-      ["Yozish tezligi", String(st?.rate ?? 0), "so'z/daq"],
+      ["Words written", String(signed.value), "words"],
+      ["Required", `${pr.words}+`, "words"],
+      ["Time used", fmtDur(st?.wms || st?.ms || 0), "min"],
+      ["Writing speed", String(st?.rate ?? 0), "words/min"],
     ];
   } else {
     const accAvg = st?.n ? Math.round((st.accSum / st.n) * 10) / 10 : 0;
     stats = [
-      ["Eng yaxshi tezlik", String(signed.value), "WPM"],
-      ["O'rtacha aniqlik", String(accAvg), "%"],
-      ["Urinishlar", String(st?.n ?? 0), "ta"],
-      ["Mashq vaqti", String(Math.max(1, Math.round((st?.ms ?? 0) / 60000))), "daqiqa"],
+      ["Best speed", String(signed.value), "WPM"],
+      ["Average accuracy", String(accAvg), "%"],
+      ["Tries", String(st?.n ?? 0), ""],
+      ["Practice time", String(Math.max(1, Math.round((st?.ms ?? 0) / 60000))), "min"],
     ];
   }
   const bxW = (R - X - 24) / 2;
@@ -305,11 +305,11 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   const py = 1110;
   ctx.fillStyle = MUT;
   ctx.font = `600 24px ${SANS}`;
-  ctx.fillText("Umumiy progress", X, py);
+  ctx.fillText("Overall progress", X, py);
   ctx.textAlign = "right";
   ctx.fillStyle = INK;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText(`${dd} / ${TOTAL_DAYS} kun`, R, py);
+  ctx.fillText(`${dd} / ${TOTAL_DAYS} days`, R, py);
   ctx.textAlign = "left";
   ctx.fillStyle = SOFT;
   rrect(ctx, X, py + 22, R - X, 16, 8);
@@ -324,17 +324,17 @@ function paintCard(canvas: HTMLCanvasElement, S: TypingState, i: number, signed:
   ctx.fill();
   ctx.fillStyle = GOOD;
   ctx.font = `700 26px ${SANS}`;
-  ctx.fillText("✓  BAJARILDI", X + 32, by2 + 42);
+  ctx.fillText("✓  COMPLETED", X + 32, by2 + 42);
   ctx.textAlign = "right";
   ctx.fillStyle = MUT;
   ctx.font = `600 20px ${SANS}`;
-  ctx.fillText("Tekshiruv kodi", R, by2 + 18);
+  ctx.fillText("Check code", R, by2 + 18);
   ctx.fillStyle = INK;
   ctx.font = `700 36px ${MONO}`;
   ctx.fillText(signed.code, R, by2 + 60);
   ctx.textAlign = "center";
   ctx.fillStyle = "#a6adbb";
   ctx.font = `600 20px ${SANS}`;
-  ctx.fillText("dn-ielts.uz · Typing Pro", W / 2, H - 34);
+  ctx.fillText("dn-ielts.uz · Typing Mastery", W / 2, H - 34);
   ctx.textAlign = "left";
 }

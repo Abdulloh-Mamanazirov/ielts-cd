@@ -30,31 +30,31 @@ export function HomeView() {
   const best = bestW(S);
 
   const goToday = () => {
-    if (allDone) return go("mashq");
+    if (allDone) return go("practice");
     if (locked) {
       setRepDay(c - 1);
-      return go("hisobot");
+      return go("report");
     }
     setCur(c);
-    go("dars");
+    go("lesson");
   };
 
   return (
     <>
       <div className="dnt-hero">
         <div className="dnt-hero-main">
-          <p className="dnt-eyebrow">IELTS Computer-Delivered</p>
+          <p className="dnt-eyebrow">IELTS on computer</p>
           <h1>
-            6 haftada yozish tezligini <span className="dnt-hl">55 WPM</span> gacha oshiring
+            Type up to <span className="dnt-hl">55 words a minute</span> in 6 weeks
           </h1>
           <p className="dnt-lead">
-            IELTS Writing&apos;ni kompyuterda topshirish uchun to&apos;liq dastur. Avval klaviaturaga qaramasdan
-            yozishni o&apos;rganasiz, keyin tezlikni oshirasiz, oxirida esa Task 1 va Task 2 matnlari bilan imtihon
-            sharoitida ishlaysiz. Kuniga 20–30 daqiqa ajratsangiz yetarli.
+            A complete course to get you ready for IELTS Writing on a computer. First you learn to type without
+            looking at the keyboard. Then you build your speed. At the end, you practise Task 1 and Task 2 under
+            exam timing. 20 to 30 minutes a day is enough.
           </p>
           <div className="dnt-goal">
             <div className="dnt-goal-top">
-              <span>Eng yaxshi natijangiz</span>
+              <span>Your best speed</span>
               <b className="dnt-num">{best} WPM</b>
             </div>
             <div className="dnt-track-bar">
@@ -74,16 +74,16 @@ export function HomeView() {
         <div className="dnt-card dnt-today">
           <div className="dnt-row dnt-between">
             <span className="dnt-chip dnt-chip-accent">
-              {allDone ? "Dastur tugatildi" : dayLabel(c) + (p.t === "test" ? " · TEST" : "")}
+              {allDone ? "Course complete" : dayLabel(c) + (p.t === "test" ? " · TEST" : "")}
             </span>
             <span className="dnt-muted dnt-num dnt-small">
-              {dd} / {TOTAL_DAYS} kun
+              {dd} / {TOTAL_DAYS} days
             </span>
           </div>
-          <h2>{allDone ? "Tabriklaymiz!" : p.title}</h2>
+          <h2>{allDone ? "Well done!" : p.title}</h2>
           <p className="dnt-muted">
             {allDone
-              ? "Siz 6 haftalik dasturni to'liq tugatdingiz. Tezlikni saqlash uchun haftasiga 2–3 marta Erkin mashqda yozib turing."
+              ? "You have finished the six-week course. To keep your speed, use Practice 2 or 3 times a week."
               : p.desc}
           </p>
           <div className="dnt-mini-prog">
@@ -92,18 +92,18 @@ export function HomeView() {
           <div className="dnt-row" style={{ marginTop: "auto" }}>
             <button className="dnt-btn dnt-btn-pri" type="button" onClick={goToday}>
               {allDone
-                ? "Erkin mashqqa o'tish"
+                ? "Go to practice"
                 : locked
-                  ? "Hisobot kartasini ochish"
+                  ? "Open report card"
                   : dd
-                    ? "Darsni davom ettirish"
-                    : "Birinchi darsni boshlash"}
+                    ? "Continue the course"
+                    : "Start the first lesson"}
             </button>
           </div>
           {locked && (
             <p className="dnt-small dnt-muted">
-              Bugungi dars bajarildi. Keyingi dars ertaga ochiladi. Bugun Erkin mashq bo&apos;limida qo&apos;shimcha
-              mashq qilishingiz mumkin.
+              You have finished today&apos;s lesson. The next one opens tomorrow. You can still do extra practice
+              today.
             </p>
           )}
         </div>
@@ -111,18 +111,18 @@ export function HomeView() {
 
       <Stats
         items={[
-          ["Eng yaxshi tezlik", best || "–", "WPM"],
-          ["Oxirgi 10 ta o'rtacha", avgW(S, 10) || "–", "WPM"],
-          ["O'rtacha aniqlik", avgA(S, 10) || "–", "%"],
-          ["Ketma-ket kunlar", streak(S), "kun"],
+          ["Best speed", best || "–", "WPM"],
+          ["Average (last 10)", avgW(S, 10) || "–", "WPM"],
+          ["Average accuracy", avgA(S, 10) || "–", "%"],
+          ["Days in a row", streak(S), "days"],
         ]}
       />
 
       <div className="dnt-phases">
         {[
-          ["1–2", "Ko'r usul", "Barmoqlar joylashuvi va butun alifbo. Bu bosqichda tezlik emas, aniqlik muhim."],
-          ["3–4", "Tezlik", "Eng ko'p ishlatiladigan va akademik so'zlar, tinish belgilari, raqamlar."],
-          ["5–6", "IELTS Writing", "Band 8 namunalarini ko'chirish, Task 1, Task 2 va 60 daqiqalik mock."],
+          ["Weeks 1–2", "Touch typing", "Learn where each finger goes, then the whole alphabet. Accuracy matters more than speed here."],
+          ["Weeks 3–4", "Speed", "The most common everyday and academic words, plus punctuation and numbers."],
+          ["Weeks 5–6", "IELTS Writing", "Copy Band 8 model answers, then write Task 1, Task 2 and a full 60-minute mock."],
         ].map(([n, title, text]) => (
           <div key={n} className="dnt-phase">
             <span className="dnt-phase-n">{n}</span>
@@ -169,9 +169,9 @@ export function PlanView() {
       });
       const data = (await response.json().catch(() => ({}))) as { unlock?: boolean; error?: string };
       if (response.ok && typeof data.unlock === "boolean") setUnlock(data.unlock);
-      else setMessage(data.error ?? "Xatolik yuz berdi");
+      else setMessage(data.error ?? "Something went wrong");
     } catch {
-      setMessage("Internet aloqasini tekshiring");
+      setMessage("Check your internet connection");
     } finally {
       setPin("");
       setBusy(false);
@@ -182,17 +182,17 @@ export function PlanView() {
     <>
       <div className="dnt-pagehead">
         <div>
-          <h1>6 haftalik reja</h1>
+          <h1>Your 6-week plan</h1>
           <p className="dnt-muted">
             {ONE_LESSON_PER_DAY
-              ? "Har kuni bitta yangi dars ochiladi. Bugungi darsni tugatsangiz, keyingisi ertaga ochiladi."
-              : "Har bir dars oldingisi bajarilgandan keyin ochiladi."}
+              ? "A new lesson opens each day. Finish today's lesson and the next one opens tomorrow."
+              : "Each lesson opens when you finish the one before."}
           </p>
         </div>
         <div className="dnt-teacher">
           <span className="dnt-small dnt-muted">
             {message ??
-              (S.unlock ? "O'qituvchi rejimi yoqilgan: barcha kunlar ochiq" : "O'qituvchi rejimi o'chiq")}
+              (S.unlock ? "Teacher mode is on: all days are open" : "Teacher mode is off")}
           </span>
           {!S.unlock && (
             <input
@@ -200,7 +200,7 @@ export function PlanView() {
               placeholder="PIN"
               maxLength={64}
               autoComplete="off"
-              aria-label="O'qituvchi PIN kodi"
+              aria-label="Teacher PIN"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               onKeyDown={(e) => {
@@ -214,7 +214,7 @@ export function PlanView() {
             disabled={busy || (!S.unlock && !pin)}
             onClick={() => void toggleUnlock()}
           >
-            {S.unlock ? "Qulfni qaytarish" : "Barcha kunlarni ochish"}
+            {S.unlock ? "Lock days again" : "Open all days"}
           </button>
         </div>
       </div>
@@ -226,9 +226,9 @@ export function PlanView() {
           return (
             <div key={w} className="dnt-week">
               <div className="dnt-week-head">
-                <span className="dnt-wn">{w + 1}-HAFTA</span>
+                <span className="dnt-wn">WEEK {w + 1}</span>
                 <h3>{week.name}</h3>
-                <span className="dnt-chip">maqsad {week.goal} WPM</span>
+                <span className="dnt-chip">goal {week.goal} WPM</span>
                 <span className={`dnt-chip${done === 7 ? " dnt-chip-good" : ""}`}>{done} / 7</span>
               </div>
               <div className="dnt-days">
@@ -247,12 +247,12 @@ export function PlanView() {
                     .join(" ");
                   const sub = finished
                     ? p.t === "free"
-                      ? `${st?.words ?? 0} so'z`
+                      ? `${st?.words ?? 0} words`
                       : `${st?.best ?? 0} WPM`
                     : lockedToday(S, i)
-                      ? "ertaga ochiladi"
+                      ? "opens tomorrow"
                       : p.t === "test"
-                        ? "test kuni"
+                        ? "test day"
                         : "";
                   return (
                     <button
@@ -262,11 +262,11 @@ export function PlanView() {
                       disabled={!canOpen(S, i)}
                       onClick={() => {
                         setCur(i);
-                        go("dars");
+                        go("lesson");
                       }}
                     >
                       <span className="n">
-                        <span>{i + 1}-kun</span>
+                        <span>Day {i + 1}</span>
                         {p.t === "test" && <b>TEST</b>}
                         {finished && <span>✓</span>}
                       </span>

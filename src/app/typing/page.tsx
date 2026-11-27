@@ -9,7 +9,7 @@ import { canOpen, currentDay } from "@/lib/typing/engine";
 import { canUseTyping } from "@/lib/typing/settings";
 import { loadTypingSettings, loadTypingState } from "@/lib/typing/store";
 
-export const metadata = { title: "Typing Pro" };
+export const metadata = { title: "Typing Mastery" };
 export const dynamic = "force-dynamic";
 
 // The typing text and the numbers are set in a monospace face, as in the original.
@@ -27,7 +27,7 @@ export default async function TypingPage() {
     return (
       <AppShell user={user} current="/typing">
         <PageHeader
-          eyebrow="TYPING PRO"
+          eyebrow="TYPING MASTERY"
           title="Touch-typing for the computer-delivered IELTS."
           subtitle="A six-week course that takes you to 55 words per minute."
         />
@@ -35,7 +35,7 @@ export default async function TypingPage() {
           <section className="mx-auto max-w-4xl bg-white px-6 py-6 lg:px-8">
             <h2 className="text-[10px] font-bold tracking-[0.22em] text-ink-subtle">PAID PLANS</h2>
             <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-              Typing Pro is part of the Student and Premium plans.
+              Typing Mastery is part of the Student and Premium plans.
             </p>
             <Link
               href="/pricing"

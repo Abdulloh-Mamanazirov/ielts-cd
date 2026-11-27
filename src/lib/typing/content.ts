@@ -1,6 +1,7 @@
-/* Typing Pro course content: word lists, IELTS model paragraphs, writing
- * prompts and the 42-day programme. Generated from the original
- * DN-IELTS Typing Pro js/content.js (Davronbek Nabiev) — edit here now. */
+/* Typing course content: word lists, IELTS model paragraphs, writing
+ * prompts and the 42-day programme. From the original DN-IELTS Typing Pro
+ * js/content.js (Davronbek Nabiev), with the course text put into plain
+ * English. Edit here now. */
 
 import type { TypingContent } from "./types";
 
@@ -704,298 +705,298 @@ export const CONTENT: TypingContent = {
   },
   "WEEKS": [
     {
-      "name": "Ko'r usul asoslari",
+      "name": "Touch-typing basics",
       "goal": 15
     },
     {
-      "name": "Butun alifbo",
+      "name": "The whole alphabet",
       "goal": 22
     },
     {
-      "name": "Tezlik: oddiy so'zlar",
+      "name": "Speed: everyday words",
       "goal": 32
     },
     {
-      "name": "Tezlik: akademik so'zlar",
+      "name": "Speed: academic words",
       "goal": 40
     },
     {
-      "name": "IELTS matnlari",
+      "name": "IELTS texts",
       "goal": 46
     },
     {
-      "name": "Yakuniy tayyorgarlik",
+      "name": "Final preparation",
       "goal": 52
     }
   ],
   "PROGRAM": [
     {
       "t": "letters",
-      "title": "Asosiy qator",
+      "title": "Home row",
       "set": "asdfjkl",
       "neu": "asdfjkl",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "F va J tugmalaridagi bo'rtiqlarni ko'rsatkich barmoqlaringiz bilan toping.",
-      "desc": "Chap qo'l barmoqlari A S D F ustida, o'ng qo'l barmoqlari J K L ; ustida turadi. Probelni bosh barmoq bilan bosasiz. Klaviaturaga qaramang, ekrandagi rangli klaviaturaga qarab yozing."
+      "tip": "Find the small bumps on F and J with your index fingers.",
+      "desc": "Put your left fingers on A S D F and your right fingers on J K L ;. Press the space bar with your thumb. Don't look down at your keyboard. Look at the coloured keyboard on the screen instead."
     },
     {
       "t": "letters",
-      "title": "G va H",
+      "title": "G and H",
       "set": "asdfjklgh",
       "neu": "gh",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "Har bosishdan keyin barmoq darhol F yoki J ga qaytsin.",
-      "desc": "G ni chap ko'rsatkich barmoq, H ni o'ng ko'rsatkich barmoq bilan bosasiz."
+      "tip": "After each key, move your finger straight back to F or J.",
+      "desc": "Press G with your left index finger and H with your right index finger."
     },
     {
       "t": "letters",
-      "title": "E va I",
+      "title": "E and I",
       "set": "asdfjklghei",
       "neu": "ei",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "Kaftingiz joyida qolsin, faqat barmoq yuqoriga cho'zilsin.",
-      "desc": "Yuqori qatorga birinchi chiqish. E ni chap o'rta barmoq, I ni o'ng o'rta barmoq bilan bosasiz. Bu ikki harf ingliz tilida eng ko'p uchraydi."
+      "tip": "Keep your hand still. Only the finger moves up.",
+      "desc": "Your first keys on the top row. Press E with your left middle finger and I with your right middle finger. These are the two most common letters in English."
     },
     {
       "t": "letters",
-      "title": "R va U",
+      "title": "R and U",
       "set": "asdfjklgheiru",
       "neu": "ru",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "Tezlikka intilmang. Bu haftada faqat aniqlik muhim.",
-      "desc": "Ikkala ko'rsatkich barmoq yuqoriga chiqadi: R chap, U o'ng qo'lda."
+      "tip": "Don't rush. This week, accuracy is all that matters.",
+      "desc": "Both index fingers reach up: R with the left hand, U with the right."
     },
     {
       "t": "letters",
-      "title": "T va O",
+      "title": "T and O",
       "set": "asdfjklgheiruto",
       "neu": "to",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "\"the\" so'zini bir harakatda, ritm bilan yozishga harakat qiling.",
-      "desc": "T ni chap ko'rsatkich barmoq, O ni o'ng uzuk barmoq bilan bosasiz. Endi \"the\", \"to\", \"for\" kabi so'zlarni yoza olasiz."
+      "tip": "Try to type \"the\" in one smooth movement.",
+      "desc": "Press T with your left index finger and O with your right ring finger. Now you can type words like \"the\", \"to\" and \"for\"."
     },
     {
       "t": "letters",
-      "title": "N va C",
+      "title": "N and C",
       "set": "asdfjklgheirutonc",
       "neu": "nc",
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "Pastki qatorga tushganda bilagingizni stolga tiramang.",
-      "desc": "Pastki qatorga tushamiz. N ni o'ng ko'rsatkich barmoq, C ni chap o'rta barmoq bilan bosasiz."
+      "tip": "Don't rest your wrists on the desk when you reach down.",
+      "desc": "Now the bottom row. Press N with your right index finger and C with your left middle finger."
     },
     {
       "t": "test",
-      "title": "1-hafta testi",
+      "title": "Week 1 test",
       "set": "asdfjklgheirutonc",
       "dur": 60,
       "reps": 2,
       "acc": 92,
-      "tip": "Natija past bo'lsa ham xavotir olmang. Asosiysi, klaviaturaga qaramaslik.",
-      "desc": "O'rgangan harflaringiz bilan 60 soniyalik test. Maqsad: 15 WPM va kamida 92% aniqlik."
+      "tip": "Don't worry if your score is low. What matters is not looking at the keyboard.",
+      "desc": "A 60-second test using the letters you have learned. Goal: 15 WPM and at least 92% accuracy."
     },
     {
       "t": "letters",
-      "title": "W va M",
+      "title": "W and M",
       "set": "asdfjklgheirutoncwm",
       "neu": "wm",
       "reps": 5,
       "acc": 95,
       "wpm": 0,
-      "tip": "W uchun uzuk barmoqni ishlating, o'rta barmoqni emas.",
-      "desc": "W ni chap uzuk barmoq, M ni o'ng ko'rsatkich barmoq bilan bosasiz."
+      "tip": "Use your ring finger for W, not your middle finger.",
+      "desc": "Press W with your left ring finger and M with your right index finger."
     },
     {
       "t": "letters",
-      "title": "P va Y",
+      "title": "P and Y",
       "set": "asdfjklgheirutoncwmpy",
       "neu": "py",
       "reps": 5,
       "acc": 95,
       "wpm": 0,
-      "tip": "Y ga cho'zilganda boshqa barmoqlar asosiy qatorda qolsin.",
-      "desc": "P ni o'ng jimjiloq, Y ni o'ng ko'rsatkich barmoq bilan bosasiz."
+      "tip": "When you reach for Y, keep your other fingers on the home row.",
+      "desc": "Press P with your right little finger and Y with your right index finger."
     },
     {
       "t": "letters",
-      "title": "B va V",
+      "title": "B and V",
       "set": "asdfjklgheirutoncwmpybv",
       "neu": "bv",
       "reps": 5,
       "acc": 95,
       "wpm": 0,
-      "tip": "B ni o'ng qo'l bilan bosish eng ko'p uchraydigan xato. Ehtiyot bo'ling.",
-      "desc": "B ham, V ham chap ko'rsatkich barmoq bilan bosiladi."
+      "tip": "Pressing B with the right hand is a very common mistake. Be careful.",
+      "desc": "Both B and V are pressed with your left index finger."
     },
     {
       "t": "letters",
-      "title": "Butun alifbo: X, Q, Z, K",
+      "title": "The whole alphabet: X, Q, Z, K",
       "set": "abcdefghijklmnopqrstuvwxyz",
       "neu": "xqzk",
       "reps": 5,
       "acc": 95,
       "wpm": 0,
-      "tip": "Kam uchraydigan harflarda sekinlashish normal holat.",
-      "desc": "Endi butun alifboni bilasiz. Q va Z jimjiloq, X uzuk barmoq, K o'ng o'rta barmoq bilan bosiladi."
+      "tip": "It's normal to slow down on letters you rarely use.",
+      "desc": "Now you know every letter. Q and Z use your little finger, X your ring finger, and K your right middle finger."
     },
     {
       "t": "letters",
-      "title": "Bosh harflar va tinish belgilari",
+      "title": "Capital letters and punctuation",
       "set": "abcdefghijklmnopqrstuvwxyz",
       "neu": "",
       "punct": true,
       "reps": 5,
       "acc": 94,
       "wpm": 0,
-      "tip": "Shift ni harf bosilayotgan qo'lga qarama-qarshi qo'l bilan bosing.",
-      "desc": "A kabi chap qo'l harfini bosh harf qilish uchun o'ng Shift, J kabi o'ng qo'l harfi uchun chap Shift bosiladi. Vergul o'ng o'rta, nuqta o'ng uzuk barmoq bilan bosiladi."
+      "tip": "Press Shift with the hand that is not typing the letter.",
+      "desc": "For a capital letter typed with your left hand (like A), hold the right Shift. For a right-hand letter (like J), hold the left Shift. Type a comma with your right middle finger and a full stop with your right ring finger."
     },
     {
       "t": "weak",
-      "title": "Zaif harflar ustida ishlash",
+      "title": "Your weak letters",
       "reps": 5,
       "acc": 95,
       "wpm": 15,
-      "tip": "Xato qilgan harfingizda to'xtab, barmoq joyini eslang.",
-      "desc": "Platforma siz ko'p xato qilgan harflarni aniqlab, shu harflar ko'p uchraydigan so'zlar beradi. Maqsad: 15 WPM va 95% aniqlik."
+      "tip": "When you make a mistake, stop and think which finger that key belongs to.",
+      "desc": "We find the letters you get wrong most often and give you words full of them. Goal: 15 WPM and 95% accuracy."
     },
     {
       "t": "test",
-      "title": "2-hafta testi",
+      "title": "Week 2 test",
       "set": "common",
       "dur": 60,
       "reps": 2,
       "acc": 93,
-      "tip": "Test oldidan qo'llaringizni bo'shashtiring.",
-      "desc": "Oddiy so'zlar bilan 60 soniyalik test. Maqsad: 22 WPM."
+      "tip": "Relax your hands before you start.",
+      "desc": "A 60-second test with everyday words. Goal: 22 WPM."
     },
     {
       "t": "timed",
-      "title": "Eng ko'p ishlatiladigan 200 so'z",
+      "title": "The 200 most common words",
       "pool": "top",
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 25,
-      "tip": "\"the\", \"and\", \"that\" kabi so'zlarni o'ylamasdan yozish darajasiga yeting.",
-      "desc": "Bu so'zlar har qanday matnning taxminan yarmini tashkil qiladi. Ularni avtomatik yozishni o'rgansangiz, tezlik eng tez oshadi."
+      "tip": "Practise until you can type \"the\", \"and\" and \"that\" without thinking.",
+      "desc": "These words make up about half of any text. Once you can type them without thinking, your speed goes up fast."
     },
     {
       "t": "timed",
-      "title": "200 so'z va tinish belgilari",
+      "title": "The 200 words with punctuation",
       "pool": "top",
       "punct": true,
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 25,
-      "tip": "Nuqtadan keyin bitta probel, keyin bosh harf.",
-      "desc": "Gaplar bosh harf bilan boshlanib, nuqta bilan tugaydi. Shift va vergulni ko'rmasdan bosishni mustahkamlaysiz."
+      "tip": "After a full stop: one space, then a capital letter.",
+      "desc": "Sentences start with a capital letter and end with a full stop. You practise Shift and the comma without looking."
     },
     {
       "t": "timed",
-      "title": "Kengaytirilgan lug'at",
+      "title": "More everyday words",
       "pool": "common",
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 27,
-      "tip": "Barcha harflarni bir xil ritmda bosing: tez-tez, keyin to'xtash emas.",
-      "desc": "Taxminan 450 ta keng tarqalgan so'z bilan mashq."
+      "tip": "Keep a steady rhythm. Don't type in quick bursts and then stop.",
+      "desc": "Practice with about 450 common words."
     },
     {
       "t": "timed",
-      "title": "Lug'at va tinish belgilari",
+      "title": "Everyday words with punctuation",
       "pool": "common",
       "punct": true,
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 27,
-      "tip": "Xatoni darhol Backspace bilan tuzating, so'z oxirigacha davom etmang.",
-      "desc": "Haqiqiy matnga yaqin mashq."
+      "tip": "Fix a mistake straight away with Backspace. Don't carry on to the end of the word.",
+      "desc": "Practice that feels like real text."
     },
     {
       "t": "weak",
-      "title": "Zaif harflar",
+      "title": "Your weak letters",
       "reps": 4,
       "acc": 95,
       "wpm": 27,
-      "tip": "Natijalar sahifasidagi xatolar xaritasini ko'rib chiqing.",
-      "desc": "Shaxsiy xatolaringiz asosida tuzilgan mashq."
+      "tip": "Have a look at the mistake map on the Results page.",
+      "desc": "Practice built from your own mistakes."
     },
     {
       "t": "timed",
-      "title": "Chidamlilik: 2 daqiqa",
+      "title": "Stamina: 2 minutes",
       "pool": "common",
       "punct": true,
       "dur": 120,
       "reps": 3,
       "acc": 94,
       "wpm": 28,
-      "tip": "Tik o'tiring, yelkalar bo'sh, bilaklar havoda.",
-      "desc": "Imtihonda 60 daqiqa yozasiz. Uzoq vaqt bir xil tezlikda yozishga o'rganamiz."
+      "tip": "Sit up straight, relax your shoulders and keep your wrists up.",
+      "desc": "In the exam you type for up to 60 minutes. Here you learn to keep the same speed for longer."
     },
     {
       "t": "test",
-      "title": "3-hafta testi",
+      "title": "Week 3 test",
       "set": "common",
       "punct": true,
       "dur": 60,
       "reps": 2,
       "acc": 94,
-      "tip": "Tezlik bilan aniqlik o'rtasidagi muvozanatni toping.",
-      "desc": "Tinish belgilari bilan 60 soniyalik test. Maqsad: 32 WPM."
+      "tip": "Find the balance between speed and accuracy.",
+      "desc": "A 60-second test with punctuation. Goal: 32 WPM."
     },
     {
       "t": "timed",
-      "title": "Akademik so'zlar",
+      "title": "Academic words",
       "pool": "academic",
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 28,
-      "tip": "Uzun so'zlarni bo'g'inlarga bo'lib yozing: sig-ni-fi-cant-ly.",
-      "desc": "IELTS Writing'da ko'p uchraydigan so'zlar: significantly, proportion, however va boshqalar."
+      "tip": "Type long words in parts: sig-ni-fi-cant-ly.",
+      "desc": "Words you will use a lot in IELTS Writing, like significantly, proportion and however."
     },
     {
       "t": "timed",
-      "title": "Akademik so'zlar va tinish belgilari",
+      "title": "Academic words with punctuation",
       "pool": "academic",
       "punct": true,
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 29,
-      "tip": "Vergul va nuqtadan keyin probelni unutmang.",
-      "desc": "Akademik gaplar ritmiga o'rganish."
+      "tip": "Don't forget the space after commas and full stops.",
+      "desc": "Get used to the rhythm of academic sentences."
     },
     {
       "t": "timed",
-      "title": "Aralash lug'at",
+      "title": "Mixed words",
       "pool": "all",
       "punct": true,
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 31,
-      "tip": "Ko'zingiz yozayotgan so'zdan bitta so'z oldinda bo'lsin.",
-      "desc": "Oddiy va akademik so'zlar aralash."
+      "tip": "Keep your eyes one word ahead of what you are typing.",
+      "desc": "Everyday and academic words mixed together."
     },
     {
       "t": "timed",
-      "title": "Raqamlar va foizlar (Task 1)",
+      "title": "Numbers and percentages (Task 1)",
       "pool": "academic",
       "punct": true,
       "nums": true,
@@ -1003,147 +1004,147 @@ export const CONTENT: TypingContent = {
       "reps": 5,
       "acc": 93,
       "wpm": 28,
-      "tip": "1, 2, 3, 4, 5 chap qo'l bilan, 6, 7, 8, 9, 0 o'ng qo'l bilan bosiladi. % uchun Shift + 5.",
-      "desc": "Task 1 matnida raqamlar ko'p: 25%, 1,200, 2015. Raqamlar qatorini ham ko'r usulda yozishni o'rganasiz."
+      "tip": "Type 1 to 5 with your left hand and 6 to 0 with your right. For %, press Shift + 5.",
+      "desc": "Task 1 answers are full of numbers like 25%, 1,200 and 2015. Now you learn the number row without looking too."
     },
     {
       "t": "timed",
-      "title": "Chidamlilik: 2 daqiqa",
+      "title": "Stamina: 2 minutes",
       "pool": "all",
       "punct": true,
       "dur": 120,
       "reps": 3,
       "acc": 94,
       "wpm": 33,
-      "tip": "Charchoq sezsangiz, 10 soniya qo'llarni silkitib oling.",
-      "desc": "Ikki daqiqa davomida bir xil tezlikni saqlang."
+      "tip": "If your hands get tired, shake them out for 10 seconds.",
+      "desc": "Keep the same speed for two whole minutes."
     },
     {
       "t": "weak",
-      "title": "Zaif harflar",
+      "title": "Your weak letters",
       "reps": 4,
       "acc": 95,
       "wpm": 33,
-      "tip": "Endi zaif harflaringiz kamaygan bo'lishi kerak.",
-      "desc": "Haftani zaif tomonlaringiz ustida ishlab yakunlaymiz."
+      "tip": "You should have fewer weak letters by now.",
+      "desc": "We finish the week by working on your weak spots."
     },
     {
       "t": "test",
-      "title": "4-hafta testi",
+      "title": "Week 4 test",
       "set": "all",
       "punct": true,
       "dur": 60,
       "reps": 2,
       "acc": 94,
-      "tip": "Siz allaqachon boshlang'ich tezlikdan oshib ketdingiz.",
-      "desc": "Aralash lug'at, tinish belgilari bilan. Maqsad: 40 WPM."
+      "tip": "You are already faster than when you started.",
+      "desc": "Mixed words with punctuation. Goal: 40 WPM."
     },
     {
       "t": "copy",
-      "title": "Task 1 namunalarini ko'chirish",
+      "title": "Copy Task 1 model answers",
       "src": "t1",
       "reps": 3,
       "acc": 95,
       "wpm": 32,
-      "tip": "Ko'chirayotganda iboralarga e'tibor bering: \"a figure which\", \"by contrast\".",
-      "desc": "Band 8+ uslubidagi Task 1 paragraflarini ko'chirasiz. Bu bir vaqtning o'zida tezlikni ham, akademik iboralarni ham mustahkamlaydi."
+      "tip": "Notice the phrases as you copy, like \"a figure which\" and \"by contrast\".",
+      "desc": "Copy Task 1 paragraphs written at a Band 8+ level. It builds your speed and teaches you useful academic phrases at the same time."
     },
     {
       "t": "copy",
-      "title": "Task 2 namunalarini ko'chirish",
+      "title": "Copy Task 2 model answers",
       "src": "t2",
       "reps": 3,
       "acc": 95,
       "wpm": 33,
-      "tip": "Fikr bildirish iboralarini eslab qoling: \"I would argue that\", \"on balance\".",
-      "desc": "Task 2 paragraflari: fikr bildirish, misol keltirish va qarama-qarshi fikr iboralari."
+      "tip": "Remember the opinion phrases, like \"I would argue that\" and \"on balance\".",
+      "desc": "Task 2 paragraphs with phrases for giving your opinion, giving examples and showing the other side."
     },
     {
       "t": "copy",
-      "title": "Aralash namunalar",
+      "title": "Mixed model answers",
       "src": "all",
       "reps": 4,
       "acc": 95,
       "wpm": 35,
-      "tip": "Uzun matnda ham aniqlikni 95% dan tushirmang.",
-      "desc": "Task 1 va Task 2 paragraflari aralash."
+      "tip": "Keep your accuracy above 95%, even in long texts.",
+      "desc": "Task 1 and Task 2 paragraphs mixed together."
     },
     {
       "t": "free",
-      "title": "Task 1: o'zingiz yozing",
+      "title": "Task 1: write your own",
       "prompt": "t1a",
-      "tip": "Avval 2–3 daqiqa reja tuzing: overview va 2 ta asosiy paragraf.",
-      "desc": "Imtihondagi kabi: 20 daqiqada kamida 150 so'z. Reja tuzib bo'lgach, to'xtamasdan yozing."
+      "tip": "Spend 2 to 3 minutes on a plan: an overview and two main paragraphs.",
+      "desc": "Just like the exam: at least 150 words in 20 minutes. Make a plan first, then write without stopping."
     },
     {
       "t": "timed",
-      "title": "Sprint: 30 soniya × 6",
+      "title": "Sprints: 30 seconds × 6",
       "pool": "all",
       "punct": true,
       "dur": 30,
       "reps": 6,
       "acc": 94,
       "wpm": 40,
-      "tip": "Har bir sprintda o'zingizning eng yaxshi natijangizni yangilashga harakat qiling.",
-      "desc": "Qisqa va maksimal tezlikdagi sprintlar barmoqlarni yangi tezlikka o'rgatadi."
+      "tip": "Try to beat your best score in every sprint.",
+      "desc": "Short sprints at top speed train your fingers to go faster."
     },
     {
       "t": "free",
-      "title": "Task 2: o'zingiz yozing",
+      "title": "Task 2: write your own",
       "prompt": "t2a",
-      "tip": "Kirish, 2 ta asosiy paragraf va xulosa. Oxirgi 3 daqiqani tekshirishga qoldiring.",
-      "desc": "40 daqiqada kamida 250 so'z."
+      "tip": "Write an introduction, two main paragraphs and a conclusion. Leave the last 3 minutes for checking.",
+      "desc": "At least 250 words in 40 minutes."
     },
     {
       "t": "test",
-      "title": "5-hafta testi",
+      "title": "Week 5 test",
       "set": "all",
       "punct": true,
       "dur": 60,
       "reps": 2,
       "acc": 94,
-      "tip": "Yakuniy maqsadga bir qadam qoldi.",
-      "desc": "Maqsad: 46 WPM."
+      "tip": "You are one step away from the final goal.",
+      "desc": "Goal: 46 WPM."
     },
     {
       "t": "copy",
-      "title": "Namunalarni tez ko'chirish",
+      "title": "Faster copying",
       "src": "all",
       "reps": 4,
       "acc": 95,
       "wpm": 40,
-      "tip": "Bugun maqsad: 40 WPM va 95% aniqlik.",
-      "desc": "Namunalarni endi tezroq ko'chiramiz."
+      "tip": "Today's goal: 40 WPM with 95% accuracy.",
+      "desc": "Copy the model answers again, this time faster."
     },
     {
       "t": "timed",
-      "title": "Sprint: 60 soniya × 5",
+      "title": "Sprints: 60 seconds × 5",
       "pool": "all",
       "punct": true,
       "dur": 60,
       "reps": 5,
       "acc": 94,
       "wpm": 45,
-      "tip": "Ritmni saqlang, xatolarni darhol tuzating.",
-      "desc": "Maqsad: 45 WPM."
+      "tip": "Keep your rhythm and fix mistakes straight away.",
+      "desc": "Goal: 45 WPM."
     },
     {
       "t": "free",
-      "title": "Task 1: ikkinchi topshiriq",
+      "title": "Task 1: a second task",
       "prompt": "t1b",
-      "tip": "Overview'ni albatta yozing. Usiz Task Achievement bali pasayadi.",
-      "desc": "Yangi Task 1. 20 daqiqa, kamida 150 so'z."
+      "tip": "Always write an overview. Without one, your Task Achievement score drops.",
+      "desc": "A new Task 1. 20 minutes, at least 150 words."
     },
     {
       "t": "free",
-      "title": "Task 2: ikkinchi topshiriq",
+      "title": "Task 2: a second task",
       "prompt": "t2b",
-      "tip": "Ikkala fikrni ham muhokama qilib, o'z fikringizni aniq bildiring.",
-      "desc": "Yangi Task 2. 40 daqiqa, kamida 250 so'z."
+      "tip": "Discuss both views and give your own opinion clearly.",
+      "desc": "A new Task 2. 40 minutes, at least 250 words."
     },
     {
       "t": "timed",
-      "title": "Sprint: raqamlar bilan",
+      "title": "Sprints with numbers",
       "pool": "all",
       "punct": true,
       "nums": true,
@@ -1151,26 +1152,26 @@ export const CONTENT: TypingContent = {
       "reps": 6,
       "acc": 94,
       "wpm": 50,
-      "tip": "Raqamlarda ham klaviaturaga qaramang.",
-      "desc": "Raqamlar va tinish belgilari bilan 30 soniyalik sprintlar. Maqsad: 50 WPM."
+      "tip": "Don't look at the keyboard for numbers either.",
+      "desc": "30-second sprints with numbers and punctuation. Goal: 50 WPM."
     },
     {
       "t": "free",
-      "title": "To'liq Writing mock",
+      "title": "Full Writing mock",
       "prompt": "mock",
-      "tip": "Task 1 ga 20 daqiqadan ko'p sarflamang. Task 2 bali ikki baravar ko'p hisoblanadi.",
-      "desc": "Imtihon simulyatsiyasi: Task 1 va Task 2, jami 60 daqiqa, kamida 400 so'z."
+      "tip": "Don't spend more than 20 minutes on Task 1. Task 2 is worth twice as much.",
+      "desc": "An exam practice run: Task 1 and Task 2, 60 minutes in total, at least 400 words."
     },
     {
       "t": "test",
-      "title": "Yakuniy test",
+      "title": "Final test",
       "set": "all",
       "punct": true,
       "dur": 60,
       "reps": 3,
       "acc": 95,
-      "tip": "Natijangizni boshlang'ich natija bilan solishtiring.",
-      "desc": "6 haftalik dasturning yakuniy testi. Maqsad: 50–55 WPM, 95% aniqlik."
+      "tip": "Compare your result with where you started.",
+      "desc": "The last test of the six-week course. Goal: 50 to 55 WPM with 95% accuracy."
     }
   ]
 };

@@ -21,17 +21,17 @@ function isTouchOnly(): boolean {
 }
 
 const TABS: Array<[View, string]> = [
-  ["bosh", "Asosiy"],
-  ["reja", "Reja"],
-  ["dars", "Bugungi dars"],
-  ["mashq", "Erkin mashq"],
-  ["natija", "Natijalar"],
-  ["hisobot", "Hisobot"],
-  ["qollanma", "Qo'llanma"],
+  ["home", "Home"],
+  ["plan", "Plan"],
+  ["lesson", "Today's lesson"],
+  ["practice", "Practice"],
+  ["results", "Results"],
+  ["report", "Report"],
+  ["guide", "Guide"],
 ];
 
 /**
- * DN-IELTS Typing Pro: the six-week touch-typing course for the
+ * Typing Mastery (originally DN-IELTS Typing Pro): the six-week touch-typing course for the
  * computer-delivered IELTS, by Davronbek Nabiev. Progress is the student's,
  * kept on their account.
  */
@@ -62,15 +62,15 @@ function Shell() {
   const { view, go, isAdmin, saveStatus } = useTyping();
   const touchOnly = useClientValue(isTouchOnly, false);
 
-  const tabs = isAdmin ? [...TABS, ["tekshir", "Tekshirish"] as [View, string]] : TABS;
+  const tabs = isAdmin ? [...TABS, ["check", "Check a card"] as [View, string]] : TABS;
 
   return (
     <>
       <div className="dnt-top">
         <span className="dnt-brand">
-          Typing <b>Pro</b>
+          Typing <b>Mastery</b>
         </span>
-        <nav className="dnt-tabs" aria-label="Bo'limlar">
+        <nav className="dnt-tabs" aria-label="Sections">
           {tabs.map(([v, label]) => (
             <button
               key={v}
@@ -85,11 +85,11 @@ function Shell() {
         </nav>
         <span className={`dnt-save${saveStatus === "error" ? " bad" : ""}`} aria-live="polite">
           {saveStatus === "saving"
-            ? "Saqlanmoqda…"
+            ? "Saving…"
             : saveStatus === "saved"
-              ? "Saqlandi"
+              ? "Saved"
               : saveStatus === "error"
-                ? "Saqlab bo'lmadi — internetni tekshiring"
+                ? "Couldn't save. Check your internet."
                 : ""}
         </span>
       </div>
@@ -97,31 +97,31 @@ function Shell() {
       <main className="dnt-main">
         {touchOnly && (
           <div className="dnt-notice">
-            Typing Pro kompyuter klaviaturasi uchun mo&apos;ljallangan. Telefonda natijalaringizni ko&apos;rishingiz
-            mumkin, mashqni esa kompyuterda bajaring.
+            Typing Mastery needs a computer keyboard. You can check your results on a phone, but please practise
+            on a computer.
           </div>
         )}
         <section className="dnt-view on">
-          {view === "bosh" && <HomeView />}
-          {view === "reja" && <PlanView />}
-          {view === "dars" && <LessonView />}
-          {view === "mashq" && <PracticeView />}
-          {view === "natija" && <ResultsView />}
-          {view === "hisobot" && <ReportView />}
-          {view === "qollanma" && <GuideView />}
-          {view === "tekshir" && isAdmin && <VerifyView />}
+          {view === "home" && <HomeView />}
+          {view === "plan" && <PlanView />}
+          {view === "lesson" && <LessonView />}
+          {view === "practice" && <PracticeView />}
+          {view === "results" && <ResultsView />}
+          {view === "report" && <ReportView />}
+          {view === "guide" && <GuideView />}
+          {view === "check" && isAdmin && <VerifyView />}
         </section>
       </main>
 
       <footer className="dnt-foot">
-        <span>DN-IELTS Typing Pro · Davronbek Nabiev</span>
+        <span>DN-IELTS Typing Mastery · Davronbek Nabiev</span>
         {isAdmin && (
           <button
             type="button"
             className="dnt-btn dnt-btn-ghost dnt-btn-sm"
-            onClick={() => go("tekshir")}
+            onClick={() => go("check")}
           >
-            O&apos;qituvchi uchun: kodni tekshirish
+            For teachers: check a report card
           </button>
         )}
       </footer>

@@ -25,11 +25,11 @@ const FING: Record<string, number> = {
 };
 const FCOL = ["#d6457e", "#8b5cf6", "#2f6fe4", "#119e72", "#119e72", "#2f6fe4", "#8b5cf6", "#d6457e", "#c98a0a"];
 const FLEG: Array<[string, string]> = [
-  ["#d6457e", "jimjiloq"],
-  ["#8b5cf6", "uzuk barmoq"],
-  ["#2f6fe4", "o'rta barmoq"],
-  ["#119e72", "ko'rsatkich barmoq"],
-  ["#c98a0a", "bosh barmoq"],
+  ["#d6457e", "little finger"],
+  ["#8b5cf6", "ring finger"],
+  ["#2f6fe4", "middle finger"],
+  ["#119e72", "index finger"],
+  ["#c98a0a", "thumb"],
 ];
 
 /** Shifted character to the key it is on. */
@@ -89,7 +89,7 @@ export function Keyboard({
               if (v && v[0] + v[1] >= 15) {
                 const rate = v[1] / (v[0] + v[1]);
                 classes.push("heat", rate < 0.03 ? "h0" : rate < 0.08 ? "h1" : "h2");
-                title = `${id.toUpperCase()}: ${Math.round(rate * 100)}% xato`;
+                title = `${id.toUpperCase()}: ${Math.round(rate * 100)}% mistakes`;
               }
             }
             if (dim) {

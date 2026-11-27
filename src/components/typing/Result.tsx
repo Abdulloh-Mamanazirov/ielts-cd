@@ -32,7 +32,7 @@ export function ResultCard({
   return (
     <div className={`dnt-result ${pass ? "pass" : "fail"}`}>
       <div className="dnt-result-head">
-        <span className={`dnt-chip ${chipClass}`}>{chip ? chip.label : pass ? "O'tdi" : "Yana urinib ko'ring"}</span>
+        <span className={`dnt-chip ${chipClass}`}>{chip ? chip.label : pass ? "Passed" : "Try again"}</span>
       </div>
       <div className="dnt-big">
         <div>
@@ -41,22 +41,22 @@ export function ResultCard({
         </div>
         <div>
           <b className="dnt-num">{stats.acc}%</b>
-          <span>aniqlik</span>
+          <span>accuracy</span>
         </div>
         <div>
           <b className="dnt-num">{stats.raw}</b>
-          <span>xom tezlik</span>
+          <span>raw speed</span>
         </div>
         <div>
           <b className="dnt-num">{fmtDur(stats.ms)}</b>
-          <span>vaqt</span>
+          <span>time</span>
         </div>
         {goal !== undefined && (
           <div>
             <b className="dnt-num" style={{ color: stats.wpm >= goal ? "var(--good)" : "var(--muted)" }}>
               {goal}
             </b>
-            <span>haftalik maqsad</span>
+            <span>weekly goal</span>
           </div>
         )}
       </div>
@@ -71,11 +71,11 @@ export function InvalidResult() {
   return (
     <div className="dnt-result fail">
       <div className="dnt-result-head">
-        <span className="dnt-chip dnt-chip-bad">Natija hisobga olinmadi</span>
+        <span className="dnt-chip dnt-chip-bad">Result not counted</span>
       </div>
       <p>
-        Tezlik inson imkoniyatidan yuqori chiqdi (220+ WPM). Avtomatik yozuvchi dasturlar natijasi qabul qilinmaydi.
-        Qayta urinish uchun <kbd>Tab</kbd> tugmasini bosing.
+        That speed is faster than a person can type (over 220 WPM), so it looks like an auto-typing tool. Press{" "}
+        <kbd>Tab</kbd> to try again.
       </p>
     </div>
   );

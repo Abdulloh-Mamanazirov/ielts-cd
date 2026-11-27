@@ -29,72 +29,72 @@ export function ResultsView() {
     <>
       <div className="dnt-pagehead">
         <div>
-          <h1>Natijalar</h1>
-          <p className="dnt-muted">Barcha mashqlar va testlar statistikasi.</p>
+          <h1>Results</h1>
+          <p className="dnt-muted">Your numbers from every lesson, test and practice.</p>
         </div>
       </div>
 
       <Stats
         items={[
-          ["Eng yaxshi tezlik", bestW(S) || "–", "WPM"],
-          ["Oxirgi 10 ta o'rtacha", avgW(S, 10) || "–", "WPM"],
-          ["Bajarilgan kunlar", daysDone(S), `/ ${TOTAL_DAYS}`],
-          ["Jami mashq vaqti", Math.round(S.timeMs / 60000), "daqiqa"],
+          ["Best speed", bestW(S) || "–", "WPM"],
+          ["Average (last 10)", avgW(S, 10) || "–", "WPM"],
+          ["Days done", daysDone(S), `/ ${TOTAL_DAYS}`],
+          ["Total practice", Math.round(S.timeMs / 60000), "minutes"],
         ]}
       />
 
       <div className="dnt-card">
         <div className="dnt-row dnt-between">
-          <h2 className="dnt-h2">Tezlik dinamikasi</h2>
-          <span className="dnt-small dnt-muted">oxirgi 60 ta mashq · uzuq chiziq: 55 WPM maqsad</span>
+          <h2 className="dnt-h2">Your speed over time</h2>
+          <span className="dnt-small dnt-muted">last 60 tries · dashed line: the 55 WPM goal</span>
         </div>
         <SpeedChart S={S} />
       </div>
 
       <div className="dnt-grid2">
         <div className="dnt-card">
-          <h2 className="dnt-h2">Haftalik testlar</h2>
+          <h2 className="dnt-h2">Weekly tests</h2>
           <div className="dnt-weektests">
             {WEEKS.map((week, i) => {
               const v = S.days[i * 7 + 6]?.best ?? 0;
               const max = 60;
               return (
                 <div key={i} className="dnt-wt">
-                  <span className="dnt-muted">{i + 1}-hafta</span>
+                  <span className="dnt-muted">Week {i + 1}</span>
                   <div className="dnt-wt-bar">
                     <span
                       className={v >= week.goal ? "ok" : undefined}
                       style={{ width: `${Math.min(100, (v / max) * 100)}%` }}
                     />
-                    <i style={{ left: `${(week.goal / max) * 100}%` }} title={`maqsad ${week.goal} WPM`} />
+                    <i style={{ left: `${(week.goal / max) * 100}%` }} title={`goal ${week.goal} WPM`} />
                   </div>
                   <b className="dnt-num">{v ? `${v} / ${week.goal}` : `– / ${week.goal}`}</b>
                 </div>
               );
             })}
-            <p className="dnt-small dnt-muted">Chiziq: haftalik test natijasi. Vertikal belgi: shu hafta maqsadi.</p>
+            <p className="dnt-small dnt-muted">The bar is your test result. The small line is that week&apos;s goal.</p>
           </div>
         </div>
 
         <div className="dnt-card">
           <div className="dnt-row dnt-between">
-            <h2 className="dnt-h2">Xatolar xaritasi</h2>
+            <h2 className="dnt-h2">Mistake map</h2>
             <button
               className="dnt-btn dnt-btn-sm"
               type="button"
               onClick={() => {
                 setSpeed({ ...speed, set: "weak" });
-                go("mashq");
+                go("practice");
               }}
             >
-              Zaif harflar mashqi
+              Practise weak letters
             </button>
           </div>
           <Keyboard heat={S.keys} small />
           <div className="dnt-legend">
             <span>
               <i className="h0" />
-              0–3% xato
+              0–3% mistakes
             </span>
             <span>
               <i className="h1" />
@@ -106,34 +106,34 @@ export function ResultsView() {
             </span>
             <span>
               <i className="hn" />
-              ma&apos;lumot kam
+              not enough data
             </span>
           </div>
           <p className="dnt-small dnt-muted">
             {weak.length
-              ? `Eng ko'p xato qilinayotgan harflar: ${weak.join(", ").toUpperCase()}. Bu harflarni bosish uchun qaysi barmoq ishlatilishini Qo'llanma bo'limidan ko'rib chiqing.`
-              : "Bir nechta mashqdan keyin bu yerda zaif harflaringiz ko'rinadi."}
+              ? `The letters you get wrong most: ${weak.join(", ").toUpperCase()}. See the Guide for which finger types each one.`
+              : "After a few tries, your weak letters will show up here."}
           </p>
         </div>
       </div>
 
       <div className="dnt-card">
-        <h2 className="dnt-h2">Oxirgi mashqlar</h2>
+        <h2 className="dnt-h2">Recent practice</h2>
         <div className="dnt-tablewrap">
           <table className="dnt-table">
             <thead>
               <tr>
-                <th>Sana</th>
-                <th>Mashq</th>
-                <th className="r">Tezlik</th>
-                <th className="r">Aniqlik</th>
-                <th className="r">Vaqt</th>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th className="r">Speed</th>
+                <th className="r">Accuracy</th>
+                <th className="r">Time</th>
               </tr>
             </thead>
             <tbody>
               {S.hist.length === 0 && (
                 <tr>
-                  <td colSpan={5}>Hali mashq qilinmagan.</td>
+                  <td colSpan={5}>No practice yet.</td>
                 </tr>
               )}
               {S.hist
@@ -149,7 +149,7 @@ export function ResultsView() {
                       <td>{h.m}</td>
                       <td className="r">
                         {h.w}
-                        {writing ? " s/d" : " WPM"}
+                        {writing ? " w/min" : " WPM"}
                       </td>
                       <td className="r">{writing ? "–" : `${h.a}%`}</td>
                       <td className="r">{fmtDur(h.ms)}</td>
@@ -162,13 +162,13 @@ export function ResultsView() {
       </div>
 
       <div className="dnt-card">
-        <h2 className="dnt-h2">Ma&apos;lumotlar</h2>
+        <h2 className="dnt-h2">Your data</h2>
         <p className="dnt-small dnt-muted">
-          Natijalaringiz hisobingizda saqlanadi: istalgan kompyuterdan kirsangiz, shu yerdan davom etasiz.
+          Your results are saved to your account, so you can carry on from any computer.
         </p>
         <div className="dnt-row" style={{ marginTop: 12 }}>
           <button className="dnt-btn dnt-btn-ghost" type="button" onClick={() => setConfirming(true)}>
-            Barcha natijalarni o&apos;chirish
+            Delete all my results
           </button>
         </div>
       </div>
@@ -176,9 +176,9 @@ export function ResultsView() {
       {confirming && (
         <div className="dnt-modal" role="dialog" aria-modal="true" aria-labelledby="dnt-confirm-title">
           <div className="dnt-card dnt-modal-box">
-            <h2 id="dnt-confirm-title">Barcha natijalarni o&apos;chirish</h2>
+            <h2 id="dnt-confirm-title">Delete all your results?</h2>
             <p className="dnt-muted">
-              Barcha kunlar, natijalar va statistika o&apos;chadi. Bu amalni qaytarib bo&apos;lmaydi.
+              All your lessons, results and stats will be deleted. This cannot be undone.
             </p>
             <div className="dnt-row">
               <button
@@ -192,10 +192,10 @@ export function ResultsView() {
                   setConfirming(false);
                 }}
               >
-                Ha, o&apos;chirish
+                Yes, delete
               </button>
               <button className="dnt-btn" type="button" onClick={() => setConfirming(false)}>
-                Bekor qilish
+                Cancel
               </button>
             </div>
           </div>
@@ -208,7 +208,7 @@ export function ResultsView() {
 function SpeedChart({ S }: { S: TypingState }) {
   const h = typeHist(S).slice(-60);
   if (h.length < 2) {
-    return <p className="dnt-muted dnt-small">Grafik kamida 2 ta mashqdan keyin chiziladi.</p>;
+    return <p className="dnt-muted dnt-small">The chart appears after your second try.</p>;
   }
 
   const W = 960;
@@ -230,7 +230,7 @@ function SpeedChart({ S }: { S: TypingState }) {
 
   return (
     <div className="dnt-chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Tezlik grafigi">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Speed chart">
         {grid.map((v) => (
           <g key={v}>
             <line x1={pl} x2={W - pr} y1={y(v)} y2={y(v)} style={{ stroke: "var(--line)" }} />
@@ -255,7 +255,7 @@ function SpeedChart({ S }: { S: TypingState }) {
           style={{ stroke: "var(--good)" }}
         />
         <text x={W - pr} y={y(55) - 6} fontSize="11" textAnchor="end" fontWeight="700" style={{ fill: "var(--good)" }}>
-          maqsad 55
+          goal 55
         </text>
         <path d={area} fillOpacity=".08" style={{ fill: "var(--accent)" }} />
         <polyline

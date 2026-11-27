@@ -35,7 +35,7 @@ export function TypingSettingsEditor({ initial }: { initial: TypingSettings }) {
 
   return (
     <section className="rounded-xl bg-white p-6 shadow-[0_1px_2px_rgba(11,17,32,.08)]">
-      <h2 className="text-sm font-bold text-ink">Typing Pro</h2>
+      <h2 className="text-sm font-bold text-ink">Typing Mastery</h2>
       <p className="mt-1.5 max-w-[62ch] text-[13px] leading-relaxed text-ink-muted">
         The six-week touch-typing course in the student menu. Each student&apos;s progress is saved to
         their account.
@@ -46,8 +46,8 @@ export function TypingSettingsEditor({ initial }: { initial: TypingSettings }) {
           <p className="text-sm font-semibold text-ink">Paid plans only</p>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
             {settings.paidOnly
-              ? "Only students on the Student or Premium plan can open Typing Pro. Free accounts see a locked page."
-              : "Every signed-in student can open Typing Pro."}
+              ? "Only students on the Student or Premium plan can open Typing Mastery. Free accounts see a locked page."
+              : "Every signed-in student can open Typing Mastery."}
           </p>
         </div>
         <button
@@ -94,7 +94,7 @@ export function TypingSettingsEditor({ initial }: { initial: TypingSettings }) {
             onChange={(e) => setSettings({ ...settings, teacherPin: e.target.value })}
           />
           <span className="mt-1 block text-xs font-normal text-ink-subtle">
-            Typed in Reja on a student&apos;s account to open all 42 days. 4–12 digits.
+            Typed on the Plan page of a student&apos;s account to open all 42 days. 4–12 digits.
           </span>
         </label>
         <label className="block text-[13px] font-semibold text-ink">

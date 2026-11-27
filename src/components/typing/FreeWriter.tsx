@@ -90,20 +90,20 @@ export function FreeWriter({
       <div className="dnt-live">
         <span className="dnt-num">
           {fmtDur(left)}
-          <small>qoldi</small>
+          <small>left</small>
         </span>
         <span className="dnt-num" style={{ color: words >= p.words ? "var(--good)" : "var(--accent)" }}>
           {words}
-          <small>/ {p.words} so&apos;z</small>
+          <small>/ {p.words} words</small>
         </span>
         <span className="dnt-num">
           {wpm}
-          <small>so&apos;z / daqiqa</small>
+          <small>words / min</small>
         </span>
       </div>
       <textarea
         className="dnt-textarea"
-        placeholder="Javobingizni shu yerga yozing. Vaqt birinchi harf bosilganda boshlanadi."
+        placeholder="Type your answer here. The timer starts when you type the first letter."
         spellCheck={false}
         autoComplete="off"
         autoCorrect="off"
@@ -125,43 +125,43 @@ export function FreeWriter({
       />
       <div className="dnt-row">
         <button className="dnt-btn dnt-btn-pri" type="button" onClick={() => finish(Date.now())}>
-          Yakunlash
+          Finish
         </button>
         <button className="dnt-btn" type="button" onClick={reset}>
-          Qaytadan
+          Start again
         </button>
         <span className="dnt-small dnt-muted">
-          Imtihondagi kabi nusxa qo&apos;yish (paste) va avtomatik tuzatish yo&apos;q.
+          Like the real exam, there is no pasting and no spell check.
         </span>
       </div>
 
-      {notStarted && <p className="dnt-small dnt-muted">Avval javob yozishni boshlang.</p>}
+      {notStarted && <p className="dnt-small dnt-muted">Start typing your answer first.</p>}
 
       {result && (
         <div className={`dnt-result ${result.pass ? "pass" : "fail"}`}>
           <div className="dnt-result-head">
             <span className={`dnt-chip ${result.pass ? "dnt-chip-good" : "dnt-chip-bad"}`}>
-              {result.pass ? "Topshiriq bajarildi" : "So'zlar yetmadi"}
+              {result.pass ? "Task complete" : "Not enough words"}
             </span>
           </div>
           <div className="dnt-big">
             <div>
               <b className="dnt-num">{result.words}</b>
-              <span>so&apos;z</span>
+              <span>words</span>
             </div>
             <div>
               <b className="dnt-num">{fmtDur(result.ms)}</b>
-              <span>sarflangan vaqt</span>
+              <span>time used</span>
             </div>
             <div>
               <b className="dnt-num">{result.rate}</b>
-              <span>so&apos;z / daqiqa</span>
+              <span>words / min</span>
             </div>
           </div>
           <p>
             {result.pass
-              ? "Endi matnni bir marta o'qib chiqing va xatolarni toping. Imtihonda oxirgi 2–3 daqiqani tekshirishga qoldiring."
-              : `Kamida ${p.words} so'z yozish kerak edi. Rejaga ko'p vaqt ketgan bo'lsa, keyingi safar rejani 3 daqiqada tugating.`}
+              ? "Now read your answer once and look for mistakes. In the exam, save the last 2–3 minutes for checking."
+              : `You needed at least ${p.words} words. If planning took too long, try to finish your plan in 3 minutes next time.`}
           </p>
           {actions && <div className="dnt-row">{actions(result, reset)}</div>}
         </div>

@@ -52,14 +52,14 @@ export async function POST(request: Request) {
   const now = Date.now();
   const record = failures.get(auth.user.id);
   if (record && now - record.since < WINDOW_MS && record.count >= MAX_TRIES) {
-    return Response.json({ error: "Juda ko'p urinish. 10 daqiqadan keyin qayta urining." }, { status: 429 });
+    return Response.json({ error: "Too many tries. Try again in 10 minutes." }, { status: 429 });
   }
 
   const pin = auth.settings.teacherPin;
   if (!pin || !samePin(parsed.data.pin, pin)) {
     const fresh = !record || now - record.since >= WINDOW_MS;
     failures.set(auth.user.id, { count: fresh ? 1 : record.count + 1, since: fresh ? now : record.since });
-    return Response.json({ error: "PIN noto'g'ri" }, { status: 403 });
+    return Response.json({ error: "Wrong PIN" }, { status: 403 });
   }
 
   failures.delete(auth.user.id);

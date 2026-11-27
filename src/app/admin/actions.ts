@@ -1204,7 +1204,7 @@ const typingSettingsSchema = z.object({
   reportSecret: z.string().trim().min(12, "The secret must be at least 12 characters").max(200),
 });
 
-/** Who may open Typing Pro, the teacher PIN and the report-card secret. */
+/** Who may open Typing Mastery, the teacher PIN and the report-card secret. */
 export async function updateTypingSettings(input: unknown): Promise<ActionResult> {
   const admin = await assertAdmin();
   if (!admin) return { ok: false, error: "Not allowed" };
@@ -1218,8 +1218,8 @@ export async function updateTypingSettings(input: unknown): Promise<ActionResult
   return {
     ok: true,
     message: parsed.data.paidOnly
-      ? "Typing Pro saved: paid plans only."
-      : "Typing Pro saved: open to every signed-in student.",
+      ? "Typing Mastery saved: paid plans only."
+      : "Typing Mastery saved: open to every signed-in student.",
   };
 }
 

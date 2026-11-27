@@ -85,6 +85,8 @@ export const en = {
   nav: [
     { href: "/results", label: "Student results" },
     { href: "/#practice", label: "Practice tests" },
+    // Signed-out visitors are sent to log in first, then land on the course.
+    { href: "/typing", label: "Typing mastery" },
     { href: "/pricing", label: "Plans" },
     { href: "/#about", label: "About me" },
     { href: "/#testimonials", label: "Reviews" },

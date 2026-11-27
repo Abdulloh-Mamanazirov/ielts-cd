@@ -1,5 +1,5 @@
 /**
- * Typing Pro course logic with no DOM in it: text generators, the lesson
+ * Typing course logic with no DOM in it: text generators, the lesson
  * rules (what is open, what counts as done) and the statistics. A port of
  * the original app.js; behaviour is kept as it was.
  */
@@ -248,7 +248,7 @@ export function weekOf(i: number): number {
 }
 
 export function dayLabel(i: number): string {
-  return `${weekOf(i) + 1}-hafta · ${(i % 7) + 1}-kun`;
+  return `Week ${weekOf(i) + 1} · Day ${(i % 7) + 1}`;
 }
 
 /** Consecutive days with any practice, counting back from today (or yesterday). */

@@ -194,7 +194,7 @@ export function TypeBox(props: TypeBoxProps) {
       <div className="dnt-live">
         <span className="dnt-num">
           {first}
-          <small>{dur ? "soniya" : "%"}</small>
+          <small>{dur ? "sec left" : "% done"}</small>
         </span>
         <span className="dnt-num">
           {st.wpm}
@@ -202,7 +202,7 @@ export function TypeBox(props: TypeBoxProps) {
         </span>
         <span className="dnt-num">
           {st.acc}
-          <small>% aniqlik</small>
+          <small>% accuracy</small>
         </span>
       </div>
 
@@ -236,7 +236,7 @@ export function TypeBox(props: TypeBoxProps) {
             })}
           </div>
         </div>
-        <div className="dnt-blurmsg">Shu yerni bosing va yozishni boshlang</div>
+        <div className="dnt-blurmsg">Click here and start typing</div>
       </div>
 
       <div className="dnt-hint">{hint}</div>

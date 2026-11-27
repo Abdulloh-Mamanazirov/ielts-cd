@@ -25,13 +25,13 @@ import { InvalidResult, ResultCard } from "./Result";
 function goalChips(p: Lesson, day: number): string[] {
   if (p.t === "free") {
     const pr = PROMPTS[p.prompt ?? ""];
-    return [`${pr.mins} daqiqa`, `kamida ${pr.words} so'z`];
+    return [`${pr.mins} minutes`, `at least ${pr.words} words`];
   }
   const g: string[] = [];
-  if (p.dur) g.push(`${p.dur} soniya`);
-  if (p.acc) g.push(`aniqlik ≥ ${p.acc}%`);
-  if (p.wpm) g.push(`tezlik ≥ ${p.wpm} WPM`);
-  if (p.t === "test") g.push(`maqsad: ${WEEKS[weekOf(day)].goal} WPM`);
+  if (p.dur) g.push(`${p.dur} seconds`);
+  if (p.acc) g.push(`accuracy ${p.acc}%+`);
+  if (p.wpm) g.push(`speed ${p.wpm}+ WPM`);
+  if (p.t === "test") g.push(`goal: ${WEEKS[weekOf(day)].goal} WPM`);
   return g;
 }
 
@@ -57,7 +57,7 @@ export function LessonView() {
               {dayLabel(day)}
               {p.t === "test" ? " · TEST" : ""}
             </span>
-            {st?.done && <span className="dnt-chip dnt-chip-good">Bajarildi</span>}
+            {st?.done && <span className="dnt-chip dnt-chip-good">Done</span>}
           </div>
           <h1>{p.title}</h1>
           <p className="dnt-muted">{p.desc}</p>
@@ -71,14 +71,14 @@ export function LessonView() {
               </span>
             ))}
           </div>
-          <div className="dnt-reps" aria-label="Muvaffaqiyatli urinishlar">
+          <div className="dnt-reps" aria-label="Successful attempts">
             {Array.from({ length: reps }, (_, r) => (
               <i key={r} className={r < have ? "ok" : undefined} />
             ))}
           </div>
           <div className="dnt-row">
             <button className="dnt-btn dnt-btn-sm" type="button" disabled={day === 0} onClick={() => setCur(day - 1)}>
-              ← Oldingi
+              ← Previous
             </button>
             <button
               className="dnt-btn dnt-btn-sm"
@@ -86,7 +86,7 @@ export function LessonView() {
               disabled={day >= TOTAL_DAYS - 1 || !canOpen(S, day + 1)}
               onClick={() => setCur(day + 1)}
             >
-              Keyingi →
+              Next →
             </button>
           </div>
         </div>
@@ -149,11 +149,11 @@ function TypingLesson({ day }: { day: number }) {
     });
 
     let message: string;
-    if (justDone) message = "Bugungi dars bajarildi. Hisobot kartangiz tayyor: uni o'qituvchingizga yuboring.";
-    else if (next.done) message = "Bu dars allaqachon bajarilgan. Qo'shimcha urinish ham statistikaga qo'shildi.";
-    else if (pass) message = `Yaxshi! Darsni tugatish uchun yana ${(p.reps ?? 1) - next.reps} marta muvaffaqiyatli bajaring.`;
-    else if (!passAcc) message = `Aniqlik ${p.acc}% dan past. Sekinroq yozing va har bir harfga e'tibor bering.`;
-    else message = `Aniqlik yaxshi, lekin tezlik ${p.wpm} WPM dan past. Ritmni saqlab, yana urinib ko'ring.`;
+    if (justDone) message = "Lesson complete! Your report card is ready. Send it to your teacher.";
+    else if (next.done) message = "You already finished this lesson. This extra try still counts in your results.";
+    else if (pass) message = `Good! ${(p.reps ?? 1) - next.reps} more successful ${(p.reps ?? 1) - next.reps === 1 ? "try" : "tries"} to finish this lesson.`;
+    else if (!passAcc) message = `Your accuracy was below ${p.acc}%. Slow down and focus on each letter.`;
+    else message = `Good accuracy, but your speed was below ${p.wpm} WPM. Keep a steady rhythm and try again.`;
 
     setOutcome({
       kind: "result",
@@ -175,17 +175,17 @@ function TypingLesson({ day }: { day: number }) {
       keyboard={{
         dim: p.t === "letters" ? { letters: p.set ?? "", shift: Boolean(p.punct), punct: Boolean(p.punct) } : null,
       }}
-      ariaLabel="Yozish maydoni. Bosing va yozishni boshlang."
+      ariaLabel="Typing area. Click and start typing."
       autoFocus={round.n > 0}
       hint={
         <>
           <span>
-            <kbd>Tab</kbd> yoki <kbd>Esc</kbd>: qaytadan boshlash
+            <kbd>Tab</kbd> or <kbd>Esc</kbd>: start again
           </span>
           <span>
-            <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>: so&apos;zni o&apos;chirish
+            <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>: delete a word
           </span>
-          <span>Vaqt birinchi harf bosilganda boshlanadi</span>
+          <span>The timer starts when you type the first letter</span>
         </>
       }
       onDone={onDone}
@@ -204,18 +204,18 @@ function TypingLesson({ day }: { day: number }) {
                 type="button"
                 onClick={() => {
                   setRepDay(day);
-                  go("hisobot");
+                  go("report");
                 }}
               >
-                Hisobot kartasini ochish
+                Open report card
               </button>
               <button className="dnt-btn" type="button" onClick={startRep}>
-                Yana mashq qilish
+                Practise again
               </button>
             </>
           ) : (
             <button className="dnt-btn dnt-btn-pri" type="button" onClick={startRep}>
-              Davom etish
+              Continue
             </button>
           )}
         </ResultCard>
@@ -260,14 +260,14 @@ function WritingLesson({ day }: { day: number }) {
               type="button"
               onClick={() => {
                 setRepDay(day);
-                go("hisobot");
+                go("report");
               }}
             >
-              Hisobot kartasini ochish
+              Open report card
             </button>
           )}
           <button className="dnt-btn" type="button" onClick={() => setRound((n) => n + 1)}>
-            Qaytadan yozish
+            Write it again
           </button>
         </>
       )}

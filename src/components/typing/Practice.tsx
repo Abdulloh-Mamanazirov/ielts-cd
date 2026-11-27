@@ -10,21 +10,21 @@ import { useTyping } from "./store";
 import { TypeBox } from "./TypeBox";
 
 const SETNAME: Record<SpeedSet, string> = {
-  common: "oddiy",
-  academic: "akademik",
-  ielts: "IELTS matn",
-  weak: "zaif harflar",
+  common: "everyday words",
+  academic: "academic words",
+  ielts: "IELTS text",
+  weak: "weak letters",
 };
 
 const TASKS: Array<[string, string]> = [
-  ["t1a", "Task 1 · Internet access (20 daq)"],
-  ["t1b", "Task 1 · Student activities (20 daq)"],
-  ["t1c", "Task 1 · Tourist attractions (20 daq)"],
-  ["t2a", "Task 2 · Foreign languages at school (40 daq)"],
-  ["t2b", "Task 2 · Sports facilities and health (40 daq)"],
-  ["t2c", "Task 2 · Public services vs the arts (40 daq)"],
-  ["t2d", "Task 2 · Online shopping (40 daq)"],
-  ["mock", "To'liq mock · Task 1 + Task 2 (60 daq)"],
+  ["t1a", "Task 1 · Internet access (20 min)"],
+  ["t1b", "Task 1 · Student activities (20 min)"],
+  ["t1c", "Task 1 · Tourist attractions (20 min)"],
+  ["t2a", "Task 2 · Foreign languages at school (40 min)"],
+  ["t2b", "Task 2 · Sports facilities and health (40 min)"],
+  ["t2c", "Task 2 · Public services vs the arts (40 min)"],
+  ["t2d", "Task 2 · Online shopping (40 min)"],
+  ["mock", "Full mock · Task 1 + Task 2 (60 min)"],
 ];
 
 function Seg<T extends string | number>({
@@ -54,15 +54,15 @@ export function PracticeView() {
     <>
       <div className="dnt-pagehead">
         <div>
-          <h1>Erkin mashq</h1>
+          <h1>Practice</h1>
           <p className="dnt-muted">
-            Dars tugagach yoki ixtiyoriy vaqtda qo&apos;shimcha mashq qiling. Natijalar statistikaga qo&apos;shiladi.
+            Extra practice, any time you like. Everything you do here counts in your results.
           </p>
         </div>
         <Seg<"speed" | "write">
           options={[
-            ["speed", "Tezlik testi"],
-            ["write", "Writing mashqi"],
+            ["speed", "Speed test"],
+            ["write", "Writing practice"],
           ]}
           isOn={(v) => v === mode}
           onPick={setMode}
@@ -92,7 +92,7 @@ function SpeedTest() {
 
   const onDone = (r: TypingStats) => {
     const prevBest = bestW(S);
-    const label = `Erkin test · ${speed.dur}s · ${SETNAME[speed.set]}${speed.punct ? " · tinish" : ""}${speed.nums ? " · raqam" : ""}`;
+    const label = `Speed test · ${speed.dur}s · ${SETNAME[speed.set]}${speed.punct ? " · punctuation" : ""}${speed.nums ? " · numbers" : ""}`;
     update((d) => record(d, label, r, null, "free"));
     setOutcome({ kind: "result", stats: r, best: r.wpm > prevBest, prevBest });
   };
@@ -112,18 +112,18 @@ function SpeedTest() {
         />
         <Seg<SpeedSet>
           options={[
-            ["common", "oddiy"],
-            ["academic", "akademik"],
-            ["ielts", "IELTS matn"],
-            ["weak", "zaif harflar"],
+            ["common", "everyday words"],
+            ["academic", "academic words"],
+            ["ielts", "IELTS text"],
+            ["weak", "weak letters"],
           ]}
           isOn={(v) => v === speed.set}
           onPick={(set) => change({ ...speed, set })}
         />
         <Seg<"punct" | "nums">
           options={[
-            ["punct", "tinish belgilari"],
-            ["nums", "raqamlar"],
+            ["punct", "punctuation"],
+            ["nums", "numbers"],
           ]}
           isOn={(v) => speed[v]}
           onPick={(v) => change({ ...speed, [v]: !speed[v] })}
@@ -135,11 +135,11 @@ function SpeedTest() {
         text={round.text}
         gen={gen}
         dur={speed.dur}
-        ariaLabel="Test yozish maydoni"
+        ariaLabel="Speed test typing area"
         autoFocus={round.focus}
         hint={
           <span>
-            <kbd>Tab</kbd> yoki <kbd>Esc</kbd>: yangi test
+            <kbd>Tab</kbd> or <kbd>Esc</kbd>: new test
           </span>
         }
         onDone={onDone}
@@ -153,11 +153,11 @@ function SpeedTest() {
           <ResultCard
             stats={outcome.stats}
             pass
-            message={outcome.best ? "Yangi shaxsiy rekord!" : `Eng yaxshi natijangiz: ${outcome.prevBest} WPM.`}
-            chip={outcome.best ? { label: "Rekord", tone: "good" } : { label: "Natija", tone: "accent" }}
+            message={outcome.best ? "New personal best!" : `Your best so far: ${outcome.prevBest} WPM.`}
+            chip={outcome.best ? { label: "Personal best", tone: "good" } : { label: "Result", tone: "accent" }}
           >
             <button className="dnt-btn dnt-btn-pri" type="button" onClick={() => restart()}>
-              Yangi test
+              New test
             </button>
           </ResultCard>
         )}
@@ -176,7 +176,7 @@ function WritingPractice() {
     <div className="dnt-stack">
       <div className="dnt-card dnt-row dnt-options">
         <label className="dnt-small dnt-muted" htmlFor="dnt-task">
-          Topshiriq:
+          Task:
         </label>
         <select
           id="dnt-task"
@@ -199,11 +199,11 @@ function WritingPractice() {
         promptKey={task}
         onTime={addTime}
         onDone={(res) =>
-          update((d) => record(d, `Writing mashqi · ${label}`, { wpm: res.rate, acc: 0, ms: res.ms }, null, "write"))
+          update((d) => record(d, `Writing practice · ${label}`, { wpm: res.rate, acc: 0, ms: res.ms }, null, "write"))
         }
         actions={() => (
           <button className="dnt-btn" type="button" onClick={() => setRound((n) => n + 1)}>
-            Qaytadan yozish
+            Write it again
           </button>
         )}
       />
