@@ -7,7 +7,7 @@ import { EventForm } from "@/components/admin/EventForm";
 import { SpeakingBandCell } from "@/components/admin/SpeakingBandCell";
 import { prisma } from "@/lib/db";
 import { asDateTimeInput, eventTestOptions } from "@/lib/events/admin";
-import { eventRoster, type RosterRow } from "@/lib/events/service";
+import { eventRoster, type RosterRow, type SectionScore } from "@/lib/events/service";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -148,8 +148,8 @@ export default async function EventAdminPage({ params }: { params: Promise<{ id:
                           )}
                         </td>
                         <td className="px-3 py-3 text-ink-muted">{row.phone ?? "—"}</td>
-                        <Band value={row.listening} />
-                        <Band value={row.reading} />
+                        <Band value={row.listening} score={row.listeningScore} />
+                        <Band value={row.reading} score={row.readingScore} />
                         <Band value={row.writing} />
                         {/* Speaking is examined face to face and typed in here. */}
                         <td className="px-3 py-3 text-right">
@@ -212,10 +212,15 @@ export default async function EventAdminPage({ params }: { params: Promise<{ id:
   );
 }
 
-function Band({ value }: { value: number | null }) {
+function Band({ value, score }: { value: number | null; score?: SectionScore | null }) {
   return (
-    <td className="px-3 py-3 text-right font-bold tabular-nums text-ink">
+    <td className="whitespace-nowrap px-3 py-3 text-right font-bold tabular-nums text-ink">
       {value !== null ? value.toFixed(1) : <span className="text-ink-faint">—</span>}
+      {score && (
+        <span className="ml-1 text-[11px] font-semibold text-ink-subtle">
+          ({score.correct}/{score.total})
+        </span>
+      )}
     </td>
   );
 }

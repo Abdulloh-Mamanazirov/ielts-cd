@@ -136,6 +136,8 @@ export async function attemptIsInEvent(fullMockId: string | null): Promise<boole
   return Boolean(mock?.eventId);
 }
 
+export type SectionScore = { correct: number; total: number };
+
 export type RosterRow = {
   participantId: string;
   userId: string;
@@ -146,6 +148,9 @@ export type RosterRow = {
   fullMockId: string | null;
   listening: number | null;
   reading: number | null;
+  /** Questions answered correctly, for the auto-marked sections. */
+  listeningScore: SectionScore | null;
+  readingScore: SectionScore | null;
   writing: number | null;
   /** Entered by the instructor after the face-to-face interview. */
   speaking: number | null;
@@ -171,7 +176,13 @@ export async function eventRoster(eventId: string): Promise<RosterRow[]> {
           status: true,
           overallBand: true,
           attempts: {
-            select: { id: true, status: true, band: true, test: { select: { skill: true } } },
+            select: {
+              id: true,
+              status: true,
+              band: true,
+              rawScore: true,
+              test: { select: { skill: true, totalQuestions: true } },
+            },
           },
         },
       },
@@ -182,6 +193,11 @@ export async function eventRoster(eventId: string): Promise<RosterRow[]> {
     const attempts = row.fullMock?.attempts ?? [];
     const bandFor = (skill: string) =>
       attempts.find((attempt) => attempt.test.skill === skill)?.band ?? null;
+    const scoreFor = (skill: string): SectionScore | null => {
+      const attempt = attempts.find((a) => a.test.skill === skill);
+      if (!attempt || attempt.rawScore === null) return null;
+      return { correct: attempt.rawScore, total: attempt.test.totalQuestions };
+    };
     const writing = attempts.find((a) => a.test.skill === "WRITING") ?? null;
 
     let state: RosterRow["state"] = "joined";
@@ -202,6 +218,8 @@ export async function eventRoster(eventId: string): Promise<RosterRow[]> {
       fullMockId: row.fullMock?.id ?? null,
       listening: bandFor("LISTENING"),
       reading: bandFor("READING"),
+      listeningScore: scoreFor("LISTENING"),
+      readingScore: scoreFor("READING"),
       writing: bandFor("WRITING"),
       speaking: row.speakingBand,
       overall: row.fullMock?.overallBand ?? null,
