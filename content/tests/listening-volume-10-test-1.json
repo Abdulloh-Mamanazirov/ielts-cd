@@ -1,0 +1,619 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "title": "IELTS Listening — Volume 10, Test 1",
+    "totalQuestions": 40,
+    "durationSeconds": 1800,
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part 1",
+        "instructionsHtml": "<h3>Part 1</h3><p>Listen and answer questions 1–10.</p>",
+        "groups": [
+          {
+            "id": "part-1-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 1,
+            "rubricHtml": "<h3>Questions 1–10</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD ONLY</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Volunteering at Mountain Festival</div><p class=\"sub-head\">Festival information</p><ul class=\"notes-list\"><li>Volunteers should arrive on Friday {{1}}.</li><li>A {{2}} is recommended for outdoors.</li><li>Bring {{3}} for purchases.</li><li>The bicycle parking area has good {{4}}.</li><li>A free {{5}} will operate during the festival.</li><li>Volunteers should collect a {{6}} at the entrance.</li></ul><p class=\"sub-head\">Accommodation</p><ul class=\"notes-list\"><li>Volunteers can be accommodated in tents.</li><li>Remember to bring bedding and a {{7}}.</li></ul><p class=\"sub-head\">Volunteer information</p><ul class=\"notes-list\"><li>In the canteen, less experienced volunteers will be washing dishes.</li><li>A ticket for {{8}} is provided for all volunteers.</li><li>Hand in the form with information about your {{9}} in case there is a problem.</li><li>The First Aid area helps with minor problems and {{10}} is also provided if needed.</li></ul></div>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part 2",
+        "instructionsHtml": "<h3>Part 2</h3><p>Listen and answer questions 11–20.</p>",
+        "groups": [
+          {
+            "id": "part-2-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 11–15</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p><p><strong>Bay Life Sea Trips</strong></p>",
+            "questions": [
+              {
+                "number": 11,
+                "textHtml": "How does Bay Life differ from other similar companies?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "It has scientists on board."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "It was established only recently."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "It owns a large number of boats."
+                  }
+                ]
+              },
+              {
+                "number": 12,
+                "textHtml": "How does Bay Life maximise opportunities for observing marine life?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "It searches in a very wide area."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "It allows plenty of time for its trips."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "It follows the creatures closely."
+                  }
+                ]
+              },
+              {
+                "number": 13,
+                "textHtml": "What does the speaker say about observing dolphins on Bay Life trips?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "They can only be seen in certain seasons."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "Only shallow-water species can be seen."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They can occasionally be seen in very large groups."
+                  }
+                ]
+              },
+              {
+                "number": 14,
+                "textHtml": "Under what circumstances might Bay Life cancel a boat trip?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "if it rains"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "if there are too few bookings"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "if a crew member is sick"
+                  }
+                ]
+              },
+              {
+                "number": 15,
+                "textHtml": "What information does the speaker give about private group trips?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "The trips can be adapted."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "Charges are fixed."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "There are age restrictions."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-2",
+            "type": "completion",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 16–20</h3><p>Complete the flow-chart below.</p><p>Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 16–20.</p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "a short paragraph"
+              },
+              {
+                "letter": "B",
+                "textHtml": "a picture"
+              },
+              {
+                "letter": "C",
+                "textHtml": "the answers"
+              },
+              {
+                "letter": "D",
+                "textHtml": "the competition rules"
+              },
+              {
+                "letter": "E",
+                "textHtml": "the papers"
+              },
+              {
+                "letter": "F",
+                "textHtml": "a title"
+              },
+              {
+                "letter": "G",
+                "textHtml": "your prize"
+              }
+            ],
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">How to enter the competition</div><div class=\"flow-box\">Buy the Baytown Gazette and check {{16}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">Choose {{17}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">Put {{18}} on the back</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">Add {{19}} on a separate sheet</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">Secure and submit your entry {{20}}</div></div>"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Part 3",
+        "instructionsHtml": "<h3>Part 3</h3><p>Listen and answer questions 21–30.</p>",
+        "groups": [
+          {
+            "id": "part-3-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 21–26</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p><p><strong>Dissertation on learners’ vocabulary notebooks</strong></p>",
+            "questions": [
+              {
+                "number": 21,
+                "textHtml": "What did all the participants in Jeff’s study have in common?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "They had the same teacher."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "They studied at the same school."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They were at a similar language level."
+                  }
+                ]
+              },
+              {
+                "number": 22,
+                "textHtml": "What does Jeff say was most difficult?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "managing his workload"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "motivating the participants"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "linking theory and practice"
+                  }
+                ]
+              },
+              {
+                "number": 23,
+                "textHtml": "What was the main reason for students noting down a particular word?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "Their teacher told them to write it."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "They had never seen it before."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They recognised it, but couldn’t use it."
+                  }
+                ]
+              },
+              {
+                "number": 24,
+                "textHtml": "Jeff feels that the students need to make better choices when",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "assessing the usefulness of new words."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "identifying examples of new words in texts."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "writing definitions of new words."
+                  }
+                ]
+              },
+              {
+                "number": 25,
+                "textHtml": "What is the main difference between Jeff’s research and James Morgan’s?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "Morgan avoided statistics."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "Morgan did not interview his participants."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "Morgan reached very different conclusions."
+                  }
+                ]
+              },
+              {
+                "number": 26,
+                "textHtml": "Jeff agrees with James Morgan’s view that learners should record more",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "nouns."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "phrases."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "translations."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-2",
+            "type": "matching",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 27–30</h3><p>What action will Jeff take next with each of the following parts of his dissertation?</p><p>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 27–30.</p><p><strong>Actions</strong></p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "add information from other sources"
+              },
+              {
+                "letter": "B",
+                "textHtml": "rewrite it more critically"
+              },
+              {
+                "letter": "C",
+                "textHtml": "give it a new title"
+              },
+              {
+                "letter": "D",
+                "textHtml": "shorten it"
+              },
+              {
+                "letter": "E",
+                "textHtml": "divide it into sections"
+              },
+              {
+                "letter": "F",
+                "textHtml": "remove it"
+              }
+            ],
+            "questions": [
+              {
+                "number": 27,
+                "textHtml": "Introduction"
+              },
+              {
+                "number": 28,
+                "textHtml": "Methodology"
+              },
+              {
+                "number": 29,
+                "textHtml": "Discussion"
+              },
+              {
+                "number": 30,
+                "textHtml": "Conclusion"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Part 4",
+        "instructionsHtml": "<h3>Part 4</h3><p>Listen and answer questions 31–40.</p>",
+        "groups": [
+          {
+            "id": "part-4-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 31–37</h3><p>Complete the notes below.</p><p>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Construction Materials</div><p class=\"sub-head\">Sources</p><ul class=\"notes-list\"><li>Manufactured<ul><li>e.g. {{31}}</li></ul></li><li>Natural (usually undergo {{32}} before use)<ul><li>wood (cut and {{33}}) → timber treated with preservatives</li><li>stone (cut and {{34}})</li></ul></li></ul><p class=\"sub-head\">Selection</p><ul class=\"notes-list\"><li>Two main considerations:</li><li>{{35}}</li><li>effect on environment: a lot of energy needed<ul><li>to produce material, e.g. aluminium</li><li>to transport material, e.g. timber</li></ul></li></ul><p class=\"sub-head\">Properties</p><ul class=\"notes-list\"><li>appearance of individual materials may vary, e.g. in colour and texture (brick and stone), or in {{36}} (timber)</li><li>mathematical formulae used to describe properties, because {{37}} are too subjective</li><li>values for reflectance are available for many materials</li></ul></div>"
+          },
+          {
+            "id": "part-4-group-2",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 3,
+            "rubricHtml": "<h3>Questions 38–40</h3><p>Complete the table below.</p><p>Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><table class=\"q-table\"><tr><th>Material</th><th>Reflectance</th></tr><tr><td>polished silver</td><td>almost 1.0</td></tr><tr><td>plaster painted white</td><td>approx. {{38}}</td></tr><tr><td>quarry tiles</td><td>approx. {{39}}</td></tr><tr><td>{{40}}</td><td>almost 0.0</td></tr></table></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "morning"
+        ],
+        "type": "Note completion"
+      },
+      "2": {
+        "accepted": [
+          "hat"
+        ],
+        "type": "Note completion"
+      },
+      "3": {
+        "accepted": [
+          "cash"
+        ],
+        "type": "Note completion"
+      },
+      "4": {
+        "accepted": [
+          "security"
+        ],
+        "type": "Note completion"
+      },
+      "5": {
+        "accepted": [
+          "bus"
+        ],
+        "type": "Note completion"
+      },
+      "6": {
+        "accepted": [
+          "pass"
+        ],
+        "type": "Note completion"
+      },
+      "7": {
+        "accepted": [
+          "towel"
+        ],
+        "type": "Note completion"
+      },
+      "8": {
+        "accepted": [
+          "meals",
+          "food",
+          "dinner"
+        ],
+        "type": "Note completion"
+      },
+      "9": {
+        "accepted": [
+          "contact"
+        ],
+        "type": "Note completion"
+      },
+      "10": {
+        "accepted": [
+          "water"
+        ],
+        "type": "Note completion"
+      },
+      "11": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "12": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "13": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "14": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "15": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "16": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "17": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "18": {
+        "accepted": [
+          "f"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "19": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "20": {
+        "accepted": [
+          "e"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "21": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "22": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "23": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "24": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "25": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "26": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "27": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Matching"
+      },
+      "28": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Matching"
+      },
+      "29": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Matching"
+      },
+      "30": {
+        "accepted": [
+          "e"
+        ],
+        "type": "Matching"
+      },
+      "31": {
+        "accepted": [
+          "plastic"
+        ],
+        "type": "Note completion"
+      },
+      "32": {
+        "accepted": [
+          "processing"
+        ],
+        "type": "Note completion"
+      },
+      "33": {
+        "accepted": [
+          "seasoned"
+        ],
+        "type": "Note completion"
+      },
+      "34": {
+        "accepted": [
+          "polished"
+        ],
+        "type": "Note completion"
+      },
+      "35": {
+        "accepted": [
+          "cost"
+        ],
+        "type": "Note completion"
+      },
+      "36": {
+        "accepted": [
+          "grain patterns"
+        ],
+        "type": "Note completion"
+      },
+      "37": {
+        "accepted": [
+          "words"
+        ],
+        "type": "Note completion"
+      },
+      "38": {
+        "accepted": [
+          "0.8",
+          ".8"
+        ],
+        "type": "Table completion"
+      },
+      "39": {
+        "accepted": [
+          "0.1",
+          ".1"
+        ],
+        "type": "Table completion"
+      },
+      "40": {
+        "accepted": [
+          "black velvet"
+        ],
+        "type": "Table completion"
+      }
+    },
+    "sets": []
+  },
+  "slug": "listening-volume-10-test-1",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 1
+}

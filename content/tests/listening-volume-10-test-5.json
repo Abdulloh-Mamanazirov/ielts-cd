@@ -1,0 +1,668 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "title": "IELTS Listening — Volume 10, Test 5",
+    "totalQuestions": 40,
+    "durationSeconds": 1860,
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part 1",
+        "instructionsHtml": "<h3>Part 1</h3><p>Listen and answer questions 1–10.</p>",
+        "groups": [
+          {
+            "id": "part-1-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 1–10</h3><p>Complete the table below.</p><p>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Activities for Lily</div><table class=\"q-table\"><tr><th>DAY</th><th>ACTIVITY</th><th>LOCATION</th><th>NOTES</th></tr><tr><td>Mon</td><td>Film</td><td></td><td><ul><li>Cost £{{1}} per ticket online</li><li>Buy Lily some {{2}} for the film</li></ul></td></tr><tr><td>Tues</td><td>A family {{3}}</td><td>The {{4}}</td><td><ul><li>Arrive at {{5}} am</li><li>Take Lily’s {{6}}</li></ul></td></tr><tr><td>Wed</td><td>Party for Lily’s {{7}}</td><td>A {{8}} (in the High Street)</td><td></td></tr><tr><td>Thurs</td><td>Music lesson</td><td>Akehurst’s Hall</td><td><ul><li>Don’t forget to {{9}}</li></ul></td></tr><tr><td>Fri</td><td>Storytelling</td><td>The bookshop</td><td><ul><li>Afterwards<ul><li>pick up the laundry</li><li>buy some {{10}}</li></ul></li></ul></td></tr></table></div>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part 2",
+        "instructionsHtml": "<h3>Part 2</h3><p>Listen and answer questions 11–20.</p>",
+        "groups": [
+          {
+            "id": "part-2-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 11–16</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p><p><strong>Reading support for blind people</strong></p>",
+            "questions": [
+              {
+                "number": 11,
+                "textHtml": "The charity was started in",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "1975."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "1980."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "1990."
+                  }
+                ]
+              },
+              {
+                "number": 12,
+                "textHtml": "What is the main source of donations for The Hub?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "individual supporters"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "school groups"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "local businesses"
+                  }
+                ]
+              },
+              {
+                "number": 13,
+                "textHtml": "Most people learn about volunteering at The Hub from",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "information on the internet."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "blind people who benefit from it."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "those who already work for it."
+                  }
+                ]
+              },
+              {
+                "number": 14,
+                "textHtml": "Currently, volunteers are particularly needed to",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "check lists of materials."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "put addresses on envelopes."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "check the quality of recordings."
+                  }
+                ]
+              },
+              {
+                "number": 15,
+                "textHtml": "What negative point do volunteers mention about The Hub?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "not enough heating"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "no food and drinks nearby"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "problems with parking"
+                  }
+                ]
+              },
+              {
+                "number": 16,
+                "textHtml": "What service does the speaker hope will soon be offered by The Hub?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "home visits"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "music classes"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "a reading group"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-2",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 17 and 18</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> types of reading request are growing most quickly?</p>",
+            "questions": [
+              {
+                "number": 17,
+                "textHtml": "Which <strong>TWO</strong> types of reading request are growing most quickly?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "children’s stories"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "daily newspapers"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "novels"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "school textbooks"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "magazines"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-3",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 19 and 20</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> types of text do volunteers find it most difficult to read aloud?</p>",
+            "questions": [
+              {
+                "number": 19,
+                "textHtml": "Which <strong>TWO</strong> types of text do volunteers find it most difficult to read aloud?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "knitting instructions"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "technical handbooks"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "sports results"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "summaries of chess games"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "descriptions of cars"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Part 3",
+        "instructionsHtml": "<h3>Part 3</h3><p>Listen and answer questions 21–30.</p>",
+        "groups": [
+          {
+            "id": "part-3-group-1",
+            "type": "matching",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 21–24</h3><p>What did Hannah and Martin like about each of the following sessions in ‘Opportunities in Tourism’?</p><p>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 21–24.</p><p><strong>What they liked</strong></p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "immediately useful advice"
+              },
+              {
+                "letter": "B",
+                "textHtml": "helpful for future decisions"
+              },
+              {
+                "letter": "C",
+                "textHtml": "up to date"
+              },
+              {
+                "letter": "D",
+                "textHtml": "friendly and supportive"
+              },
+              {
+                "letter": "E",
+                "textHtml": "well organized"
+              },
+              {
+                "letter": "F",
+                "textHtml": "confidence boosting"
+              },
+              {
+                "letter": "G",
+                "textHtml": "easy to remember"
+              }
+            ],
+            "questions": [
+              {
+                "number": 21,
+                "textHtml": "Seminar with recruitment specialists"
+              },
+              {
+                "number": 22,
+                "textHtml": "Employer presentations"
+              },
+              {
+                "number": 23,
+                "textHtml": "Networking event"
+              },
+              {
+                "number": 24,
+                "textHtml": "An interview with a hotel manager"
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-2",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 25–27</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>",
+            "questions": [
+              {
+                "number": 25,
+                "textHtml": "What was the purpose of the Careers Advice Module online assessment?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "to test students’ knowledge of the topic"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "to tell students which type of work would suit them"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "to raise students’ awareness of their motivation"
+                  }
+                ]
+              },
+              {
+                "number": 26,
+                "textHtml": "What did Hannah and Martin like about the visit from a career coach?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "The information given was helpful."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "The speaker was interesting."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "The session was interactive."
+                  }
+                ]
+              },
+              {
+                "number": 27,
+                "textHtml": "Why do Hannah and Martin agree that the off-campus activity day was helpful?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "It was relevant to their needs."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "It was a challenge to perform under pressure."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "It was possible to share information with other students."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-3",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 28–30</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>",
+            "questions": [
+              {
+                "number": 28,
+                "textHtml": "What did Hannah and Martin agree they learnt from the practice interviews?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "how to write a job application"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "how to use body language effectively"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "how to give evidence of their skills"
+                  }
+                ]
+              },
+              {
+                "number": 29,
+                "textHtml": "What did Hannah do as a result of tutor feedback on the course?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "She got additional help with her writing skills."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "She did extra background reading."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "She took a more active role in class discussions."
+                  }
+                ]
+              },
+              {
+                "number": 30,
+                "textHtml": "As a result of the student survey, Hannah and Martin agree improvements could be made to",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "the wording of instructions given for assignments."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "the methods used by tutors for marking."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the content of the course objectives."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Part 4",
+        "instructionsHtml": "<h3>Part 4</h3><p>Listen and answer questions 31–40.</p>",
+        "groups": [
+          {
+            "id": "part-4-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 1,
+            "rubricHtml": "<h3>Questions 31–40</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD ONLY</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Preparing an Environmental Report</div><p class=\"sub-head\">Stage I: Project description received from company</p><p class=\"sub-head\">Stage II: Area description</p><ul class=\"notes-list\"><li>list wildlife<ul><li>identify any species threatened</li></ul></li></ul><p class=\"sub-head\">Stage III: Mitigation</p><ul class=\"notes-list\"><li>suggest ways to avoid damage, e.g. for wind turbines – no building work when birds are {{31}}</li></ul><p class=\"sub-head\">Stage IV: Non-technical summary</p><ul class=\"notes-list\"><li>outline the project aims and their effect on the environment</li><li>ask for comments from the {{32}}</li></ul><p class=\"sub-head\">Stage V: Final report</p></div><div class=\"summary\"><div class=\"summary-title\">Proposal for project on Barrow Island</div><p class=\"sub-head\">Barrow Island is unusual because it is untouched by:</p><ul class=\"notes-list\"><li>non-native animals</li><li>{{33}}</li></ul><p class=\"sub-head\">Other industries on the island:</p><ul class=\"notes-list\"><li>1930s – {{34}}</li><li>1950s – {{35}}</li></ul><p class=\"sub-head\">Construction project proposed by Chandler Developers</p><p class=\"sub-head\">Project objectives:</p><ul class=\"notes-list\"><li>remove {{36}} from the oceans off the Western Australian coast</li><li>clean and convert it to a {{37}}</li><li>export it to overseas markets</li></ul><p class=\"sub-head\">Potential problems:</p><ul class=\"notes-list\"><li>marine life (especially turtles) would be stressed by {{38}} from the construction work</li><li>lost baby turtles would attract predators – especially {{39}}</li><li>people could bring pests such as {{40}}</li></ul></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "8.25"
+        ],
+        "type": "Table completion"
+      },
+      "2": {
+        "accepted": [
+          "water"
+        ],
+        "type": "Table completion"
+      },
+      "3": {
+        "accepted": [
+          "walk"
+        ],
+        "type": "Table completion"
+      },
+      "4": {
+        "accepted": [
+          "Woods"
+        ],
+        "type": "Table completion"
+      },
+      "5": {
+        "accepted": [
+          "10",
+          "ten"
+        ],
+        "type": "Table completion"
+      },
+      "6": {
+        "accepted": [
+          "boots"
+        ],
+        "type": "Table completion"
+      },
+      "7": {
+        "accepted": [
+          "cousin"
+        ],
+        "type": "Table completion"
+      },
+      "8": {
+        "accepted": [
+          "restaurant"
+        ],
+        "type": "Table completion"
+      },
+      "9": {
+        "accepted": [
+          "pay"
+        ],
+        "type": "Table completion"
+      },
+      "10": {
+        "accepted": [
+          "stamps"
+        ],
+        "type": "Table completion"
+      },
+      "11": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "12": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "13": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "14": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "15": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "16": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "21": {
+        "accepted": [
+          "g"
+        ],
+        "type": "Matching"
+      },
+      "22": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Matching"
+      },
+      "23": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Matching"
+      },
+      "24": {
+        "accepted": [
+          "f"
+        ],
+        "type": "Matching"
+      },
+      "25": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "26": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "27": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "28": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "29": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "30": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "31": {
+        "accepted": [
+          "nesting"
+        ],
+        "type": "Note completion"
+      },
+      "32": {
+        "accepted": [
+          "public"
+        ],
+        "type": "Note completion"
+      },
+      "33": {
+        "accepted": [
+          "farming"
+        ],
+        "type": "Note completion"
+      },
+      "34": {
+        "accepted": [
+          "fishing"
+        ],
+        "type": "Note completion"
+      },
+      "35": {
+        "accepted": [
+          "mining"
+        ],
+        "type": "Note completion"
+      },
+      "36": {
+        "accepted": [
+          "gas"
+        ],
+        "type": "Note completion"
+      },
+      "37": {
+        "accepted": [
+          "liquid"
+        ],
+        "type": "Note completion"
+      },
+      "38": {
+        "accepted": [
+          "noise"
+        ],
+        "type": "Note completion"
+      },
+      "39": {
+        "accepted": [
+          "sharks"
+        ],
+        "type": "Note completion"
+      },
+      "40": {
+        "accepted": [
+          "rats"
+        ],
+        "type": "Note completion"
+      }
+    },
+    "sets": [
+      {
+        "questions": [
+          17,
+          18
+        ],
+        "accepted": [
+          "d",
+          "e"
+        ],
+        "type": "Multiple choice (choose two)"
+      },
+      {
+        "questions": [
+          19,
+          20
+        ],
+        "accepted": [
+          "a",
+          "e"
+        ],
+        "type": "Multiple choice (choose two)"
+      }
+    ]
+  },
+  "slug": "listening-volume-10-test-5",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 5
+}

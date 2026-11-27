@@ -1,0 +1,791 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "title": "IELTS Reading — Volume 10, Test 8",
+    "totalQuestions": 40,
+    "durationSeconds": 3600,
+    "parts": [
+      {
+        "number": 1,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 1–13</strong>.</p>",
+        "passageHtml": "<h1>The Life of Louis Braille</h1><p class=\"passage-intro\"><em>Teacher and advocate for the blind, Louis Braille designed the coding system, based on patterns of raised dots, by which the blind can read through touch</em></p><p id=\"para-1\">Louis Braille was born in Coupvray, France on January 4, 1809, the only child of Louis and Constance Braille. His father made leather saddles and harnesses for farmers in the area. At the age of three, while playing in his father’s shop, young Louis was struck in the eye by a tool. Within weeks of the accident, the infection that had developed in his eyes took away his sight completely. Although there were few options for blind people at that time, Braille’s parents wanted their son to be educated. He attended school in their village with sighted children and followed the lessons through listening alone. He was an excellent student, mostly because of his exceptional memory.</p><p id=\"para-2\">In 1819 Braille received a scholarship that enabled him to attend the Institut National des Jeunes Aveugles (National Institute of Blind Youth) in Paris, France. He continued to excel in his studies and also began playing the piano and organ. The same year Braille entered the school, Captain Charles Barbier invented sonography, or night writing, a system of embossed symbols (standing out from the surface) that soldiers adopted to communicate silently at night on the battlefield. The fifteen-year-old Braille was inspired by a lecture Barbier gave at the Institute a few years later. Braille adapted Barbier’s system to replace the awkward embossed-word books in the Institute’s library, which were the only thing he and his classmates could use up to that point.</p><p id=\"para-3\">Louis Braille was one of many people at the school who found Barbier’s system promising; but he also discovered its shortcomings. It was quite complex (soldiers had difficulty learning it) and it was based on sounds rather than letters. Braille spent three years developing a much simpler system. Braille began experimenting with shapes cut from leather as well as nails and tacks hammered into boards. He finally settled on a six-dot code, based on the twenty-six letters of the alphabet, which could be recognized with a single contact of one finger.</p><p id=\"para-4\">By changing the number and placement of dots, he coded letters, punctuation, numbers, familiar words, scientific symbols, mathematical and musical notation, and capitalization. With the right hand the reader touched individual dots, and with the left hand he or she moved toward the next line, grasping the text as smoothly and rapidly as sighted readers. Using the Braille system, students were also able to take notes and write essays by punching dots into paper with a pointed instrument that was lined up with a metal guide. This writing technique devised by Braille was known as ‘decapoint’ and it was later developed by one of his colleagues into a machine that operated like a typewriter.</p><p id=\"para-5\">At the age of twenty, Braille published a written account describing the use of his coded system. In 1837 he issued a second publication featuring an expanded system of coding text. King Louis Philippe (1773–1850) praised the system publicly after a demonstration at the Paris Exposition of Industry in 1834, and Braille’s fellow students loved it. However, Braille’s system proved to be controversial at the Institute. The school’s director, Alexandre Francois Pignier, supported using the Braille system, but Pierre-Armand Dufau banned it when he became director of the school in 1840. Sighted instructors and school board members worried that growing numbers of well-educated blind individuals might take away their jobs so they decided to stick with the embossed-letter system. Nonetheless, by 1850, when illness forced Louis Braille to retire from teaching, his six-dot method was well on its way to widespread acceptance.</p><p id=\"para-6\">Braille’s ear for music enabled him to become an accomplished cellist and organist. Later in life, his musical talents led him to play the organ all over France, where he became famous as a musician, composer, and teacher. Unfortunately, he grew seriously ill with incurable tuberculosis (a lung infection) in 1835. Shortly before his death, a former student of his, a blind musician, gave a performance in Paris. She made a point of letting the audience know that she had learned everything she knew using the forgotten system developed by the now-dying Braille. This created renewed interest and a revival of the Braille system, although it was not fully accepted until 1854, two years after the inventor’s death. The system underwent alteration from time to time. The version employed today was first used in the United States in 1860 at the Missouri School for the Blind.</p>",
+        "groups": [
+          {
+            "id": "p1-g1",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 1–7</h3><p>Complete the notes below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Louis Braille</div><p class=\"sub-head\">Early life</p><p class=\"sub-head\">In Coupvray</p><ul class=\"notes-list\"><li>was born in 1809</li><li>became blind as the result of an {{1}} in the eye</li><li>excelled at the local school on account of his outstanding memory</li></ul><p class=\"sub-head\">National Institute of Blind Youth, Paris</p><ul class=\"notes-list\"><li>Braille was awarded a scholarship</li><li>Captain Charles Barbier developed sonography, based on a system originally used by {{2}}</li><li>Braille became aware of sonography after attending Barbier’s {{3}}</li></ul><p class=\"sub-head\">The development of the Braille system</p><p class=\"sub-head\">Problems with Barbier’s system:</p><ul class=\"notes-list\"><li>too complex</li><li>{{4}} were used as its basis instead of letters</li></ul><p class=\"sub-head\">Braille’s system:</p><ul class=\"notes-list\"><li>was based on the alphabet</li><li>could be recognised with the touch of an individual’s {{5}}</li><li>the left hand takes readers to the following {{6}}</li><li>while the right hand touches dots</li><li>blind students could write using Braille’s method called {{7}}</li></ul></div>",
+            "maxWords": 1
+          },
+          {
+            "id": "p1-g2",
+            "type": "tfng",
+            "rubricHtml": "<h3>Questions 8–13</h3><p>Do the following statements agree with the information given in Reading Passage 1?</p><p>Write <strong>TRUE</strong> if the statement agrees with the information, <strong>FALSE</strong> if the statement contradicts the information, or <strong>NOT GIVEN</strong> if there is no information on this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 8,
+                "textHtml": "Braille received financial assistance from King Louis Philippe."
+              },
+              {
+                "number": 9,
+                "textHtml": "Braille’s invention was rejected by students at the National Institute of Blind Youth."
+              },
+              {
+                "number": 10,
+                "textHtml": "Sighted teachers at the National Institute of Blind Youth felt threatened by Braille’s reading system."
+              },
+              {
+                "number": 11,
+                "textHtml": "Braille’s students visited him after his retirement."
+              },
+              {
+                "number": 12,
+                "textHtml": "Braille’s system became popular again after it was promoted by a musician."
+              },
+              {
+                "number": 13,
+                "textHtml": "The Braille system that is currently used is unchanged from Braille’s original invention."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 14–26</strong>.</p>",
+        "passageHtml": "<h1>Storytelling, from prehistoric caves to modern cinemas</h1><div class=\"passage-section\" id=\"para-A\"><p><strong>A</strong>&nbsp;&nbsp;It was told, we suppose, to people crouched around a fire: a tale of adventure, most likely – relating perhaps a remarkable hunt, an escape from mortal danger, or something else out of the ordinary. Whatever its thread, the weaving of this story was done with a prime purpose. The listeners must keep listening. They must not fall asleep. So, as the story went on, its audience should be sustained by one question above all: What happens next?</p></div><div class=\"passage-section\" id=\"para-B\"><p><strong>B</strong>&nbsp;&nbsp;The first fireside stories in human history can never be known. They were kept in the heads of those who told them. This method of storage is not necessarily inefficient. From documented oral traditions in Australia and elsewhere we know that specialised storytellers and poets can recite from memory literally thousands of lines, in verse or prose, word for word. But while memory is rightly considered an art in itself, it is clear that a primary purpose of making signs is to have a system of reminders or mnemonic cues – signs that help us to recall certain information in the mind’s eye. For example, in some Polynesian communities a notched memory stick may be used to help to guide a storyteller through successive stages of recitation.</p></div><div class=\"passage-section\" id=\"para-C\"><p><strong>C</strong>&nbsp;&nbsp;But in other parts of the world, the activity of storytelling historically resulted in the development or even the invention of writing systems. One theory about the arrival of literacy in ancient Greece, for example, argues that the epic tales traditionally attributed to Homer, a storyteller of the eighth century BC, were just so enchanting to hear that they had to be preserved. So the Greeks borrowed an alphabet from their neighbours in the eastern Mediterranean, the Phoenicians.</p></div><div class=\"passage-section\" id=\"para-D\"><p><strong>D</strong>&nbsp;&nbsp;The custom of recording stories can be found around the world, from the archives of ancient Egypt which were written on paper derived from papyrus plants, to the scrolls made from the bark of trees on which the North American Ojibway Indians set down their creation myth. It is a well tried and universal practice: so much so that to this day storytime is probably most often associated with words on paper. Nowadays the formal practice of narrating a story aloud would seem – so we assume – to have given way to newspapers, novels and comic strips. This, however, is not the case. Statistically it is doubtful that the majority of humans currently rely upon the written word to get access to stories. So what is the alternative source?</p></div><div class=\"passage-section\" id=\"para-E\"><p><strong>E</strong>&nbsp;&nbsp;Each year, millions of people across the world go to the cinema, now the supreme storyteller. Any account of visual storytelling must begin with the recognition that a ‘good story’ relies upon formal patterns of plot and characterisation that have been embedded in the practice of storytelling over many generations.</p></div><div class=\"passage-section\" id=\"para-F\"><p><strong>F</strong>&nbsp;&nbsp;Aspiring screenwriters really need look no further for essential advice than the fourth century BC Greek philosopher Aristotle. He left some incomplete lecture notes on the art of telling stories in various literary and dramatic modes, a slim volume known as Poetics. Though he can never have imagined a modern cinema, Aristotle is very accurate about the key elements required to get the crowds flocking to such a cultural centre. He analysed the process with cool rationalism. When a story enchants us, we lose the sense of where we are; we are drawn into the story so thoroughly that we forget it is a story being told, and react as though it is real. This is, in Aristotle’s phrase, “the suspension of disbelief”. We know the feeling. If we ever have stayed in our seats, stunned with grief, as the credits roll by, or for days after seeing that vivid evocation of horror have kept looking over our shoulders, then we have suspended disbelief. We have been caught in the storyteller’s web. Did it all really happen? We really thought so – for a while.</p></div><div class=\"passage-section\" id=\"para-G\"><p><strong>G</strong>&nbsp;&nbsp;Aristotle must have witnessed this experience often enough. He taught in Athens, the city where theatre developed as a primary form of civic ritual and recreation. Two theatrical types of storytelling, tragedy and comedy, caused Athenian audiences to lose themselves in sadness and laughter respectively. Tragedy, for Aristotle, was particularly potent in its capacity to enlist and then purge the emotions of those watching the story unfold on the stage, so he tried to identify those factors in the storyteller’s art that brought about such engagement. For analysis he had not only the masterpieces of classical Greek tragedy, but also Homer, whose Iliad and Odyssey were already considered landmarks – stories by which all other stories should be measured. So, what was the secret of Homer’s narrative art?</p></div><div class=\"passage-section\" id=\"para-H\"><p><strong>H</strong>&nbsp;&nbsp;It was not hard to find. Homer created credible heroes. His heroes belonged to the past, they were mighty and magnificent, yet they were not fantasy figures. Homer reported the speeches of his heroes as if he had heard them himself. He made his heroes sulk, argue, cheat, and cry. They were, in short, people who seemed real, though in a story, and audiences could care about them, follow them, and want to know what happened to them next. As Aristotle saw, the hero who shows some weaknesses is intrinsically dramatic.</p></div>",
+        "groups": [
+          {
+            "id": "p2-g1",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 14–18</h3><p>Reading Passage 2 has eight paragraphs, <strong>A–H</strong>.</p><p>Which paragraph contains the following information?</p><p><strong>NB</strong> You may use any letter more than once.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              },
+              {
+                "letter": "H",
+                "textHtml": "H"
+              }
+            ],
+            "questions": [
+              {
+                "number": 14,
+                "textHtml": "reference to a mistaken view of storytelling today"
+              },
+              {
+                "number": 15,
+                "textHtml": "a categorisation of stories"
+              },
+              {
+                "number": 16,
+                "textHtml": "mention of the ability to recall complete stories without assistance"
+              },
+              {
+                "number": 17,
+                "textHtml": "a reference to the fundamental aim of storytelling"
+              },
+              {
+                "number": 18,
+                "textHtml": "how characters in a story can be made appealing to listeners"
+              }
+            ]
+          },
+          {
+            "id": "p2-g2",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 19–22</h3><p>Choose the correct practice, <strong>A–C</strong>, for each group of people.</p><p><strong>NB</strong> You may choose any practice more than once.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "adopting a means of writing from elsewhere"
+              },
+              {
+                "letter": "B",
+                "textHtml": "recording stories on organic materials"
+              },
+              {
+                "letter": "C",
+                "textHtml": "using tools while telling stories"
+              }
+            ],
+            "questions": [
+              {
+                "number": 19,
+                "textHtml": "Ancient Egyptians"
+              },
+              {
+                "number": 20,
+                "textHtml": "Ancient Greeks"
+              },
+              {
+                "number": 21,
+                "textHtml": "Ojibway Indians"
+              },
+              {
+                "number": 22,
+                "textHtml": "Polynesians"
+              }
+            ]
+          },
+          {
+            "id": "p2-g3",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 23–26</h3><p>Complete the sentences below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Aristotle</div><p>Aristotle’s work on storytelling is called {{23}}</p><p>Aristotle saw {{24}} as a very powerful type of drama.</p><p>In Aristotle’s time, Homer’s works were already regarded as {{25}} of literature.</p><p>Aristotle recognised the dramatic potential of a hero who has several {{26}}</p></div>",
+            "maxWords": 1
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 27–40</strong>.</p>",
+        "passageHtml": "<h1>Reducing exposure to indoor air pollution in developing countries</h1><p class=\"passage-intro\"><em>In a review of ways of reducing smoke levels, interventions were considered in three areas: the source of smoke, the living environment and the user</em></p><p><strong>Cooking on a cleaner fuel</strong></p><p id=\"para-1\">The most effective means of reducing indoor air pollution is to switch from biomass* to cleaner fuel that produces significantly lower emissions. For those who are able to switch to fuels such as kerosene or Liquified Petroleum Gas (LPG), the benefits are great. In many urban areas these fuels cost less per unit than biomass. However, there is often a larger initial investment needed to purchase the fuels and the stoves. For example, LPG must be purchased each week or month by the cylinder, but many people can only afford to get a little fuel daily. Making fuel available in smaller units would benefit poorer customers. In rural areas there is less incentive to switch fuels, as biomass is gathered at no financial cost to the user.</p><p id=\"para-2\">Another alternative fuel, biogas, is extremely effective, as it converts a renewable material (dung and other organic waste materials) into a gaseous, clean fuel. While biogas is being introduced in parts of Asia very successfully – there are over 120,000 biogas plants in Nepal alone – traditional attitudes in other regions make it harder to introduce.</p><p><strong>Getting smoke out of the house</strong></p><p id=\"para-3\">For those trapped into using biomass as their main domestic fuel for the foreseeable future, options for reducing exposure to indoor air pollution will entail safe ways of getting smoke out of the home. Substantial reductions to smoke exposure have been obtained with relatively simple methods. For example, one project in Kenya reduced particulate and carbon monoxide pollution in homes by nearly 80% through the use of smoke hoods. These work on the same principle as chimneys but have the advantage of being freestanding and independent of the stove. Substantial benefits were also achieved by increasing the roof spaces in traditional houses and installing better-fitting doors. However, the enlargement of windows in the same project seemed to have little impact.</p><p><strong>Cutting smoke volumes in improved biomass stoves</strong></p><p id=\"para-4\">Improved stoves were primarily designed to increase energy efficiency. The Upesi stove, incorporates a chimney, one would anticipate smoke would be reduced. There are some very effective chimney stoves which, when tested in the home, show a significant reduction in smoke. Good examples are the rocket stove and Ecostove, which are increasingly being used in Central America.</p><p id=\"para-5\">However, there are also potential problems with many chimney stoves: they may not perform well if they are not installed properly, or are poorly designed. Chimneys are expensive and may be ineffective if the smoke returns through doors and windows. They can also block up quickly with soot and require regular cleaning.</p><p><strong>Reducing the need for fire</strong></p><p id=\"para-6\">A very simple technology can reduce the need for fuel for cooking – this is the fireless cooker, or ‘hay box’. This acts like a slow cooker, and is good for making soups, rice or stews. The food is heated to boiling, then placed in a box filled with insulating material, such as hay or crumpled newspaper. The food continues to cook slowly. The development organization – Winrock found that the hay box was in demand with women’s groups in Nairobi, where they are proving as popular as improved stoves.</p><p id=\"para-7\">As much of the need for improved cooking comes from countries with abundant sunshine, it would seem a logical step to move towards solar power, and there are some passionate advocates for this technology. Solar cookers, which concentrate sunlight directly to cook food, have been seen as a clean, alternative way of cooking. Unfortunately, there has been limited success in practice. The use of solar energy means preparing a meal at midday, which does not coincide with the main family mealtime in many cultures. It also requires the cook to work outdoors.</p><p><strong>Changing patterns of behaviour</strong></p><p id=\"para-8\">Simple changes in the way the cook behaves can reduce exposure to smoke. For example, making sure that fuel wood is dry cuts emissions. The use of a pot lid can reduce the fuel consumed during simmering by a factor of three, and overall emission levels by almost a half. On the other hand, keeping children away from the fire may seem an obvious way of reducing their exposure, but as many children are habitually carried on their mother’s back, this can be very difficult, especially where the mother is the only childminder. Cooking outdoors would also reduce exposure to indoor air pollution, and in some parts of the world, for example amongst the aborigines in Australia, this is standard practice. However, for most cultures, cooking indoors is standard.</p><p><strong>Identifying appropriate solutions</strong></p><p id=\"para-9\">Experience has indicated that there is no point trying to dictate a solution to a community. This is a view supported by a World Health Organization and US aid-supported consultation on indoor air pollution and health: ‘A single-issue, technology-driven approach to indoor air quality is doomed to failure... Such an approach frequently demands changes of the local community that affect numerous aspects of their lives.’ The authors argue that ‘the key to success is to adopt project approaches that broaden the range of secure and sustainable choices available locally, and thus enable people to devise their own solutions’.</p><p><small>Biomass*: Biomass is renewable organic material that comes from plants and animals. Biomass can be burned directly for heat or converted to liquid and gaseous fuels through various processes.</small></p>",
+        "groups": [
+          {
+            "id": "p3-g1",
+            "type": "mcq",
+            "rubricHtml": "<h3>Questions 27–31</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 27,
+                "textHtml": "For many people living in towns, one problem with switching to kerosene or LPG is that",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "These have to be bought in relatively large quantities."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "These are usually more expensive than biomass fuel."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "The fuel containers are too heavy to carry very far."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "The right types of stove are often unavailable."
+                  }
+                ]
+              },
+              {
+                "number": 28,
+                "textHtml": "What does the writer say about biogas?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "It is a source of indoor pollution."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "It hasn’t been tried on a large scale yet."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "There is a reluctance to use it in some places."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "A lot of energy is wasted in the production process."
+                  }
+                ]
+              },
+              {
+                "number": 29,
+                "textHtml": "Which of the following was ineffective in one project in Kenya?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "installation of smoke hoods"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "bigger windows"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "better door construction"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "enlargement of space under the roof"
+                  }
+                ]
+              },
+              {
+                "number": 30,
+                "textHtml": "What does the writer say about chimneys on improved biomass stoves?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "They can cut smoke pollution considerably."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "They generally need very little maintenance."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They do not have to be fitted by specialists."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "They work best if the room is well ventilated."
+                  }
+                ]
+              },
+              {
+                "number": 31,
+                "textHtml": "What point does the writer make about ‘hay boxes’?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "A reliable supply of hay is essential."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "Any type of food can be cooked in them."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "People cannot be easily convinced of their usefulness."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "Fuel is only required at the start of the cooking process."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p3-g2",
+            "type": "ynng",
+            "rubricHtml": "<h3>Questions 32–36</h3><p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p><p>Write <strong>YES</strong> if the statement agrees with the claims of the writer, <strong>NO</strong> if the statement contradicts the claims of the writer, or <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 32,
+                "textHtml": "Certain people strongly recommend a change to solar power for cooking."
+              },
+              {
+                "number": 33,
+                "textHtml": "Solar powered ovens are unavailable in many countries."
+              },
+              {
+                "number": 34,
+                "textHtml": "Covering a cooking pot has little effect on smoke emissions."
+              },
+              {
+                "number": 35,
+                "textHtml": "Keeping their children away from the source of heat is a practical option for most mothers."
+              },
+              {
+                "number": 36,
+                "textHtml": "There are some societies where cooking is normally done in the open."
+              }
+            ]
+          },
+          {
+            "id": "p3-g3",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 37–40</h3><p>Complete each sentence with the correct ending, <strong>A–G</strong>, below.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "an increase in the size of windows."
+              },
+              {
+                "letter": "B",
+                "textHtml": "a fuel-saving method of cooking mainly without fire."
+              },
+              {
+                "letter": "C",
+                "textHtml": "the use of solid plant or animal matter as fuel."
+              },
+              {
+                "letter": "D",
+                "textHtml": "a focus on the single most effective cooking method."
+              },
+              {
+                "letter": "E",
+                "textHtml": "the possibility of choice for users."
+              },
+              {
+                "letter": "F",
+                "textHtml": "the conversion of solid organic waste into gas."
+              },
+              {
+                "letter": "G",
+                "textHtml": "the suitability of its design and construction."
+              }
+            ],
+            "questions": [
+              {
+                "number": 37,
+                "textHtml": "The best way to cut smoke pollution is to discourage"
+              },
+              {
+                "number": 38,
+                "textHtml": "The effectiveness of a chimney stove depends on"
+              },
+              {
+                "number": 39,
+                "textHtml": "In Nairobi, a technique which proved popular was"
+              },
+              {
+                "number": 40,
+                "textHtml": "Successful projects to reduce indoor pollution must involve"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "infection"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "weeks of the accident, the infection that had developed in his eyes took away his sight",
+          "anchor": "para-1"
+        }
+      },
+      "2": {
+        "accepted": [
+          "soldiers"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "out from the surface) that soldiers adopted to communicate silently at night on the battlefield. The",
+          "anchor": "para-2"
+        }
+      },
+      "3": {
+        "accepted": [
+          "lecture"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "The fifteen-year-old Braille was inspired by a lecture Barbier gave at the Institute a few years later.",
+          "anchor": "para-2"
+        }
+      },
+      "4": {
+        "accepted": [
+          "sounds"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "it) and it was based on sounds rather than letters. Braille spent three years",
+          "anchor": "para-3"
+        }
+      },
+      "5": {
+        "accepted": [
+          "finger"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "alphabet, which could be recognized with a single contact of one finger.",
+          "anchor": "para-3"
+        }
+      },
+      "6": {
+        "accepted": [
+          "line"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "touched individual dots, and with the left hand he or she moved toward the next line, grasping the text as",
+          "anchor": "para-4"
+        }
+      },
+      "7": {
+        "accepted": [
+          "decapoint"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "with a metal guide. This writing technique devised by Braille was known as ‘decapoint’ and it was",
+          "anchor": "para-4"
+        }
+      },
+      "8": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "system of coding text. King Louis Philippe (1773–1850) praised the",
+          "anchor": "para-5"
+        }
+      },
+      "9": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "Industry in 1834, and Braille’s fellow students loved it. However, Braille’s system proved",
+          "anchor": "para-5"
+        }
+      },
+      "10": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "and school board members worried that growing numbers of well-educated blind individuals might take away",
+          "anchor": "para-5"
+        }
+      },
+      "11": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "system. Nonetheless, by 1850, when illness forced Louis Braille to retire from teaching, his six-dot method was",
+          "anchor": "para-5"
+        }
+      },
+      "12": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "by the now-dying Braille. This created renewed interest and a revival of the Braille system, although it was not",
+          "anchor": "para-6"
+        }
+      },
+      "13": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "after the inventor’s death. The system underwent alteration from time to time. The version employed today",
+          "anchor": "para-6"
+        }
+      },
+      "14": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "with words on paper. Nowadays the formal practice of narrating a story aloud would seem – so we",
+          "anchor": "para-D"
+        }
+      },
+      "15": {
+        "accepted": [
+          "G"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "civic ritual and recreation. Two theatrical types of storytelling, tragedy and comedy, caused Athenian audiences to",
+          "anchor": "para-G"
+        }
+      },
+      "16": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "specialised storytellers and poets can recite from memory literally thousands of lines, in verse or prose,",
+          "anchor": "para-B"
+        }
+      },
+      "17": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "with a prime purpose. The listeners must keep listening. They must not fall",
+          "anchor": "para-A"
+        }
+      },
+      "18": {
+        "accepted": [
+          "H"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "not hard to find. Homer created credible heroes. His heroes belonged to",
+          "anchor": "para-H"
+        }
+      },
+      "19": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "ancient Egypt which were written on paper derived from papyrus plants, to the scrolls made",
+          "anchor": "para-D"
+        }
+      },
+      "20": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "had to be preserved. So the Greeks borrowed an alphabet from their neighbours in the eastern Mediterranean,",
+          "anchor": "para-C"
+        }
+      },
+      "21": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "from papyrus plants, to the scrolls made from the bark of trees on which the North",
+          "anchor": "para-D"
+        }
+      },
+      "22": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "in some Polynesian communities a notched memory stick may be used to help to guide",
+          "anchor": "para-B"
+        }
+      },
+      "23": {
+        "accepted": [
+          "Poetics"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "literary and dramatic modes, a slim volume known as Poetics. Though he can never",
+          "anchor": "para-F"
+        }
+      },
+      "24": {
+        "accepted": [
+          "tragedy"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "sadness and laughter respectively. Tragedy, for Aristotle, was particularly potent in its capacity to",
+          "anchor": "para-G"
+        }
+      },
+      "25": {
+        "accepted": [
+          "landmarks"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "whose Iliad and Odyssey were already considered landmarks – stories by which",
+          "anchor": "para-G"
+        }
+      },
+      "26": {
+        "accepted": [
+          "weaknesses"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "next. As Aristotle saw, the hero who shows some weaknesses is intrinsically dramatic.",
+          "anchor": "para-H"
+        }
+      },
+      "27": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "month by the cylinder, but many people can only afford to get a little fuel daily. Making fuel available in",
+          "anchor": "para-1"
+        }
+      },
+      "28": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "in Nepal alone – traditional attitudes in other regions make it harder to introduce.",
+          "anchor": "para-2"
+        }
+      },
+      "29": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "installing better-fitting doors. However, the enlargement of windows in the same project seemed to have little impact.",
+          "anchor": "para-3"
+        }
+      },
+      "30": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "tested in the home, show a significant reduction in smoke. Good examples are the",
+          "anchor": "para-4"
+        }
+      },
+      "31": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "hay or crumpled newspaper. The food continues to cook slowly. The development organization –",
+          "anchor": "para-6"
+        }
+      },
+      "32": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "towards solar power, and there are some passionate advocates for this technology. Solar cookers, which",
+          "anchor": "para-7"
+        }
+      },
+      "33": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "advocates for this technology. Solar cookers, which concentrate sunlight directly to cook food, have been seen as",
+          "anchor": "para-7"
+        }
+      },
+      "34": {
+        "accepted": [
+          "NO"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "factor of three, and overall emission levels by almost a half. On the other hand,",
+          "anchor": "para-8"
+        }
+      },
+      "35": {
+        "accepted": [
+          "NO"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "on their mother’s back, this can be very difficult, especially where the mother",
+          "anchor": "para-8"
+        }
+      },
+      "36": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "parts of the world, for example amongst the aborigines in Australia, this is standard practice.",
+          "anchor": "para-8"
+        }
+      },
+      "37": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Matching sentence endings",
+        "evidence": {
+          "snippet": "The most effective means of reducing indoor air pollution is to switch from biomass* to cleaner fuel that",
+          "anchor": "para-1"
+        }
+      },
+      "38": {
+        "accepted": [
+          "G"
+        ],
+        "type": "Matching sentence endings",
+        "evidence": {
+          "snippet": "with many chimney stoves: they may not perform well if they are not installed properly, or are poorly designed. Chimneys are expensive and",
+          "anchor": "para-5"
+        }
+      },
+      "39": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching sentence endings",
+        "evidence": {
+          "snippet": "– Winrock found that the hay box was in demand with women’s groups in Nairobi, where they are proving",
+          "anchor": "para-6"
+        }
+      },
+      "40": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching sentence endings",
+        "evidence": {
+          "snippet": "adopt project approaches that broaden the range of secure and sustainable choices available locally, and thus enable people",
+          "anchor": "para-9"
+        }
+      }
+    },
+    "sets": []
+  },
+  "slug": "reading-volume-10-test-8",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 8
+}

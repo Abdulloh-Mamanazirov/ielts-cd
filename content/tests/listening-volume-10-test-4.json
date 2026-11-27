@@ -1,0 +1,586 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "title": "IELTS Listening — Volume 10, Test 4",
+    "totalQuestions": 40,
+    "durationSeconds": 1800,
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part 1",
+        "instructionsHtml": "<h3>Part 1</h3><p>Listen and answer questions 1–10.</p>",
+        "groups": [
+          {
+            "id": "part-1-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 1–10</h3><p>Complete the table below.</p><p>Write <strong>NO MORE THAN TWO WORDS/NUMBERS</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Campground Information</div><table class=\"q-table\"><tr><th>Name of campground</th><th>Location</th><th>Special features</th><th>Other comments</th></tr><tr><td><strong>Diamond Head</strong></td><td>It’s near the beach.</td><td>Near the entrance, there’s a {{1}}</td><td>It can get busy – in summer, you need to book {{2}} in advance.<br>{{3}} are necessary to use the washing machines but not the showers.</td></tr><tr><td><strong>Cedar Grove</strong></td><td>It’s beside a {{4}}</td><td>Suitable for children.<br>There’s a large {{5}} to explore.</td><td>There are no sheltered facilities for {{6}}<br>For safety, campers need to bring their own {{7}}</td></tr><tr><td><strong>Wattle Ridge</strong></td><td>It’s in a remote location, close to Wattle {{8}}</td><td>Guided tours by park rangers.</td><td>It’s {{9}} kilometres away from the city.<br>A good place to visit is {{10}} Falls.</td></tr></table></div>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part 2",
+        "instructionsHtml": "<h3>Part 2</h3><p>Listen and answer questions 11–20.</p>",
+        "groups": [
+          {
+            "id": "part-2-group-1",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 11 and 12</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> things can visitors do at the new <em>Dinosaur Exhibition</em>?</p>",
+            "questions": [
+              {
+                "number": 11,
+                "textHtml": "Which <strong>TWO</strong> things can visitors do at the new <em>Dinosaur Exhibition</em>?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "climb on some of the models"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "stay overnight near the dinosaurs"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "help to make a model of a dinosaur"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "be in a movie with dinosaurs"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "watch some of the models moving"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-2",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 13 and 14</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> things can visitors do in the <em>International Art Exhibition</em>?</p>",
+            "questions": [
+              {
+                "number": 13,
+                "textHtml": "Which <strong>TWO</strong> things can visitors do in the <em>International Art Exhibition</em>?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "take pictures of the works of art"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "vote for their favourite artwork"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "buy some of the works of art"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "see a range of sculptures"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "talk to one of the artists"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-3",
+            "type": "map_labeling",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 15–20</h3><p>Label the map below.</p><p>Write the correct letter, <strong>A–I</strong>, next to Questions 15–20.</p>",
+            "imageUrl": "/test-media/listening-volume-10-test-4-p2-map.png",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              },
+              {
+                "letter": "H",
+                "textHtml": "H"
+              },
+              {
+                "letter": "I",
+                "textHtml": "I"
+              }
+            ],
+            "questions": [
+              {
+                "number": 15,
+                "textHtml": "Information Centre"
+              },
+              {
+                "number": 16,
+                "textHtml": "Library"
+              },
+              {
+                "number": 17,
+                "textHtml": "Museum"
+              },
+              {
+                "number": 18,
+                "textHtml": "Art Gallery"
+              },
+              {
+                "number": 19,
+                "textHtml": "Restaurant"
+              },
+              {
+                "number": 20,
+                "textHtml": "BBQ area"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Part 3",
+        "instructionsHtml": "<h3>Part 3</h3><p>Listen and answer questions 21–30.</p>",
+        "groups": [
+          {
+            "id": "part-3-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 21–25</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>",
+            "questions": [
+              {
+                "number": 21,
+                "textHtml": "In preparation for the field trip, Andrew and Molly have",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "produced a letter."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "received permission to visit a pond."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "checked Health and Safety requirements."
+                  }
+                ]
+              },
+              {
+                "number": 22,
+                "textHtml": "Andrew and Molly have decided against giving worksheets on the field trip because",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "they don’t want the activity to be too structured."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "they want the children to focus on collecting specimens."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "they don’t think there will be enough time."
+                  }
+                ]
+              },
+              {
+                "number": 23,
+                "textHtml": "In their third lesson, what’s the purpose of the picture activity?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "The children practice drawing and labelling."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "The children identify the food chain in the pond."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "The children learn the names of pond creatures."
+                  }
+                ]
+              },
+              {
+                "number": 24,
+                "textHtml": "Why does the professor suggest a follow-up activity?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "to give the children speaking practice"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "to introduce the topic of mammals"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "to provide variation in the lesson"
+                  }
+                ]
+              },
+              {
+                "number": 25,
+                "textHtml": "Andrew and Molly plan to use a movie instead of a live animal in the last lesson, because it will be more",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "practical."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "effective."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "motivating."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-2",
+            "type": "completion",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 26–30</h3><p>Complete the flow-chart below.</p><p>Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–H</strong>, next to Questions 26–30.</p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "ask questions"
+              },
+              {
+                "letter": "B",
+                "textHtml": "complete a worksheet"
+              },
+              {
+                "letter": "C",
+                "textHtml": "do a drawing"
+              },
+              {
+                "letter": "D",
+                "textHtml": "listen to the teachers"
+              },
+              {
+                "letter": "E",
+                "textHtml": "make a list"
+              },
+              {
+                "letter": "F",
+                "textHtml": "observe a live animal"
+              },
+              {
+                "letter": "G",
+                "textHtml": "report ideas"
+              },
+              {
+                "letter": "H",
+                "textHtml": "spell key words"
+              }
+            ],
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Plan for last lesson</div><div class=\"flow-box\">(class) watch a movie</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(small groups) have a discussion</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(class) {{26}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(pairs) {{27}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(class) {{28}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(individuals) {{29}}</div><div class=\"flow-arrow\">↓</div><div class=\"flow-box\">(individuals) {{30}}</div></div>"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Part 4",
+        "instructionsHtml": "<h3>Part 4</h3><p>Listen and answer questions 31–40.</p>",
+        "groups": [
+          {
+            "id": "part-4-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 1,
+            "rubricHtml": "<h3>Questions 31–40</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD ONLY</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Maori Middens</div><p class=\"sub-head\">General information</p><ul class=\"notes-list\"><li>Midden: rubbish dump</li><li>Studying middens in New Zealand reveals information</li></ul><p class=\"sub-head\">Contains</p><ul class=\"notes-list\"><li>Food scraps (mainly seashells)</li><li>A broken {{31}}</li><li>Some hooks made of {{32}}</li><li>If you want to study a midden, you need to get a {{33}}</li></ul><p class=\"sub-head\">Research findings</p><ul class=\"notes-list\"><li>Middens can be found on the beach, but erosion is important</li><li>It is hard to find a midden where a {{34}} is being built</li><li>It can offer information on the {{35}} pattern of those Maori</li></ul><p class=\"sub-head\">Dietary habit</p><ul class=\"notes-list\"><li>Early Maori ate {{36}} (very fatty)</li><li>Later Maori ate fish (not fatty)</li></ul><p class=\"sub-head\">More findings</p><ul class=\"notes-list\"><li>Shell middens can be found close to the beaches and {{37}}</li><li>Middens can be found in the South Island, but are very {{38}}</li><li>European middens contained {{39}} objects</li><li>Large European middens were found in the places where {{40}} stayed</li></ul></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "cafe",
+          "café"
+        ],
+        "type": "Table completion"
+      },
+      "2": {
+        "accepted": [
+          "six months",
+          "6 months"
+        ],
+        "type": "Table completion"
+      },
+      "3": {
+        "accepted": [
+          "coins"
+        ],
+        "type": "Table completion"
+      },
+      "4": {
+        "accepted": [
+          "river"
+        ],
+        "type": "Table completion"
+      },
+      "5": {
+        "accepted": [
+          "cave"
+        ],
+        "type": "Table completion"
+      },
+      "6": {
+        "accepted": [
+          "cooking"
+        ],
+        "type": "Table completion"
+      },
+      "7": {
+        "accepted": [
+          "water"
+        ],
+        "type": "Table completion"
+      },
+      "8": {
+        "accepted": [
+          "Mountain"
+        ],
+        "type": "Table completion"
+      },
+      "9": {
+        "accepted": [
+          "275"
+        ],
+        "type": "Table completion"
+      },
+      "10": {
+        "accepted": [
+          "Coolaby"
+        ],
+        "type": "Table completion"
+      },
+      "15": {
+        "accepted": [
+          "i"
+        ],
+        "type": "Map labelling"
+      },
+      "16": {
+        "accepted": [
+          "e"
+        ],
+        "type": "Map labelling"
+      },
+      "17": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Map labelling"
+      },
+      "18": {
+        "accepted": [
+          "g"
+        ],
+        "type": "Map labelling"
+      },
+      "19": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Map labelling"
+      },
+      "20": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Map labelling"
+      },
+      "21": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "22": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "23": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "24": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "25": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "26": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "27": {
+        "accepted": [
+          "e"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "28": {
+        "accepted": [
+          "g"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "29": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "30": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Flow-chart completion"
+      },
+      "31": {
+        "accepted": [
+          "axe",
+          "ax"
+        ],
+        "type": "Note completion"
+      },
+      "32": {
+        "accepted": [
+          "bone"
+        ],
+        "type": "Note completion"
+      },
+      "33": {
+        "accepted": [
+          "permit"
+        ],
+        "type": "Note completion"
+      },
+      "34": {
+        "accepted": [
+          "road"
+        ],
+        "type": "Note completion"
+      },
+      "35": {
+        "accepted": [
+          "migration"
+        ],
+        "type": "Note completion"
+      },
+      "36": {
+        "accepted": [
+          "birds"
+        ],
+        "type": "Note completion"
+      },
+      "37": {
+        "accepted": [
+          "lakes"
+        ],
+        "type": "Note completion"
+      },
+      "38": {
+        "accepted": [
+          "rare"
+        ],
+        "type": "Note completion"
+      },
+      "39": {
+        "accepted": [
+          "glass"
+        ],
+        "type": "Note completion"
+      },
+      "40": {
+        "accepted": [
+          "soldiers"
+        ],
+        "type": "Note completion"
+      }
+    },
+    "sets": [
+      {
+        "questions": [
+          11,
+          12
+        ],
+        "accepted": [
+          "b",
+          "d"
+        ],
+        "type": "Multiple choice (choose two)"
+      },
+      {
+        "questions": [
+          13,
+          14
+        ],
+        "accepted": [
+          "a",
+          "c"
+        ],
+        "type": "Multiple choice (choose two)"
+      }
+    ]
+  },
+  "slug": "listening-volume-10-test-4",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 4
+}

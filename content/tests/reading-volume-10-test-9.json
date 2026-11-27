@@ -1,0 +1,771 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "title": "IELTS Reading — Volume 10, Test 9",
+    "totalQuestions": 40,
+    "durationSeconds": 3600,
+    "parts": [
+      {
+        "number": 1,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 1–13</strong>.</p>",
+        "passageHtml": "<h1>The life of Beatrix Potter</h1><p class=\"passage-intro\"><em>The children’s author and illustrator who created Peter Rabbit</em></p><p id=\"para-1\">Beatrix Potter is one of the best-selling children’s authors of all time. Her popular series of books that includes The Tale of Peter Rabbit was first published over one hundred years ago and has never been out of print. Generations of children have enjoyed her many stories and illustrations, all of which celebrate the English way of life and rural landscape through the adventures of animals.</p><p id=\"para-2\">Born into a comfortable middle-class family in London in 1866, Potter spent much of her early life in her own company. She was educated at home by a governess and rarely saw her brother, Bertram, who was sent to boarding school. Having little social contact with children of her own age, Potter was drawn into a private world of writing. When she was 15, she began to keep a diary written in a secret code of her own invention. Even Beatrix herself, when she read back over it in later life, found it difficult to understand. It was not until 15 years after her death that the code was cracked. To the outside world Beatrix seemed shy and reserved, but in her diary, she expressed herself freely and was critical of the work of several contemporary artists.</p><p id=\"para-3\">Potter was a naturally gifted artist, and with the aid of some art lessons she also learned the technical side of drawing. Throughout her childhood she looked after many animals – rabbits, frogs and even bats – and sketched them constantly, gradually improving her work by sketching in museums. She was also interested in natural history. She would spend many hours drawing wildlife such as fungi and flowers, and at one time she had an ambition to develop this scientific interest. An uncle tried to help her enrol at the Royal Botanic Gardens at Kew in London, but she was rejected because of her gender. Nevertheless, she won respect from the scientific establishment for her illustrations and her contribution to mycology, the study of fungi.</p><p id=\"para-4\">When Potter was in her early twenties, her parents tried to arrange a husband for her. Many suitable suitors were found; however, Potter turned them all down. Fiercely independent, she disliked the idea of being tied to a domestic life that, at that time, consisted mostly of staying at home and raising children. Thus – unusually for British women of the period – she remained single and lived in her parents’ home.</p><p id=\"para-5\">For several years Potter tried to get her first children’s book, The Tale of Peter Rabbit, published. Her initial attempts were unsuccessful, but she persevered, and eventually Frederick Warne &amp; Co. accepted the book. It was finally published in 1902, when Potter was 36, though the publishers did not expect it to sell many copies. The project was given to the youngest brother in the firm, Norman Warne, as his first assignment – essentially a test. Luckily, he warmed to both the book and its author. Determined to make it a success, he worked closely with Potter, poring over every detail. It was Norman who insisted that each illustration should be in colour, while Potter insisted the book remain small enough for children to hold easily. By the end of the year, 28,000 copies were in print.</p><p id=\"para-6\">The relationship between Warne and Potter blossomed, and they eventually became engaged. However, Potter’s parents disapproved because of his occupation. They relented only on condition that the couple live apart for six months to give Potter time to reconsider. Tragically, before the wedding could take place, Warne developed pernicious anaemia, a blood disease, and passed away. Potter was devastated and wrote to his sister, Millie, “He did not live long, but he fulfilled a useful, happy life. I must try to make a fresh beginning next year.”</p><p id=\"para-7\">After Warne’s death, Potter moved to the Lake District in northern England. In 1905 she bought a small farm there, and for the next eight years she busied herself writing more books, some set in or around the area. She remained there for the rest of her life, but failing eyesight eventually forced her to stop writing children’s books. Instead, she devoted herself to breeding sheep and helping to conserve farms in the district. Thanks to the proceeds from her successful books and a later inheritance, Potter was able to buy many working farms. On her death she left more than 4,000 acres to the National Trust, an organisation that protects historic buildings and countryside in England. As a result, her beloved landscape is now accessible to countless visitors.</p>",
+        "groups": [
+          {
+            "id": "p1-g1",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 1–6</h3><p>Complete the notes below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Beatrix Potter</div><p class=\"sub-head\">Success as an author</p><ul class=\"notes-list\"><li>Her books have been in print for more than 100 years.</li></ul><p class=\"sub-head\">Childhood</p><ul class=\"notes-list\"><li>She received lessons at home from a {{1}}.</li><li>She wrote in her {{2}} in code.</li><li>She disliked the work of some {{3}} of the time.</li><li>She took lessons in drawing.</li><li>She practised drawing things she saw when she visited {{4}}.</li></ul><p class=\"sub-head\">Life as a young adult</p><ul class=\"notes-list\"><li>Her {{5}} to have a career in natural history was not realised.</li><li>Her illustrations were recognised as assisting research into {{6}}.</li></ul></div>",
+            "maxWords": 1
+          },
+          {
+            "id": "p1-g2",
+            "type": "tfng",
+            "rubricHtml": "<h3>Questions 7–13</h3><p>Do the following statements agree with the information given in Reading Passage 1?</p><p>Write <strong>TRUE</strong> if the statement agrees with the information, <strong>FALSE</strong> if the statement contradicts the information, or <strong>NOT GIVEN</strong> if there is no information on this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 7,
+                "textHtml": "The life of a typical married woman at that time appealed to Potter."
+              },
+              {
+                "number": 8,
+                "textHtml": "Potter’s publishers insisted on changing the title of her first book."
+              },
+              {
+                "number": 9,
+                "textHtml": "The publishers doubted whether Potter’s first book would be successful."
+              },
+              {
+                "number": 10,
+                "textHtml": "Norman Warne suggested Potter include black-and-white illustrations in her first book."
+              },
+              {
+                "number": 11,
+                "textHtml": "At first, Potter’s parents disapproved of Norman Warne as a potential husband."
+              },
+              {
+                "number": 12,
+                "textHtml": "Potter continued writing children’s books until her death."
+              },
+              {
+                "number": 13,
+                "textHtml": "Potter’s gifts to the National Trust was the largest in recent times."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 14–26</strong>.</p>",
+        "passageHtml": "<h1>The Purpose of Facial Expressions</h1><p class=\"passage-intro\"><em>Do facial expressions reflect inner feelings? Or are they social devices for influencing others?</em></p><div class=\"passage-section\" id=\"para-A\"><p><strong>A</strong>&nbsp;&nbsp;The use of facial expressions for measuring people’s emotions has dominated psychology since the late 1960s. This was when Paul Ekman of the University of California pioneered the idea that, by carefully measuring facial expression, he could evaluate people’s true emotions. Ekman carried out experiments in which people were asked to label photos of basic facial expressions – such as a smile, frown or scowl – with words for emotions. He found, for example, that a smile represented joy and a scowl represented anger. In fact, since the 1970s Ekman has dominated the field of emotion research with his theory that when an emotion occurs, a large number of electrical impulses also occur, creating specific facial expressions and other physiological changes, such as increased or decreased heart rate or heightened blood pressure.</p></div><div class=\"passage-section\" id=\"para-B\"><p><strong>B</strong>&nbsp;&nbsp;Many took Ekman’s work to imply that facial expressions precisely indicated people’s feelings. However, this theory has been attacked by a number of psychologists, such as Alan Fridlund of the University of California, who claim that there is no one-to-one correspondence between facial expressions and emotions. Expressions evolved to set off certain behaviors in other people, says Fridlund. So, a smile may prompt people to approach, a scowl may warn them to stay away, and a look of sadness may elicit words of sympathy and reassurance. In other words, in Fridlund’s view, facial expressions are inherently social – they involve not one, but two or more people. Even when people are alone, they are holding a dialog with another person internally, or imagining themselves in a social situation.</p></div><div class=\"passage-section\" id=\"para-C\"><p><strong>C</strong>&nbsp;&nbsp;Thus, Fridlund thinks of facial expressions as tools for influencing social interactions, a view which, he claims, enables us to begin predicting when certain facial expressions will occur. This in turn will allow more precise theories about social interactions. His studies find that expressions occur most often during pivotal points, the turning points in social interactions – during greetings, social crises, or times of appeasement, for example. At these pivotal points there is an approach, or closeness, or more intimacy, and facial expressions, as well as gestures, open up the possibilities of various social interactions.</p></div><div class=\"passage-section\" id=\"para-D\"><p><strong>D</strong>&nbsp;&nbsp;Although much work on the emotions relies on a link between facial expression and emotions, psychologist James Russell, of the University of British Columbia, says there is very little evidence supporting such a connection. ‘There’s some sense in which faces express emotion, but only in the sense that everything expresses emotion,’ says Russell, a long-time critic of the expression-emotion link. ‘Music does, posture does, words do, tone of voice does, your behavior does. The real question is, “Is there anything special about faces?” And there we really do not know much. What is more likely, argues Russell, is that facial expressions tell others something about a person’s overall mood and context, rather than provide details about specific emotions.’</p></div><div class=\"passage-section\" id=\"para-E\"><p><strong>E</strong>&nbsp;&nbsp;Others, including Ekman, argue that the face can display information about emotions, but they admit that it is not reliable one hundred percent of the time. And those who only examine faces to study emotion will jump to false conclusions. But according to Ekman, to say, as Fridlund does, that there is no connection at all between facial expressions and emotions is simply wrong. ‘There is a link between facial expression and emotion,’ agrees developmental psychologist Linda Camras of DePaul University, ‘but it’s not a one-to-one kind of relationship as many once thought.’ She believes there are many situations where emotion is experienced, yet no basic facial expression is displayed. And there are times when a facial expression appears with no corresponding emotion.</p></div><div class=\"passage-section\" id=\"para-F\"><p><strong>F</strong>&nbsp;&nbsp;Ekman’s theory states that if the emotion comes on slowly or is rather weak, the feeling might not be strong enough to trigger the expression. This would explain why there can sometimes be emotion without expression, he argues. In addition, cultural rules – which determine when and whether people of certain cultures display emotional expressions – can prevent this otherwise automatic process from being completed. Facial expressions evolved in humans as signals to others about how they feel, says Ekman. At times, though, it may be uncomfortable or inconvenient for us to let others know our emotions. But in the long run, over the course of evolution, it was useful to us as signalers: an angry look on someone’s face may be a warning that they are preparing to behave in an angry fashion.</p></div><div class=\"passage-section\" id=\"para-G\"><p><strong>G</strong>&nbsp;&nbsp;Although Fridlund disagrees with Ekman on certain matters, the two basically share the opinion that facial expressions indicate people’s future actions. The area of dispute between Fridlund and Ekman draws attention away from their major areas of agreement, says Joseph Campos of the University of California. Indeed, he says, ‘there is profound agreement that the face, along with the voice, body posture and hand gestures, forecasts to outside observers what people will do next.’ He goes on to say, ‘The face is a component [of emotion], but to make it the center of study of the human being experiencing an emotion is like saying the only thing you need to study in a car is the transmission. Not that the transmission is unimportant, but it’s only part of an entire system.’</p></div>",
+        "groups": [
+          {
+            "id": "p2-g1",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 14–18</h3><p>Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.</p><p>Which paragraph contains the following information?</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              }
+            ],
+            "questions": [
+              {
+                "number": 14,
+                "textHtml": "a recognition that facial expressions do not always provide a true guide to feelings"
+              },
+              {
+                "number": 15,
+                "textHtml": "examples of ways that a person’s facial expression can affect someone else’s actions"
+              },
+              {
+                "number": 16,
+                "textHtml": "a reference to reasons for hiding emotions"
+              },
+              {
+                "number": 17,
+                "textHtml": "examples of times when facial expressions are used especially frequently"
+              },
+              {
+                "number": 18,
+                "textHtml": "examples of changes inside the body when an emotion is felt"
+              }
+            ]
+          },
+          {
+            "id": "p2-g2",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 19–23</h3><p>Look at the following statements (Questions 19–23) and the list of researchers below.</p><p>Match each statement with the correct researcher, <strong>A–E</strong>.</p><p><strong>NB</strong> You may use any letter more than once.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "Paul Ekman"
+              },
+              {
+                "letter": "B",
+                "textHtml": "Alan Fridlund"
+              },
+              {
+                "letter": "C",
+                "textHtml": "James Russell"
+              },
+              {
+                "letter": "D",
+                "textHtml": "Linda Camras"
+              },
+              {
+                "letter": "E",
+                "textHtml": "Joseph Campos"
+              }
+            ],
+            "questions": [
+              {
+                "number": 19,
+                "textHtml": "Focusing on the face in researching emotions is similar to researching a large structure by looking at just one small unit of it."
+              },
+              {
+                "number": 20,
+                "textHtml": "Facial expressions developed in order to encourage other people to react in particular ways."
+              },
+              {
+                "number": 21,
+                "textHtml": "Although certain researchers have different opinions about various points, they share some important ideas."
+              },
+              {
+                "number": 22,
+                "textHtml": "Both emotion and expression can exist independently of each other in certain circumstances."
+              },
+              {
+                "number": 23,
+                "textHtml": "It cannot be proved that there is a connection between facial expression and real emotion."
+              }
+            ]
+          },
+          {
+            "id": "p2-g3",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 24–26</h3><p>Complete the sentences below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><p>In Fridlund’s view, a {{24}} on someone’s face may be intended as an invitation to come nearer.</p><p>According to Fridlund, when we are by ourselves we still use facial expressions because we are having a {{25}} with someone in our minds.</p><p>Fridlund considers facial expressions to be {{26}} that can affect our contact with other people.</p></div>",
+            "maxWords": 1
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 27–40</strong>.</p>",
+        "passageHtml": "<h1>Let’s all be friends</h1><p class=\"passage-intro\"><em>New research shows how the people we are in social contact with can influence us for better – and worse. Governments should take heed</em></p><p id=\"para-1\">From healthcare to climate change, governments today face a range of problems in which they must persuade people to change their behaviour. But maybe instead of relying on their powers of persuasion, governments should consider using the science of social networks as a tool to do this. True, many claims for the power of these are based on the hype surrounding major social networking websites. But the basic idea is simple: people can join together in groups with particular patterns of social links, and these patterns then have important effects on the way they behave.</p><p id=\"para-2\">The shape of these networks has surprising effects. Take an unlikely example: stage musicals. Brian Uzzi is a sociologist at Northwestern University in Chicago. He is also a big fan of musicals. Musicals have been big business for decades, but investors have to guess which shows will be a hit. Bye Bye Birdie, a profitable 1960 production, ran for 607 nights. Bring Back Birdie, its 1981 sequel, closed after just four. Intrigued, Uzzi used network science to find out why.</p><p id=\"para-3\">He investigated 321 American musicals that were launched between 1945 and 1989, paying particular attention to whether the team of director, producers, choreographers and writers had worked together before. After crunching the statistics, he discovered something remarkable. Teams who had never worked together, perhaps unsurprisingly, fared poorly: their weak networks meant a lack of creative vision, and lots of failures. And at the other extreme, teams that had worked together successfully also tended to produce flops. Sometimes, lacking outside creative input, the team just rehashed the same ideas that worked last time; sometimes, lacking newcomers, they developed their vision in unwise ways. Either way, lightning rarely struck twice. But, in between, Uzzi found a point of balance. Groups with exactly the right mix of new and old participants reliably produced hits. This variation in the ‘density’ of the ties allowed easy communication and fostered greater creativity – new ideas from the outsiders meshed with the experience of the insiders. It made no difference whether a musical was about cats or rollerskating, or who starred in it – what mattered was the network binding its team together.</p><p id=\"para-4\">All this has some intriguing implications for policy. Take health. Network science shows that teenagers are more likely to eat junk food if friends of their friends (whom they don’t know) eat it too. That said, teenagers may change to a better diet if their friends eat healthily. Here, governments could make budget savings. Let’s say a health authority has £100, and wants to get ten people to improve their diets. If it spends £10 on each person, one at a time, perhaps one might do so. But imagine if instead it brought them together in a new network. Spend £100 on this new group, and three out of the ten people might change their eating habits.</p><p id=\"para-5\">If policies which involve the use of social networks could make musicals profitable and help teenagers eat sensibly, there is no obvious reason why the same techniques could not be used to tackle other problems. More generally, if creating the right type of social networks helps people get on in life, shouldn’t the state seek to help people build such links? Experts in ‘social capital’ theory have pushed this for years, to little practical effect. But they do have a point: governments should try to build new social systems that support social ties, and design policies to take them into account.</p><p id=\"para-6\">How might this work? If working parents with young children had better social links, they could save money on childcare by relying on friends, or even setting up their own childcare systems. Why then should schools not try to introduce more parents to each other? Elsewhere, we know that prisoners who keep good social links to the outside world find it easier to rehabilitate. So helping them keep in touch with people outside should be a specific aim. Even if prisoners occasionally use social networking sites to misbehave, the recent decision to ban some prisoners in the UK from using the sites was probably a move in the wrong direction.</p><p id=\"para-7\">And social networks could bring even greater benefits to society. Innovation in business is strongly influenced by the network structure of project teams, and by communication between trading partners or scientists. Policies could tap into this, just as they could try to set up new social norms in, for example, domestic energy conservation.</p><p id=\"para-8\">Perhaps the most exciting prospect is helping people who feel cut off from the rest of society. In the USA, researchers have asked people whom they like to spend free time with, or discuss personal matters with. It turns out that the average US citizen has 4.3 such social contacts (including spouses, siblings and friends), but over 4 per cent of adults – or perhaps as many as 10 million people – report having not one such person.</p><p id=\"para-9\">All of this suggests that new, network-infused policies can help governments unpick pressing problems without too much financial outlay. They might even help to bridge the divide between parties such as conservatives, who have traditionally concerned themselves with individual freedoms, and social democrats, who have worried about the wellbeing of social groups. Network science shows such a distinction to be overly simplistic. Shine a light on how people assemble into groups and you’ll also see how group membership affects each person in that group. Taken together, this could improve policy and help politicians to be more persuasive – in the right sort of way.</p>",
+        "groups": [
+          {
+            "id": "p3-g1",
+            "type": "mcq",
+            "rubricHtml": "<h3>Questions 27–30</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 27,
+                "textHtml": "What does the writer feel about major internet social networking sites?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "They could fulfil a useful function in society."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "They need to be carefully controlled."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They should not be used for political purposes."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "Their potential dangers have been exaggerated."
+                  }
+                ]
+              },
+              {
+                "number": 28,
+                "textHtml": "What does the writer say about musicals in the second paragraph?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "Sequels receive less publicity than the original musicals."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "Musicals can be a risky investment in financial terms."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "Musicals tended to decline in popularity after the 1960s."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "Sociological research methods are rarely applied to musicals."
+                  }
+                ]
+              },
+              {
+                "number": 29,
+                "textHtml": "Uzzi concluded that successful stage musicals illustrate",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "The importance of having team members who understand statistics."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "The influence of the team on the musical’s performers."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "The positive effect of having a particular team structure."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "The need for team members to be familiar with the musical’s subject matter."
+                  }
+                ]
+              },
+              {
+                "number": 30,
+                "textHtml": "When discussing teenagers with dietary problems, the writer recommends",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "helping these teenagers to get in touch with one another."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "increasing the amount of money spent on these teenagers."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "providing classes in healthy eating habits for these teenagers."
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "encouraging these teenagers to be less influenced by their friends."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p3-g2",
+            "type": "ynng",
+            "rubricHtml": "<h3>Questions 31–35</h3><p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p><p>Write <strong>YES</strong> if the statement agrees with the claims of the writer, <strong>NO</strong> if the statement contradicts the claims of the writer, or <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 31,
+                "textHtml": "Policies involving social networking may be successful in tackling problems connected with business, health and other issues."
+              },
+              {
+                "number": 32,
+                "textHtml": "“Social capital” theorists oppose the involvement of the state in helping people build social networks."
+              },
+              {
+                "number": 33,
+                "textHtml": "Social networks could allow parents of young children to share child care arrangements."
+              },
+              {
+                "number": 34,
+                "textHtml": "School social networking sites have a positive effect on the relationships between teaching staff and parents of young children."
+              },
+              {
+                "number": 35,
+                "textHtml": "Allowing prisoners to use social networking sites is a dangerous development that should be stopped."
+              }
+            ]
+          },
+          {
+            "id": "p3-g3",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 36–40</h3><p>Complete the summary using the list of words and phrases, <strong>A–H</strong>, below.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Further advantages that social networks could bring to society</div><p>In business, building social networks between different companies could result in {{36}} while similar policies in relation to the general public could lead to changes in the use of {{37}}. It might also be possible to use such policies to reduce {{38}}. At a national level these policies do not require {{39}}, and the writer claims that social networks may bring political groups closer together, and could also provide more insight into the influence of groups on {{40}}.</p></div>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "different individuals"
+              },
+              {
+                "letter": "B",
+                "textHtml": "social conflict"
+              },
+              {
+                "letter": "C",
+                "textHtml": "social isolation"
+              },
+              {
+                "letter": "D",
+                "textHtml": "opposing concept"
+              },
+              {
+                "letter": "E",
+                "textHtml": "large budget"
+              },
+              {
+                "letter": "F",
+                "textHtml": "new ideas"
+              },
+              {
+                "letter": "G",
+                "textHtml": "personal growth"
+              },
+              {
+                "letter": "H",
+                "textHtml": "natural resources"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "governess"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "in her own company. She was educated at home by a governess and rarely saw her",
+          "anchor": "para-2"
+        }
+      },
+      "2": {
+        "accepted": [
+          "diary"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "When she was 15, she began to keep a diary written in a secret code of her",
+          "anchor": "para-2"
+        }
+      },
+      "3": {
+        "accepted": [
+          "artists"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "herself freely and was critical of the work of several contemporary artists.",
+          "anchor": "para-2"
+        }
+      },
+      "4": {
+        "accepted": [
+          "museums"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "and sketched them constantly, gradually improving her work by sketching in museums. She was also interested",
+          "anchor": "para-3"
+        }
+      },
+      "5": {
+        "accepted": [
+          "ambition"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "and at one time she had an ambition to develop this scientific interest. An uncle tried to",
+          "anchor": "para-3"
+        }
+      },
+      "6": {
+        "accepted": [
+          "mycology",
+          "fungi"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "for her illustrations and her contribution to mycology, the study of fungi.",
+          "anchor": "para-3"
+        }
+      },
+      "7": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "all down. Fiercely independent, she disliked the idea of being tied to",
+          "anchor": "para-4"
+        }
+      },
+      "8": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "of Peter Rabbit, published. Her initial attempts were unsuccessful, but she persevered, and",
+          "anchor": "para-5"
+        }
+      },
+      "9": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "when Potter was 36, though the publishers did not expect it to",
+          "anchor": "para-5"
+        }
+      },
+      "10": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "poring over every detail. It was Norman who insisted that each illustration should be in colour, while Potter insisted the",
+          "anchor": "para-5"
+        }
+      },
+      "11": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "eventually became engaged. However, Potter’s parents disapproved because of his occupation. They relented only on",
+          "anchor": "para-6"
+        }
+      },
+      "12": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "of her life, but failing eyesight eventually forced her to stop writing children’s",
+          "anchor": "para-7"
+        }
+      },
+      "13": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "farms. On her death she left more than 4,000 acres to the National Trust,",
+          "anchor": "para-7"
+        }
+      },
+      "14": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "but they admit that it is not reliable one hundred percent of the time. And those who only",
+          "anchor": "para-E"
+        }
+      },
+      "15": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "people, says Fridlund. So, a smile may prompt people to approach, a scowl may warn",
+          "anchor": "para-B"
+        }
+      },
+      "16": {
+        "accepted": [
+          "F"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "Ekman. At times, though, it may be uncomfortable or inconvenient for us to",
+          "anchor": "para-F"
+        }
+      },
+      "17": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "His studies find that expressions occur most often during pivotal points, the turning points in",
+          "anchor": "para-C"
+        }
+      },
+      "18": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "physiological changes, such as increased or decreased heart rate or heightened blood pressure.",
+          "anchor": "para-A"
+        }
+      },
+      "19": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "being experiencing an emotion is like saying the only thing you need to study",
+          "anchor": "para-G"
+        }
+      },
+      "20": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "facial expressions and emotions. Expressions evolved to set off certain behaviors in other people, says Fridlund.",
+          "anchor": "para-B"
+        }
+      },
+      "21": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "between Fridlund and Ekman draws attention away from their major areas of agreement, says Joseph Campos of",
+          "anchor": "para-G"
+        }
+      },
+      "22": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "once thought.’ She believes there are many situations where emotion is experienced, yet no basic",
+          "anchor": "para-E"
+        }
+      },
+      "23": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "of British Columbia, says there is very little evidence supporting such a",
+          "anchor": "para-D"
+        }
+      },
+      "24": {
+        "accepted": [
+          "smile"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "people, says Fridlund. So, a smile may prompt people to approach, a scowl may warn",
+          "anchor": "para-B"
+        }
+      },
+      "25": {
+        "accepted": [
+          "dialog",
+          "dialogue"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "when people are alone, they are holding a dialog with another person internally, or imagining",
+          "anchor": "para-B"
+        }
+      },
+      "26": {
+        "accepted": [
+          "tools",
+          "tool"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "Thus, Fridlund thinks of facial expressions as tools for influencing social interactions, a view which, he",
+          "anchor": "para-C"
+        }
+      },
+      "27": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "to do this. True, many claims for the power of these are based on the hype surrounding major social networking",
+          "anchor": "para-1"
+        }
+      },
+      "28": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "business for decades, but investors have to guess which shows will be a hit. Bye Bye Birdie, a",
+          "anchor": "para-2"
+        }
+      },
+      "29": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "a point of balance. Groups with exactly the right mix of new and old participants reliably produced hits. This variation in the",
+          "anchor": "para-3"
+        }
+      },
+      "30": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Multiple choice",
+        "evidence": {
+          "snippet": "might do so. But imagine if instead it brought them together in a new network. Spend £100 on this",
+          "anchor": "para-4"
+        }
+      },
+      "31": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "help teenagers eat sensibly, there is no obvious reason why the same techniques could not be used to tackle other problems.",
+          "anchor": "para-5"
+        }
+      },
+      "32": {
+        "accepted": [
+          "NO"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "people build such links? Experts in ‘social capital’ theory have pushed this for",
+          "anchor": "para-5"
+        }
+      },
+      "33": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "had better social links, they could save money on childcare by",
+          "anchor": "para-6"
+        }
+      },
+      "34": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "their own childcare systems. Why then should schools not try",
+          "anchor": "para-6"
+        }
+      },
+      "35": {
+        "accepted": [
+          "NO"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "from using the sites was probably a move in the wrong direction.",
+          "anchor": "para-6"
+        }
+      },
+      "36": {
+        "accepted": [
+          "F"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "greater benefits to society. Innovation in business is strongly influenced by the network",
+          "anchor": "para-7"
+        }
+      },
+      "37": {
+        "accepted": [
+          "H"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "norms in, for example, domestic energy conservation.",
+          "anchor": "para-7"
+        }
+      },
+      "38": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "most exciting prospect is helping people who feel cut off from the rest of society. In the USA, researchers",
+          "anchor": "para-8"
+        }
+      },
+      "39": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "governments unpick pressing problems without too much financial outlay. They might even help",
+          "anchor": "para-9"
+        }
+      },
+      "40": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "and you’ll also see how group membership affects each person in that group. Taken together, this could",
+          "anchor": "para-9"
+        }
+      }
+    },
+    "sets": []
+  },
+  "slug": "reading-volume-10-test-9",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 9
+}

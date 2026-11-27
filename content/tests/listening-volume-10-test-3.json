@@ -1,0 +1,637 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "title": "IELTS Listening — Volume 10, Test 3",
+    "totalQuestions": 40,
+    "durationSeconds": 1920,
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part 1",
+        "instructionsHtml": "<h3>Part 1</h3><p>Listen and answer questions 1–10.</p>",
+        "groups": [
+          {
+            "id": "part-1-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 1–10</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Barrington Historical Buildings Tours</div><ul class=\"notes-list\"><li>Historical buildings tours are held in the week beginning 13th October.</li></ul><p class=\"sub-head\">History of the town</p><ul class=\"notes-list\"><li>The town dates back at least to {{1}}</li><li>It originally had a flour mill and also made {{2}}</li></ul><p class=\"sub-head\">Tours include visits to</p><ul class=\"notes-list\"><li>the old Town Hall (1841) – now a {{3}}</li><li>the first {{4}} built in 1882</li><li>Cornell House – originally a private house, now a {{5}}</li><li>a Quaker farm (still run without the use of {{6}})</li></ul><p class=\"sub-head\">Other attractions</p><ul class=\"notes-list\"><li>There will be a {{7}} in the main square</li><li>Saturday evening: {{8}} by candlelight</li></ul><p class=\"sub-head\">Accommodation</p><ul class=\"notes-list\"><li>Name: {{9}} Lodge</li><li>Phone number: {{10}}</li></ul></div>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part 2",
+        "instructionsHtml": "<h3>Part 2</h3><p>Listen and answer questions 11–20.</p>",
+        "groups": [
+          {
+            "id": "part-2-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 11–15</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>",
+            "questions": [
+              {
+                "number": 11,
+                "textHtml": "The Silverton family arrived in the Bunna Bunna area in",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "1904."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "1907."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "1911."
+                  }
+                ]
+              },
+              {
+                "number": 12,
+                "textHtml": "The Bunna Bunna National Park is famous for its",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "trees."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "waterfalls."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "birds."
+                  }
+                ]
+              },
+              {
+                "number": 13,
+                "textHtml": "What does the speaker say makes the villas special?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "There are a limited number of them."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "They were designed by a famous architect."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "They were the first in the area to use solar energy."
+                  }
+                ]
+              },
+              {
+                "number": 14,
+                "textHtml": "If you pay extra money, the resort managers will",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "maintain the gardens."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "rent out your villa for you."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "check your villa regularly."
+                  }
+                ]
+              },
+              {
+                "number": 15,
+                "textHtml": "All Type B villas have",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "two levels."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "three bathrooms."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "four bedrooms."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-2",
+            "type": "map_labeling",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 16–20</h3><p>Label the map below.</p><p>Write the correct letter, <strong>A–H</strong>, next to Questions 16–20.</p>",
+            "imageUrl": "/test-media/listening-volume-10-test-3-p2-map.png",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              },
+              {
+                "letter": "H",
+                "textHtml": "H"
+              }
+            ],
+            "questions": [
+              {
+                "number": 16,
+                "textHtml": "art gallery"
+              },
+              {
+                "number": 17,
+                "textHtml": "day spa"
+              },
+              {
+                "number": 18,
+                "textHtml": "restaurant"
+              },
+              {
+                "number": 19,
+                "textHtml": "hotel"
+              },
+              {
+                "number": 20,
+                "textHtml": "play area"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Part 3",
+        "instructionsHtml": "<h3>Part 3</h3><p>Listen and answer questions 21–30.</p>",
+        "groups": [
+          {
+            "id": "part-3-group-1",
+            "type": "matching",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 21–24</h3><p>What special feature will each of the following AUVs* have?</p><p>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 21–24.</p><p><small>*AUV – autonomous underwater vehicle</small></p><p><strong>Special features</strong></p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "can stay in one place underwater"
+              },
+              {
+                "letter": "B",
+                "textHtml": "has a special shape"
+              },
+              {
+                "letter": "C",
+                "textHtml": "is made from special strong material"
+              },
+              {
+                "letter": "D",
+                "textHtml": "moves well over rough terrain"
+              },
+              {
+                "letter": "E",
+                "textHtml": "operates best in very deep water"
+              },
+              {
+                "letter": "F",
+                "textHtml": "senses dangers under the seabed"
+              },
+              {
+                "letter": "G",
+                "textHtml": "uses solar energy"
+              }
+            ],
+            "questions": [
+              {
+                "number": 21,
+                "textHtml": "S83"
+              },
+              {
+                "number": 22,
+                "textHtml": "Sea Explorer"
+              },
+              {
+                "number": 23,
+                "textHtml": "Wave Rider"
+              },
+              {
+                "number": 24,
+                "textHtml": "T602"
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-2",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 25–30</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>",
+            "questions": [
+              {
+                "number": 25,
+                "textHtml": "The students agree that a scientist’s choice of underwater vehicle depends on",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "the water conditions."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "the project’s budget."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the data required."
+                  }
+                ]
+              },
+              {
+                "number": 26,
+                "textHtml": "Where did scientists think the oil off the Californian coast had come from?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "a tanker"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "vehicles on land"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "fishing boats"
+                  }
+                ]
+              },
+              {
+                "number": 27,
+                "textHtml": "Why was the underwater vehicle known as ‘Alvin’ chosen to investigate the oil?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "It was the most advanced vehicle at the time."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "It was able to take photos of the seabed."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "It was designed specifically for coastal sea conditions."
+                  }
+                ]
+              },
+              {
+                "number": 28,
+                "textHtml": "Scientists were able to use Alvin’s samples to analyse",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "how long oil would stay in the seabed."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "how much oil there was in the seabed."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the chemicals in the oil found in the seabed."
+                  }
+                ]
+              },
+              {
+                "number": 29,
+                "textHtml": "Assessing the effect of oil on sea animals is difficult because",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "oil can be complex and unpredictable."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "we still can’t access certain underwater areas."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "there are so many different species of sea animal."
+                  }
+                ]
+              },
+              {
+                "number": 30,
+                "textHtml": "Scientists like studying natural oil seeps because these seeps",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "show us how animals change to suit their environment."
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "tend to be concentrated in one specific area."
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "don’t require as much equipment or special clothing."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Part 4",
+        "instructionsHtml": "<h3>Part 4</h3><p>Listen and answer questions 31–40.</p>",
+        "groups": [
+          {
+            "id": "part-4-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 1,
+            "rubricHtml": "<h3>Questions 31–40</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD ONLY</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Life on the International Space Station</div><p class=\"sub-head\">Background</p><ul class=\"notes-list\"><li>Station was occupied by international teams of scientists over several months.</li><li>Research was done on living conditions.</li></ul><p class=\"sub-head\">Early impressions</p><ul class=\"notes-list\"><li>The air smelt {{31}}</li><li>The temperature was easy to adjust.</li><li>The food had enough {{32}}</li><li>{{33}} was efficient</li></ul><p class=\"sub-head\">Problems</p><ul class=\"notes-list\"><li>Difficulties with air filters caused lack of {{34}}</li><li>It was difficult to keep cabin objects secure.</li><li>Systems were incompatible – e.g. there were problems when mixing {{35}} because of the preservatives</li><li>The {{36}} available were not always suitable for their purpose</li><li>It was difficult to access the {{37}} for equipment maintenance</li></ul><p class=\"sub-head\">Suggested improvements</p><ul class=\"notes-list\"><li>Systems and equipment should undergo more extensive {{38}}</li><li>In language training, astronauts needed practice in understanding the controller’s {{39}}</li><li>There should be less emphasis on {{40}} and more on other issues.</li></ul></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "1803"
+        ],
+        "type": "Note completion"
+      },
+      "2": {
+        "accepted": [
+          "furniture"
+        ],
+        "type": "Note completion"
+      },
+      "3": {
+        "accepted": [
+          "library"
+        ],
+        "type": "Note completion"
+      },
+      "4": {
+        "accepted": [
+          "school"
+        ],
+        "type": "Note completion"
+      },
+      "5": {
+        "accepted": [
+          "bank"
+        ],
+        "type": "Note completion"
+      },
+      "6": {
+        "accepted": [
+          "electricity"
+        ],
+        "type": "Note completion"
+      },
+      "7": {
+        "accepted": [
+          "market"
+        ],
+        "type": "Note completion"
+      },
+      "8": {
+        "accepted": [
+          "dinner"
+        ],
+        "type": "Note completion"
+      },
+      "9": {
+        "accepted": [
+          "Barrett"
+        ],
+        "type": "Note completion"
+      },
+      "10": {
+        "accepted": [
+          "5297238126"
+        ],
+        "type": "Note completion"
+      },
+      "11": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "12": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "13": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "14": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "15": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "16": {
+        "accepted": [
+          "e"
+        ],
+        "type": "Map labelling"
+      },
+      "17": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Map labelling"
+      },
+      "18": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Map labelling"
+      },
+      "19": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Map labelling"
+      },
+      "20": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Map labelling"
+      },
+      "21": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Matching"
+      },
+      "22": {
+        "accepted": [
+          "g"
+        ],
+        "type": "Matching"
+      },
+      "23": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Matching"
+      },
+      "24": {
+        "accepted": [
+          "f"
+        ],
+        "type": "Matching"
+      },
+      "25": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "26": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "27": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "28": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "29": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "30": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "31": {
+        "accepted": [
+          "fresh"
+        ],
+        "type": "Note completion"
+      },
+      "32": {
+        "accepted": [
+          "variety"
+        ],
+        "type": "Note completion"
+      },
+      "33": {
+        "accepted": [
+          "communication"
+        ],
+        "type": "Note completion"
+      },
+      "34": {
+        "accepted": [
+          "sleep"
+        ],
+        "type": "Note completion"
+      },
+      "35": {
+        "accepted": [
+          "water"
+        ],
+        "type": "Note completion"
+      },
+      "36": {
+        "accepted": [
+          "tools"
+        ],
+        "type": "Note completion"
+      },
+      "37": {
+        "accepted": [
+          "instructions"
+        ],
+        "type": "Note completion"
+      },
+      "38": {
+        "accepted": [
+          "testing"
+        ],
+        "type": "Note completion"
+      },
+      "39": {
+        "accepted": [
+          "accent"
+        ],
+        "type": "Note completion"
+      },
+      "40": {
+        "accepted": [
+          "safety"
+        ],
+        "type": "Note completion"
+      }
+    },
+    "sets": []
+  },
+  "slug": "listening-volume-10-test-3",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 3
+}

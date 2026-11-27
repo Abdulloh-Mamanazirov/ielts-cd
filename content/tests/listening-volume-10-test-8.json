@@ -1,0 +1,622 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "title": "IELTS Listening — Volume 10, Test 8",
+    "totalQuestions": 40,
+    "durationSeconds": 1800,
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part 1",
+        "instructionsHtml": "<h3>Part 1</h3><p>Listen and answer questions 1–10.</p>",
+        "groups": [
+          {
+            "id": "part-1-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 1–10</h3><p>Complete the notes below.</p><p>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Perfect Day Catering Booking Form</div><ul class=\"notes-list\"><li>Type of event: husband’s 30th birthday party</li></ul><p class=\"sub-head\">Contact details</p><ul class=\"notes-list\"><li>Name: Alice {{1}}</li><li>Address: 2641 Aldstone Avenue, Greendale</li><li>Contact number: 790 198 3524</li></ul><p class=\"sub-head\">Event details</p><ul class=\"notes-list\"><li>Date of event: June {{2}}</li><li>Time: 7.30 pm</li><li>Number expected: 40 people</li><li>Location: back yard<ul><li>has space for {{3}}</li><li>has a source of {{4}} within 20 feet</li></ul></li><li>Service requested: {{5}} catering service</li></ul><p class=\"sub-head\">Equipment</p><ul class=\"notes-list\"><li>Company will provide barbecue, tables, chairs and plenty of {{6}}</li><li>Client will provide {{7}} for decoration.</li></ul><p class=\"sub-head\">Food selected</p><ul class=\"notes-list\"><li>Meat: hamburgers and different types of kebab</li><li>Desserts: strawberries and cream; client would prefer {{8}} instead of lemon tart</li><li>Drinks ordered: fresh {{9}} juice</li></ul><p class=\"sub-head\">Payment</p><ul class=\"notes-list\"><li>Deposit: {{10}} to pay now</li></ul></div>"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part 2",
+        "instructionsHtml": "<h3>Part 2</h3><p>Listen and answer questions 11–20.</p>",
+        "groups": [
+          {
+            "id": "part-2-group-1",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 11 and 12</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> parts of the gym are closed for part of the day?</p>",
+            "questions": [
+              {
+                "number": 11,
+                "textHtml": "Which <strong>TWO</strong> parts of the gym are closed for part of the day?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "the café"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "the weights room"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the reception desk"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "the childcare centre"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "the shop"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-2",
+            "type": "mcq",
+            "selectCount": 2,
+            "rubricHtml": "<h3>Questions 13 and 14</h3><p>Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</p><p>Which <strong>TWO</strong> facilities have recently been updated?</p>",
+            "questions": [
+              {
+                "number": 13,
+                "textHtml": "Which <strong>TWO</strong> facilities have recently been updated?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "the change rooms"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "the sauna"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the treadmills"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "the car park"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "the yoga studio"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-2-group-3",
+            "type": "map_labeling",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 15–20</h3><p>Label the plan below.</p><p>Write the correct letter, <strong>A–J</strong>, next to Questions 15–20.</p>",
+            "imageUrl": "/test-media/listening-volume-10-test-8-p2-plan.png",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              },
+              {
+                "letter": "H",
+                "textHtml": "H"
+              },
+              {
+                "letter": "I",
+                "textHtml": "I"
+              },
+              {
+                "letter": "J",
+                "textHtml": "J"
+              }
+            ],
+            "questions": [
+              {
+                "number": 15,
+                "textHtml": "Personal trainers’ office"
+              },
+              {
+                "number": 16,
+                "textHtml": "Pool"
+              },
+              {
+                "number": 17,
+                "textHtml": "Stretch area"
+              },
+              {
+                "number": 18,
+                "textHtml": "Men’s changing room"
+              },
+              {
+                "number": 19,
+                "textHtml": "Weights room"
+              },
+              {
+                "number": 20,
+                "textHtml": "Café"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Part 3",
+        "instructionsHtml": "<h3>Part 3</h3><p>Listen and answer questions 21–30.</p>",
+        "groups": [
+          {
+            "id": "part-3-group-1",
+            "type": "mcq",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 21–26</h3><p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p><p><strong>Reflecting on learning</strong></p>",
+            "questions": [
+              {
+                "number": 21,
+                "textHtml": "In Laura’s opinion, what should Mike’s first reflective journal include?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "his learning aims for the module"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "which study skills he needs to improve"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "his strengths and weaknesses"
+                  }
+                ]
+              },
+              {
+                "number": 22,
+                "textHtml": "What evidence can Mike provide that he is an effective communicator?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "his use of technology"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "listening to others"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "a presentation"
+                  }
+                ]
+              },
+              {
+                "number": 23,
+                "textHtml": "What does Mike decide to do to improve his skills as an effective communicator?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "ask questions during a class discussion"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "offer to lead a group discussion"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "do an online course in writing skills"
+                  }
+                ]
+              },
+              {
+                "number": 24,
+                "textHtml": "Laura says Mike can prove he is a critical thinker by",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "solving a problem"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "using a range of sources"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "analysing his learning style"
+                  }
+                ]
+              },
+              {
+                "number": 25,
+                "textHtml": "After his discussion with Laura, how does Mike feel now about writing a reflective journal?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "He is looking forward to it"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "He wishes he had more time"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "He wants to finish it quickly"
+                  }
+                ]
+              },
+              {
+                "number": 26,
+                "textHtml": "What is it important to demonstrate in the work selected for the reflective portfolio?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "self-awareness"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "a positive attitude"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "creative input"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "part-3-group-2",
+            "type": "matching",
+            "selectCount": 1,
+            "rubricHtml": "<h3>Questions 27–30</h3><p>What reason is given for including each of the following samples of work in Laura’s reflective portfolio?</p><p>Choose <strong>FOUR</strong> answers from the box and write the correct letter, <strong>A–G</strong>, next to Questions 27–30.</p><p><strong>Samples of work included in Laura’s reflective portfolio</strong></p>",
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "This was something which she found difficult."
+              },
+              {
+                "letter": "B",
+                "textHtml": "This helped her to identify a problem."
+              },
+              {
+                "letter": "C",
+                "textHtml": "This gave her more confidence."
+              },
+              {
+                "letter": "D",
+                "textHtml": "This is evidence of independent learning."
+              },
+              {
+                "letter": "E",
+                "textHtml": "This was something she enjoyed doing."
+              },
+              {
+                "letter": "F",
+                "textHtml": "This shows she is aware of her learning style."
+              },
+              {
+                "letter": "G",
+                "textHtml": "This shows she can work as part of a team."
+              }
+            ],
+            "questions": [
+              {
+                "number": 27,
+                "textHtml": "Essay"
+              },
+              {
+                "number": 28,
+                "textHtml": "Test with result"
+              },
+              {
+                "number": 29,
+                "textHtml": "Class notes"
+              },
+              {
+                "number": 30,
+                "textHtml": "Presentation notes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Part 4",
+        "instructionsHtml": "<h3>Part 4</h3><p>Listen and answer questions 31–40.</p>",
+        "groups": [
+          {
+            "id": "part-4-group-1",
+            "type": "completion",
+            "selectCount": 1,
+            "maxWords": 2,
+            "rubricHtml": "<h3>Questions 31–40</h3><p>Complete the notes below.</p><p>Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p>",
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Design against crime</div><p class=\"sub-head\">Background</p><ul class=\"notes-list\"><li>USA in the 1970s: ‘Situational Crime Prevention’ movement</li><li>problems are made worse by developments in {{31}}</li><li>nowadays, one bag often holds lots of expensive items and {{32}}</li></ul><p class=\"sub-head\">Products</p><ul class=\"notes-list\"><li>portable objects – put a non-removable {{33}} on the product</li><li>bikes – cutting the cable activates a {{34}}</li><li>bank notes – designed so you can’t copy them</li><li>Japan – a {{35}} is used to throw at shoplifters</li><li>tags – release {{36}} when forced off</li><li>properly designed products help lower {{37}} costs</li></ul><p class=\"sub-head\">Environments</p><ul class=\"notes-list\"><li>the worst places are {{38}} and transport depots</li><li>problems in such environments are usually made worse by poor architectural design, e.g.<ul><li>poor {{39}}</li><li>places such as {{40}} where people can hide</li></ul></li></ul></div>"
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "Hogarth"
+        ],
+        "type": "Form completion"
+      },
+      "2": {
+        "accepted": [
+          "25th",
+          "25",
+          "twenty-fifth"
+        ],
+        "type": "Form completion"
+      },
+      "3": {
+        "accepted": [
+          "parking"
+        ],
+        "type": "Form completion"
+      },
+      "4": {
+        "accepted": [
+          "electricity"
+        ],
+        "type": "Form completion"
+      },
+      "5": {
+        "accepted": [
+          "standard"
+        ],
+        "type": "Form completion"
+      },
+      "6": {
+        "accepted": [
+          "glasses"
+        ],
+        "type": "Form completion"
+      },
+      "7": {
+        "accepted": [
+          "lights"
+        ],
+        "type": "Form completion"
+      },
+      "8": {
+        "accepted": [
+          "cheese"
+        ],
+        "type": "Form completion"
+      },
+      "9": {
+        "accepted": [
+          "orange"
+        ],
+        "type": "Form completion"
+      },
+      "10": {
+        "accepted": [
+          "250",
+          "$250"
+        ],
+        "type": "Form completion"
+      },
+      "15": {
+        "accepted": [
+          "f"
+        ],
+        "type": "Plan labelling"
+      },
+      "16": {
+        "accepted": [
+          "g"
+        ],
+        "type": "Plan labelling"
+      },
+      "17": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Plan labelling"
+      },
+      "18": {
+        "accepted": [
+          "h"
+        ],
+        "type": "Plan labelling"
+      },
+      "19": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Plan labelling"
+      },
+      "20": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Plan labelling"
+      },
+      "21": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "22": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "23": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Multiple choice"
+      },
+      "24": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Multiple choice"
+      },
+      "25": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "26": {
+        "accepted": [
+          "a"
+        ],
+        "type": "Multiple choice"
+      },
+      "27": {
+        "accepted": [
+          "b"
+        ],
+        "type": "Matching"
+      },
+      "28": {
+        "accepted": [
+          "c"
+        ],
+        "type": "Matching"
+      },
+      "29": {
+        "accepted": [
+          "d"
+        ],
+        "type": "Matching"
+      },
+      "30": {
+        "accepted": [
+          "f"
+        ],
+        "type": "Matching"
+      },
+      "31": {
+        "accepted": [
+          "technology"
+        ],
+        "type": "Note completion"
+      },
+      "32": {
+        "accepted": [
+          "personal information"
+        ],
+        "type": "Note completion"
+      },
+      "33": {
+        "accepted": [
+          "phone number"
+        ],
+        "type": "Note completion"
+      },
+      "34": {
+        "accepted": [
+          "lock"
+        ],
+        "type": "Note completion"
+      },
+      "35": {
+        "accepted": [
+          "ball"
+        ],
+        "type": "Note completion"
+      },
+      "36": {
+        "accepted": [
+          "ink"
+        ],
+        "type": "Note completion"
+      },
+      "37": {
+        "accepted": [
+          "insurance"
+        ],
+        "type": "Note completion"
+      },
+      "38": {
+        "accepted": [
+          "bus stops",
+          "bus stop"
+        ],
+        "type": "Note completion"
+      },
+      "39": {
+        "accepted": [
+          "lighting"
+        ],
+        "type": "Note completion"
+      },
+      "40": {
+        "accepted": [
+          "corners"
+        ],
+        "type": "Note completion"
+      }
+    },
+    "sets": [
+      {
+        "questions": [
+          11,
+          12
+        ],
+        "accepted": [
+          "d",
+          "e"
+        ],
+        "type": "Multiple choice (choose two)"
+      },
+      {
+        "questions": [
+          13,
+          14
+        ],
+        "accepted": [
+          "a",
+          "c"
+        ],
+        "type": "Multiple choice (choose two)"
+      }
+    ]
+  },
+  "slug": "listening-volume-10-test-8",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 8
+}

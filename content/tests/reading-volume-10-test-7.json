@@ -1,0 +1,711 @@
+{
+  "content": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "title": "IELTS Reading — Volume 10, Test 7",
+    "totalQuestions": 40,
+    "durationSeconds": 3600,
+    "parts": [
+      {
+        "number": 1,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 1–13</strong>.</p>",
+        "passageHtml": "<h1>Minds of their own</h1><p class=\"passage-intro\"><em>Virginia Morell explains why animals are smarter than you think.</em></p><p id=\"para-1\">In 1977, Irene Pepperberg, a recent graduate of Harvard University, brought a one-year-old African gray parrot named Alex into her laboratory to start teaching him to reproduce the sounds of the English language. ‘I thought if he eventually learned to communicate, I could ask him questions about how he sees the world.’</p><p id=\"para-2\">When Pepperberg began her dialog with Alex, many scientists believed animals were incapable of any thought. They were simply machines, robots programmed to react to stimuli but lacking the ability to think or feel. Although most pet owners would argue otherwise, their claims are highly controversial. Gut instinct is not science and it is all too easy to project human thoughts and feelings onto another creature. How, then, does a scientist prove that an animal is capable of thinking – that it is able to acquire information about the world and act on it?</p><p id=\"para-3\">‘That’s why I started my studies with Alex,’ Pepperberg explained when I interviewed her. They were seated at her desk, on top of his cage – in her laboratory at Brandeis University in Massachusetts. They were clearly a team and because of their work, the notion that animals can think is no longer so fanciful.</p><p id=\"para-4\">Certain skills are considered key signs of higher mental abilities: a grasp of grammar and symbols, self-awareness, good memory, understanding others’ motives, imitating others, and being creative. Bit by bit, in ingenious experiments, researchers have documented these talents in other species, gradually chipping away at what we thought made human beings distinctive, while offering a glimpse of where our own abilities came from: sheep can recognize faces; chimpanzees use a variety of tools to probe termite mounds and even use weapons to hunt small mammals; dolphins can imitate human postures and Alex – the parrot – turned out to be a surprisingly good talker.</p><p id=\"para-5\">Thirty years after Alex studies began, Pepperberg and a changing collection of assistants were still giving him English lessons. The humans, along with two younger parrots, also served as Alex’s flock, providing the social input all parrots crave. Like any flock, this one – as small as it was – had its share of drama. Alex dominated his fellow parrots, acted huffy at times around Pepperberg, and barely tolerated the other humans.</p><p id=\"para-6\">Pepperberg bought Alex in a Chicago pet store. She let someone working in the store pick him out because she didn’t want other scientists saying later that she’d deliberately chosen a bird that was especially intelligent for her work. Given that a parrot’s brain is the size of a walnut, most researchers thought Pepperberg’s interspecies communication study would be futile. ‘Some people actually called me crazy for trying this with Alex,’ she said. ‘Scientists thought that chimpanzees were better subjects, although, of course, they can’t speak.’</p><p id=\"para-7\">Under Pepperberg’s patient tutelage, Alex learned how to use his vocal tract to imitate almost one hundred English words, including the sounds for a variety of foods. Alex could also count to six and was learning the sounds for seven and eight.</p><p id=\"para-8\">‘I’m sure he already knows both numbers,’ Pepperberg said. ‘But he’s still learning to say the words. It takes far longer to teach him certain sounds than I ever imagined but I don’t have to make him practice.’</p><p id=\"para-9\">It sounded a bit mad, the idea of a bird having lessons to practice, and willingly doing it. But after listening to and watching Alex, it was difficult to argue with Pepperberg’s explanation for his behaviors. She wasn’t handing him any treats to get him to say the sounds.</p><p id=\"para-10\">‘He has to hear the words over and over before he can correctly imitate them,’ Pepperberg said, after pronouncing ‘seven’ for Alex a dozen times. ‘I’m not trying to see if Alex can learn a human language. That’s never been the point. My plan always was to use his imitative skills to get a better understanding of avian cognition.’</p><p id=\"para-11\">In other words, because Alex was able to produce a close approximation of the sounds of some English words, Pepperberg could ask him questions about how he understood the world. To show exactly what Alex could do, Pepperberg took him from his cage and carried him to a wooden perch in the middle of the room. She then retrieved a green key and a small green cup from a basket. She held up the two items to Alex.</p><p id=\"para-12\">‘What’s the same?’ she asked.</p><p id=\"para-13\">Without hesitation, Alex’s beak opened: ‘Color’.</p><p id=\"para-14\">‘What’s different?’ Pepperberg asked.</p><p id=\"para-15\">‘Shape,’ Alex said.</p><p id=\"para-16\">For the next 20 minutes, Alex ran through his tests. He did some simple arithmetic, such as adding up yellow blocks among a pile of mixed hues. And then, as if to offer final proof of the mind inside his bird’s brain, Alex spoke up. ‘Talk clearly!’ he commanded, when one of the younger birds Pepperberg was also teaching gave the wrong pronunciation of the word ‘green’.</p><p id=\"para-17\">‘Don’t try to be smart,’ Pepperberg said, shaking her head. ‘He gets bored, so he interrupts the others. He’s like a teenager; he’s moody.’</p><p id=\"para-18\">Many of Alex’s cognitive skills, such as his ability to understand the concepts of same and different, are generally ascribed only to higher mammals, particularly primates.</p><p id=\"para-19\">‘But parrots, like great apes, live a long time in complex societies. And like primates, these birds must keep track of changing relationships and environments. They need to be able to distinguish when fruit is ripe or unripe,’ Pepperberg noted. ‘They also need to categorize things – what is edible, what isn’t – and to recognize predators amongst the many species they encounter. And it helps to have a concept of numbers to keep track of your flock. A long-lived bird can’t do all of this with instinct; cognition must be involved.’</p>",
+        "groups": [
+          {
+            "id": "p1-g1",
+            "type": "tfng",
+            "rubricHtml": "<h3>Questions 1–5</h3><p>Do the following statements agree with the information given in Reading Passage 1?</p><p>Write <strong>TRUE</strong> if the statement agrees with the information, <strong>FALSE</strong> if the statement contradicts the information, or <strong>NOT GIVEN</strong> if there is no information on this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 1,
+                "textHtml": "Alex had a relatively wide vocabulary range at the start of Pepperberg’s experiment."
+              },
+              {
+                "number": 2,
+                "textHtml": "When Pepperberg started talking to Alex, he seemed afraid of humans."
+              },
+              {
+                "number": 3,
+                "textHtml": "When Pepperberg started her experiment, the cognitive skills of animals were widely acknowledged in the scientific community."
+              },
+              {
+                "number": 4,
+                "textHtml": "The ability to remember things for a long time is thought to indicate a higher mental capacity."
+              },
+              {
+                "number": 5,
+                "textHtml": "It has taken scientists a great deal of research to demonstrate that humans share certain abilities with other species."
+              }
+            ]
+          },
+          {
+            "id": "p1-g2",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 6–10</h3><p>Complete the notes below.</p><p>Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">The Alex studies</div><p class=\"sub-head\">The start of the study</p><ul class=\"notes-list\"><li>Alex was selected by a shop assistant to avoid criticism of him for being particularly {{6}}</li><li>scientists were doubtful because Alex’s {{7}} is small</li><li>scientists thought birds were not a good subject – better to study {{8}} instead</li></ul><p class=\"sub-head\">Alex’s training</p><ul class=\"notes-list\"><li>number of words Alex can produce in English now: approximately {{9}}</li><li>Alex willingly practises sounds – not given treats</li><li>Pepperberg is not trying to teach Alex human language – her aim is to learn about {{10}}</li></ul></div>",
+            "maxWords": 3
+          },
+          {
+            "id": "p1-g3",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 11–13</h3><p>Complete the sentences below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><p>The colour of the two objects shown to Alex was {{11}}.</p><p>Alex recognised a {{12}} mistake in a younger bird’s speech.</p><p>Pepperberg says Alex behaves like {{13}}.</p></div>",
+            "maxWords": 1
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 14–26</strong>.</p>",
+        "passageHtml": "<h1>American businesses aim to support employees and their families</h1><div class=\"passage-section\" id=\"para-A\"><p><strong>A</strong>&nbsp;&nbsp;Companies of all sizes in the US recognize the importance of family-friendly policies, thanks in large part to the increasing number of people-centered entrepreneurs and company CEOs. Many of these go into business themselves as a result of negative experiences they have had in the workplace. So says Jennifer West, Managing Director of the Ohio-based Business Research Center, a non-profit organization dedicated to studying work-life balance. ‘Taking care of employees is a key part of any recruitment and retention strategy,’ says West. ‘Employers who care about their employees and help them grow take into account the full range of issues and external pressures that employees have and arrange things so that people can manage their lives. These considerations are a conscious part of how people-centered bosses organize their practices and strategies.’</p></div><div class=\"passage-section\" id=\"para-B\"><p><strong>B</strong>&nbsp;&nbsp;One employer who exemplifies this philosophy is Stephen Harper, co-owner and CEO of Plastic Solutions in California. His company manufactures custom plastics, mainly for medical devices, and offers engineering solutions for other plastics needs. Harper believes in having employees who understand the business. That’s why every two weeks, when his employees receive their salary, they also get an update about the business, including who their new customers are, what successes they’ve had, and what challenges they are facing. Harper also includes a ‘coaching’ section. This addresses issues like gossip, which employees sometimes indulge in around the water cooler or the rest rooms, and which can negatively impact on the morale of staff. He encourages people to work their way up in the company, and pays, at least partially, for educational opportunities and textbooks. His employees line up to attend his monthly invitation-only Business Pragmatics seminar, in which communication and other vital skills are taught, along with ethics and workplace morals and philosophy. The structure of his company is very family-friendly, and includes a regular Open House day for employees’ families where, among other things, kids can experiment with the company’s machines that manufacture their products and so on. The Harper philosophy pays off. Attrition at the company is low, and many employees remain with the company for much of their career.</p></div><div class=\"passage-section\" id=\"para-C\"><p><strong>C</strong>&nbsp;&nbsp;In Vermont, the Margaret Mills Corporation also strives to be people-centered. It is a third generation, family-run business that sells children’s wooden toys internationally, and the company’s founder (Margaret Mills) understood all too well the challenges of raising a family while running a business. Like many other like-minded companies, the Margaret Mills Corporation offers liberal leave, flexi-time, good health and retirement packages, and other benefits. The corporation also allows workers to have their children dropped off when school is over, or to spend time with them during the vacations. Annual Christmas and summer parties are standard, and this year, to celebrate an especially strong performance, the company took all employees and their families on a 2-day trip to Montreal, Canada. Says Victor Davies, Human Resources Director, ‘We enable employees to maintain equilibrium between work and home, a policy which ultimately results in a more productive and stable workforce.’ It works – this year the company will celebrate six 5-year anniversaries, and one 25-year anniversary among its employees.</p></div><div class=\"passage-section\" id=\"para-D\"><p><strong>D</strong>&nbsp;&nbsp;For Hazel Gibbs, CEO of Disposal System Inc. in Houston, Texas, a waste disposal and environmental cleanup and consultancy firm, the bottom line is keeping her business going. But she realized that it takes a certain kind of mutuality to do that. ‘I’m not altruistic,’ she says, ‘but if everyone understands what it takes to be in business, that’s good for all of us.’ That’s why she works hard to ensure that everyone, from managers to workers, realizes that they count. ‘It’s not about “us” and “them”, we are a team,’ Gibbs says. ‘When our employees understand what it takes to keep business going, then it works and we can accommodate each other’s needs.’ Despite the fact that Gibbs sometimes struggles with being taken seriously, she sees this as a long-term challenge. ‘Working mothers still need to be taken more seriously, and so do mothers who are business owners.’ She has two children of her own to think about.</p></div><div class=\"passage-section\" id=\"para-E\"><p><strong>E</strong>&nbsp;&nbsp;Family-friendly entrepreneurs are becoming more commonplace internationally, and they clearly influence those companies which have so far been slow to accommodate employee needs. According to West, it is already possible to document the dwindling workforces of these latter businesses, or the migration of labor to more family-friendly ones. What is more, parents are important consumers and investors who can change buying practices. Further, in the public policy arena, multinational corporations and aid agencies are beginning to recognize the need to integrate social and economic policy and practice. Family-friendly employers are creating a groundswell of awareness that can only result in changing business practices. And as Hazel Gibbs says, when that happens, ‘you’ve got it working.’</p></div>",
+        "groups": [
+          {
+            "id": "p2-g1",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 14–18</h3><p>Reading Passage 2 has five paragraphs, <strong>A–E</strong>.</p><p>Which paragraph contains the following information?</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              }
+            ],
+            "questions": [
+              {
+                "number": 14,
+                "textHtml": "a description of a company that provides financial assistance for employees to continue their learning"
+              },
+              {
+                "number": 15,
+                "textHtml": "a mention of worldwide trends in the changing attitudes of business customers"
+              },
+              {
+                "number": 16,
+                "textHtml": "details about years of continuous service by employees at one company"
+              },
+              {
+                "number": 17,
+                "textHtml": "a reference to the reason why many people-centred workers first start their own businesses"
+              },
+              {
+                "number": 18,
+                "textHtml": "a comment about how certain groups are still fighting for respect in the business world"
+              }
+            ]
+          },
+          {
+            "id": "p2-g2",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 19–21</h3><p>Look at the following statements and the list of people below.</p><p>Match each statement with the correct business person, <strong>A–E</strong>.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "Jennifer West"
+              },
+              {
+                "letter": "B",
+                "textHtml": "Stephen Harper"
+              },
+              {
+                "letter": "C",
+                "textHtml": "Margaret Mills"
+              },
+              {
+                "letter": "D",
+                "textHtml": "Victor Davies"
+              },
+              {
+                "letter": "E",
+                "textHtml": "Hazel Gibbs"
+              }
+            ],
+            "questions": [
+              {
+                "number": 19,
+                "textHtml": "Employees should be kept informed about business development and performance."
+              },
+              {
+                "number": 20,
+                "textHtml": "Work output increases when employees have a good balance between company and family responsibilities."
+              },
+              {
+                "number": 21,
+                "textHtml": "It is critical to business success that all company members recognise that they matter."
+              }
+            ]
+          },
+          {
+            "id": "p2-g3",
+            "type": "completion",
+            "rubricHtml": "<h3>Questions 22–26</h3><p>Complete the summary below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
+            "selectCount": 1,
+            "bodyHtml": "<div class=\"summary\"><div class=\"summary-title\">Family-friendly practices at Plastic Solutions and the Margaret Mills Corporation</div><p>At Plastic Solutions, a bi-weekly update is issued for workers at the same time as their pay. This includes a section dealing with problems such as {{22}} in communal areas of the workplace. The CEO also arranges a regular {{23}} for employees for the workplace is in great demand. Finally, employees’ families are invited to company open days, when they are allowed to try out the {{24}}.</p><p>The Margaret Mills Corporation also allows employees a great deal of flexibility with their children, who can be brought to the office once {{25}} has finished. Mills likes to reward employees for company performance with a party or even a {{26}} for families. There is considerable evidence that these practices are having the desired effect.</p></div>",
+            "maxWords": 1
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "instructionsHtml": "<p>You should spend about 20 minutes on <strong>Questions 27–40</strong>.</p>",
+        "passageHtml": "<h1>Literacy and Rural Communities in Australia</h1><div class=\"passage-section\" id=\"para-A\"><p><strong>A</strong>&nbsp;&nbsp;Little is known about the incidence of literacy in rural areas of Australia, but anecdotal evidence suggests that lack of literacy skills may present particular problems and have different social costs in rural areas compared to urban areas. Social costs, of course, differ at different life stages. For young people, inadequate literacy skills can affect their transition from school to work: for older people lack of literacy skills can reduce their employment options as well as reducing their effectiveness or ability in the workplace. Assuming life stage differences remain much the same in both city and country areas, it is still possible to make some general comments about differences between urban and rural areas in Australia. It is important, however, to remind the reader of the considerable diversity of rural areas.</p></div><div class=\"passage-section\" id=\"para-B\"><p><strong>B</strong>&nbsp;&nbsp;It is not unusual for males in rural areas to have left school early, or to have left with inadequate literacy skills, and then to move onto farms. This can be due to a number of causes, among which are family pressure or desire to follow the father into the family business, learning difficulties or unhappiness at school, or even peer-group pressure from other young males who have decided to work on their family farms. There are numerous areas where literacy skills are required in farming, such as reading directions for (often dangerous) sprays, the mixing of animal feed, the mixing of fuel for machinery, care of machinery, care of animals, and understanding letters from government authorities. In addition, there are the numerous tasks associated with running a business. Although the responsibility for the business side of the farm may be carried by a female partner with more adequate literacy skills, there remain a number of areas where inadequate literacy skills in males can lead to difficult or dangerous situations.</p></div><div class=\"passage-section\" id=\"para-C\"><p><strong>C</strong>&nbsp;&nbsp;It is difficult to estimate the social costs of low literacy levels for women in non metropolitan areas. Some research in this area has shown that women leave school early and travel to the city to find work: women’s employment options are limited generally, but for women with low literacy skills there is often no alternative to dependence on family, partner or government benefits. Also, according to a 1989 survey, about ten per cent of women living in rural areas were born outside Australia. We can assume that a fair proportion of these have literacy needs.</p></div><div class=\"passage-section\" id=\"para-D\"><p><strong>D</strong>&nbsp;&nbsp;It is suggested that in times of hardship in farming areas, when there is the threat or actuality of banks foreclosing on mortgages, inadequate literacy skills add to the normal stresses. Farmers and others with inadequate literacy skills affected by a rural down-turn have fewer alternatives employment, less flexibility, perhaps fewer support mechanisms, and therefore more strains both personally and with a partner. It is not inconceivable that the additional stress contributes to marriage breakdown or suicide.</p></div><div class=\"passage-section\" id=\"para-E\"><p><strong>E</strong>&nbsp;&nbsp;Problems can become acute in regional towns or areas which are based on one or two major industries. A proportion of manual and construction workers and trade assistants in such towns have low levels of literacy, but are able to find employment so long as new projects and development continue. Shift work and relatively high wages make such work relatively attractive. Once the development is completed, however, there are few alternative options.</p></div><div class=\"passage-section\" id=\"para-F\"><p><strong>F</strong>&nbsp;&nbsp;In some small communities, there is a tendency for the problem of poor literacy skills to be continued with the next generation, thereby repeating the problem. Economic hardship, the need for children to travel (or be driven) long distances to school, and the low value placed on literacy may mean that helping with farm work is seen as more important than regular attendance at school. More children in rural areas than urban areas tend to leave school without completing a full secondary education, despite increasing school retention rates generally, although there is considerable variation between rural areas.</p></div><div class=\"passage-section\" id=\"para-G\"><p><strong>G</strong>&nbsp;&nbsp;The closeness of some rural communities and country towns sometimes means that people are reluctant to admit their literacy problems. This is generally the case in both city and country locations, cities at least do offer some anonymity for people who make the decision to start a literacy class. In a small country town or rural area, going to a class becomes much more public. Tutors in country areas have reported that some students travelled long distances to another town in order to avoid having to reveal their ‘problem’ in the local area. Obviously, a change in public perception of literacy problems is needed, if people with low literacy skills in rural areas are to avoid the social stigma which is attached to them in the minds of most people.</p></div>",
+        "groups": [
+          {
+            "id": "p3-g1",
+            "type": "ynng",
+            "rubricHtml": "<h3>Questions 27–32</h3><p>Do the following statements agree with the views of the writer in Reading Passage 3?</p><p>Write <strong>YES</strong> if the statement agrees with the views of the writer, <strong>NO</strong> if the statement contradicts the views of the writer, or <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this.</p>",
+            "selectCount": 1,
+            "questions": [
+              {
+                "number": 27,
+                "textHtml": "There is a lack of factual information on literacy levels in rural Australia."
+              },
+              {
+                "number": 28,
+                "textHtml": "The rural areas of Australia are very similar to each other."
+              },
+              {
+                "number": 29,
+                "textHtml": "Most businesses in rural areas are family-run."
+              },
+              {
+                "number": 30,
+                "textHtml": "Women who can read and write have a wider choice of jobs in rural areas."
+              },
+              {
+                "number": 31,
+                "textHtml": "In some rural areas, industrial jobs are popular."
+              },
+              {
+                "number": 32,
+                "textHtml": "Children in urban areas likely stay on at school longer than children in rural areas."
+              }
+            ]
+          },
+          {
+            "id": "p3-g2",
+            "type": "matching",
+            "rubricHtml": "<h3>Questions 33–37</h3><p>Reading Passage 3 has seven paragraphs, <strong>A–G</strong>.</p><p>Which paragraph contains the following information?</p><p><strong>NB</strong> You may use any letter more than once.</p>",
+            "selectCount": 1,
+            "wordBank": [
+              {
+                "letter": "A",
+                "textHtml": "A"
+              },
+              {
+                "letter": "B",
+                "textHtml": "B"
+              },
+              {
+                "letter": "C",
+                "textHtml": "C"
+              },
+              {
+                "letter": "D",
+                "textHtml": "D"
+              },
+              {
+                "letter": "E",
+                "textHtml": "E"
+              },
+              {
+                "letter": "F",
+                "textHtml": "F"
+              },
+              {
+                "letter": "G",
+                "textHtml": "G"
+              }
+            ],
+            "questions": [
+              {
+                "number": 33,
+                "textHtml": "how an economic recession may aggravate the problems caused by low levels of literacy"
+              },
+              {
+                "number": 34,
+                "textHtml": "a reference to a measure which individuals may take to hide the fact that they have poor literacy skills"
+              },
+              {
+                "number": 35,
+                "textHtml": "examples of things that rural workers may need to read"
+              },
+              {
+                "number": 36,
+                "textHtml": "the ways literacy problems can affect people at different stages of their working life"
+              },
+              {
+                "number": 37,
+                "textHtml": "a reference to youngsters encouraging each other to leave school early"
+              }
+            ]
+          },
+          {
+            "id": "p3-g3",
+            "type": "mcq",
+            "rubricHtml": "<h3>Questions 38–40</h3><p>Choose <strong>THREE</strong> letters, <strong>A–G</strong>.</p><p>Which <strong>THREE</strong> of the following areas are explored by the writer of this article?</p>",
+            "selectCount": 3,
+            "questions": [
+              {
+                "number": 38,
+                "textHtml": "Which <strong>THREE</strong> of the following areas are explored by the writer of this article?",
+                "options": [
+                  {
+                    "letter": "A",
+                    "textHtml": "the effectiveness of tuition for literacy problems"
+                  },
+                  {
+                    "letter": "B",
+                    "textHtml": "how literacy problems can limit people’s career prospects"
+                  },
+                  {
+                    "letter": "C",
+                    "textHtml": "the effect of literacy problems on family mobility"
+                  },
+                  {
+                    "letter": "D",
+                    "textHtml": "factors that worsen the difficulties caused by literacy problems"
+                  },
+                  {
+                    "letter": "E",
+                    "textHtml": "how families had a low regard for literacy"
+                  },
+                  {
+                    "letter": "F",
+                    "textHtml": "how literacy levels among men compare with those of women"
+                  },
+                  {
+                    "letter": "G",
+                    "textHtml": "the probability of literacy levels rising in the future"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answerKey": {
+    "schemaVersion": 1,
+    "answers": {
+      "1": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "graduate of Harvard University, brought a one-year-old African gray parrot named Alex into her laboratory to start teaching him",
+          "anchor": "para-1"
+        }
+      },
+      "2": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "its share of drama. Alex dominated his fellow parrots, acted huffy at times",
+          "anchor": "para-5"
+        }
+      },
+      "3": {
+        "accepted": [
+          "FALSE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "her dialog with Alex, many scientists believed animals were incapable of any thought. They were simply machines,",
+          "anchor": "para-2"
+        }
+      },
+      "4": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "grammar and symbols, self-awareness, good memory, understanding others’ motives, imitating",
+          "anchor": "para-4"
+        }
+      },
+      "5": {
+        "accepted": [
+          "TRUE"
+        ],
+        "type": "True/False/Not Given",
+        "evidence": {
+          "snippet": "others, and being creative. Bit by bit, in ingenious experiments, researchers have documented these",
+          "anchor": "para-4"
+        }
+      },
+      "6": {
+        "accepted": [
+          "intelligent"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "saying later that she’d deliberately chosen a bird that was especially intelligent for her work. Given",
+          "anchor": "para-6"
+        }
+      },
+      "7": {
+        "accepted": [
+          "brain"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "her work. Given that a parrot’s brain is the size of a walnut, most researchers thought Pepperberg’s",
+          "anchor": "para-6"
+        }
+      },
+      "8": {
+        "accepted": [
+          "chimpanzees",
+          "chimpanzee"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "with Alex,’ she said. ‘Scientists thought that chimpanzees were better subjects, although, of course, they",
+          "anchor": "para-6"
+        }
+      },
+      "9": {
+        "accepted": [
+          "one hundred",
+          "100"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "his vocal tract to imitate almost one hundred English words, including the sounds for",
+          "anchor": "para-7"
+        }
+      },
+      "10": {
+        "accepted": [
+          "avian cognition"
+        ],
+        "type": "Note completion",
+        "evidence": {
+          "snippet": "imitative skills to get a better understanding of avian cognition.’",
+          "anchor": "para-10"
+        }
+      },
+      "11": {
+        "accepted": [
+          "green"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "middle of the room. She then retrieved a green key and a small green cup from a basket. She",
+          "anchor": "para-11"
+        }
+      },
+      "12": {
+        "accepted": [
+          "pronunciation"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "Pepperberg was also teaching gave the wrong pronunciation of the word ‘green’.",
+          "anchor": "para-16"
+        }
+      },
+      "13": {
+        "accepted": [
+          "teenager",
+          "teenagers"
+        ],
+        "type": "Sentence completion",
+        "evidence": {
+          "snippet": "he interrupts the others. He’s like a teenager; he’s moody.’",
+          "anchor": "para-17"
+        }
+      },
+      "14": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "in the company, and pays, at least partially, for educational opportunities and textbooks. His employees",
+          "anchor": "para-B"
+        }
+      },
+      "15": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "Family-friendly entrepreneurs are becoming more commonplace internationally, and they clearly influence",
+          "anchor": "para-E"
+        }
+      },
+      "16": {
+        "accepted": [
+          "C"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "works – this year the company will celebrate six 5-year anniversaries, and one 25-year anniversary",
+          "anchor": "para-C"
+        }
+      },
+      "17": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "CEOs. Many of these go into business themselves as a result of negative experiences they have had in",
+          "anchor": "para-A"
+        }
+      },
+      "18": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "as a long-term challenge. ‘Working mothers still need to be taken more seriously, and so do mothers",
+          "anchor": "para-D"
+        }
+      },
+      "19": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "employees receive their salary, they also get an update about the business, including who their new",
+          "anchor": "para-B"
+        }
+      },
+      "20": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "between work and home, a policy which ultimately results in a more productive and stable workforce.’ It works – this",
+          "anchor": "para-C"
+        }
+      },
+      "21": {
+        "accepted": [
+          "E"
+        ],
+        "type": "Matching features",
+        "evidence": {
+          "snippet": "from managers to workers, realizes that they count. ‘It’s not about “us”",
+          "anchor": "para-D"
+        }
+      },
+      "22": {
+        "accepted": [
+          "gossip"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "includes a ‘coaching’ section. This addresses issues like gossip, which employees sometimes indulge",
+          "anchor": "para-B"
+        }
+      },
+      "23": {
+        "accepted": [
+          "seminar"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "educational opportunities and textbooks. His employees line up to attend his monthly invitation-only Business Pragmatics seminar, in",
+          "anchor": "para-B"
+        }
+      },
+      "24": {
+        "accepted": [
+          "machines",
+          "machine"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "where, among other things, kids can experiment with the company’s machines that manufacture their products",
+          "anchor": "para-B"
+        }
+      },
+      "25": {
+        "accepted": [
+          "school"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "corporation also allows workers to have their children dropped off when school is over, or to spend",
+          "anchor": "para-C"
+        }
+      },
+      "26": {
+        "accepted": [
+          "trip"
+        ],
+        "type": "Summary completion",
+        "evidence": {
+          "snippet": "employees and their families on a 2-day trip to Montreal, Canada. Says Victor Davies,",
+          "anchor": "para-C"
+        }
+      },
+      "27": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "Little is known about the incidence of literacy in rural areas of Australia, but anecdotal",
+          "anchor": "para-A"
+        }
+      },
+      "28": {
+        "accepted": [
+          "NO"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "remind the reader of the considerable diversity of rural areas.",
+          "anchor": "para-A"
+        }
+      },
+      "29": {
+        "accepted": [
+          "NOT GIVEN"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "In addition, there are the numerous tasks associated with running a business. Although the responsibility",
+          "anchor": "para-B"
+        }
+      },
+      "30": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "are limited generally, but for women with low literacy skills there is often no alternative to dependence on family,",
+          "anchor": "para-C"
+        }
+      },
+      "31": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "projects and development continue. Shift work and relatively high wages make such work relatively attractive. Once the development is",
+          "anchor": "para-E"
+        }
+      },
+      "32": {
+        "accepted": [
+          "YES"
+        ],
+        "type": "Yes/No/Not Given",
+        "evidence": {
+          "snippet": "regular attendance at school. More children in rural areas than urban areas tend to leave school without completing a full",
+          "anchor": "para-F"
+        }
+      },
+      "33": {
+        "accepted": [
+          "D"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "banks foreclosing on mortgages, inadequate literacy skills add to the normal stresses. Farmers and others with",
+          "anchor": "para-D"
+        }
+      },
+      "34": {
+        "accepted": [
+          "G"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "reported that some students travelled long distances to another town in order to avoid",
+          "anchor": "para-G"
+        }
+      },
+      "35": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "in farming, such as reading directions for (often dangerous) sprays, the mixing of animal",
+          "anchor": "para-B"
+        }
+      },
+      "36": {
+        "accepted": [
+          "A"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "compared to urban areas. Social costs, of course, differ at different life stages. For young people, inadequate",
+          "anchor": "para-A"
+        }
+      },
+      "37": {
+        "accepted": [
+          "B"
+        ],
+        "type": "Matching information",
+        "evidence": {
+          "snippet": "at school, or even peer-group pressure from other young males who have decided to",
+          "anchor": "para-B"
+        }
+      }
+    },
+    "sets": [
+      {
+        "questions": [
+          38,
+          39,
+          40
+        ],
+        "accepted": [
+          "B",
+          "D",
+          "E"
+        ],
+        "type": "Multiple choice (choose three)",
+        "evidence": {
+          "snippet": "from school to work: for older people lack of literacy skills can reduce their employment options as well as reducing",
+          "anchor": "para-A"
+        }
+      }
+    ]
+  },
+  "slug": "reading-volume-10-test-7",
+  "isPremium": false,
+  "series": "REAL_EXAM",
+  "seriesNumber": 10,
+  "testNumber": 7
+}
