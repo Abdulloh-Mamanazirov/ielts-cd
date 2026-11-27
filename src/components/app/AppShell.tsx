@@ -60,6 +60,8 @@ export function AppShell({
 
             <NavItem href="/full-mock" label="Full mock" current={current} skill="full" />
 
+            <NavItem href="/typing" label="Typing" current={current} icon="keyboard" />
+
             <NavGroupLabel>More</NavGroupLabel>
 
             <NavItem href="/results" label="Student results" current={current} icon="star" />
@@ -110,7 +112,7 @@ function NavItem({
   href: string;
   label: string;
   current: string;
-  icon?: "grid" | "star";
+  icon?: "grid" | "star" | "keyboard";
   skill?: string;
 }) {
   const active = current === href;
@@ -140,7 +142,7 @@ function NavItem({
   );
 }
 
-function NavIcon({ name }: { name: "grid" | "star" }) {
+function NavIcon({ name }: { name: "grid" | "star" | "keyboard" }) {
   const paths = {
     grid: (
       <>
@@ -151,6 +153,12 @@ function NavIcon({ name }: { name: "grid" | "star" }) {
       </>
     ),
     star: <path d="m12 3.5 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.9l6.1-.8Z" />,
+    keyboard: (
+      <>
+        <rect x="2.5" y="6" width="19" height="12" rx="2" />
+        <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6.5 14h11" />
+      </>
+    ),
   };
 
   return (

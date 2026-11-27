@@ -16,6 +16,7 @@ import { savePlans } from "@/lib/plans-store";
 import { saveAuthSettings } from "@/lib/auth-settings-store";
 import { saveMarkingSettings } from "@/lib/marking-settings-store";
 import { saveMockSettings } from "@/lib/mock-settings-store";
+import { saveTypingSettings } from "@/lib/typing/store";
 
 /**
  * Admin mutations.
@@ -1194,6 +1195,32 @@ export async function updateMockSettings(input: unknown): Promise<ActionResult> 
     celebrateCompletion ? "celebrated" : "no celebration",
   ];
   return { ok: true, message: `After a mock: ${parts.join(", ")}.` };
+}
+
+const typingSettingsSchema = z.object({
+  paidOnly: z.boolean(),
+  // Digits only: it is typed on a student's computer by the teacher.
+  teacherPin: z.string().trim().regex(/^\d{4,12}$/, "The PIN must be 4–12 digits"),
+  reportSecret: z.string().trim().min(12, "The secret must be at least 12 characters").max(200),
+});
+
+/** Who may open Typing Pro, the teacher PIN and the report-card secret. */
+export async function updateTypingSettings(input: unknown): Promise<ActionResult> {
+  const admin = await assertAdmin();
+  if (!admin) return { ok: false, error: "Not allowed" };
+
+  const parsed = typingSettingsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid request" };
+
+  await saveTypingSettings(parsed.data);
+  revalidatePath("/admin/settings");
+  revalidatePath("/typing");
+  return {
+    ok: true,
+    message: parsed.data.paidOnly
+      ? "Typing Pro saved: paid plans only."
+      : "Typing Pro saved: open to every signed-in student.",
+  };
 }
 
 const speakingBandSchema = z.object({
