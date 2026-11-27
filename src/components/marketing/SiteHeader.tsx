@@ -15,7 +15,7 @@ export async function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-[30px] text-sm font-semibold text-ink/[0.66]">
+          <ul className="flex items-center gap-[30px] text-base font-semibold text-ink/[0.66]">
             {site.nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition hover:text-brand-red-cta">

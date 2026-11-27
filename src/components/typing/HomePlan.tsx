@@ -45,7 +45,7 @@ export function HomeView() {
         <div className="dnt-hero-main">
           <p className="dnt-eyebrow">IELTS on computer</p>
           <h1>
-            Type up to <span className="dnt-hl">55 words a minute</span> in 6 weeks
+            <span className="dnt-red">Type</span> up to <span className="dnt-hl">55 words a minute</span> in 6 weeks
           </h1>
           <p className="dnt-lead">
             A complete course to get you ready for IELTS Writing on a computer. First you learn to type without
@@ -90,7 +90,7 @@ export function HomeView() {
             <span style={{ width: `${(dd / TOTAL_DAYS) * 100}%` }} />
           </div>
           <div className="dnt-row" style={{ marginTop: "auto" }}>
-            <button className="dnt-btn dnt-btn-pri" type="button" onClick={goToday}>
+            <button className="dnt-btn dnt-btn-red" type="button" onClick={goToday}>
               {allDone
                 ? "Go to practice"
                 : locked

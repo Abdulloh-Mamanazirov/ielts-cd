@@ -17,6 +17,7 @@
     "showcase:import": "tsx scripts/import-showcase.ts",
     "convert": "tsx scripts/convert/index.ts",
     "audio:upload": "tsx scripts/upload-audio.ts",
+    "regrade": "tsx scripts/regrade.ts",
     "telegram:webhook": "tsx scripts/telegram-webhook.ts"
   },
   "dependencies": {

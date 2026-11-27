@@ -412,7 +412,7 @@
       },
       "4": {
         "accepted": [
-          "NOT GIVEN"
+          "TRUE"
         ],
         "type": "True/False/Not Given",
         "evidence": {

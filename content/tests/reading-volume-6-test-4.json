@@ -136,7 +136,7 @@
             "type": "completion",
             "rubricHtml": "<h3>Questions 20–23</h3>Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.",
             "selectCount": 1,
-            "bodyHtml": "<div><p class=\"sub-head\"><strong>Sleep and memory</strong></p><p>In the past, most studies looking into how sleep helps us consolidate memories have used either animals or young adults as their subjects. But Rebecca Spencer noticed that her own research subjects did not appear to get as much {{20}} benefit from sleep as the subjects in other studies did. She wanted to know if a person's {{21}} made any difference to the process of memory consolidation, so she conducted an experiment on children at the {{22}} stage. She found that children who did not have a daytime sleep suffered a higher level of {{23}} from the day's events, and were less able to remember things later.</p></div>",
+            "bodyHtml": "<div><p class=\"sub-head\"><strong>Sleep and memory</strong></p><p>In the past, most studies looking into how sleep helps us consolidate memories have used either animals or young adults as their subjects. But Rebecca Spencer noticed that her own research subjects did not appear to get as much {{20}} from sleep as the subjects in other studies did. She wanted to know if a person's {{21}} made any difference to the process of memory consolidation, so she conducted an experiment on children at the {{22}} stage. She found that children who did not have a daytime sleep suffered a higher level of {{23}} from the day's events, and were less able to remember things later.</p></div>",
             "maxWords": 1
           },
           {
@@ -513,7 +513,7 @@
       },
       "20": {
         "accepted": [
-          "same"
+          "benefit"
         ],
         "evidence": {
           "snippet": "didn't seem to experience the same benefit"

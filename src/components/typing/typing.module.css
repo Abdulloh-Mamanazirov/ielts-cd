@@ -15,6 +15,7 @@
   --good:#0b7a52;
   --good-soft:#e7f3ee;
   --bad:#e10046;
+  --red:#e10046;
   --bad-soft:#fdebf0;
   --warn:#b26b00;
   --shadow:0 1px 2px rgba(11,17,32,.08);
@@ -255,8 +256,11 @@
 
 /* ---------- section tabs (the original app's top bar, inside the dashboard) ---------- */
 .root :global(.dnt-top){max-width:1120px;width:100%;margin:0 auto;padding:20px 24px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.root :global(.dnt-brand){font-weight:700;font-size:15px;color:var(--ink);margin-right:6px}
-.root :global(.dnt-brand) b{color:var(--accent);font-weight:800}
+.root :global(.dnt-brand){font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--accent);margin-right:8px}
+.root :global(.dnt-brand) b{color:var(--red);font-weight:800}
+.root :global(.dnt-red){color:var(--red)}
+.root :global(.dnt-btn):global(.dnt-btn-red){background:var(--red);border-color:var(--red);color:#fff}
+.root :global(.dnt-btn):global(.dnt-btn-red):hover{filter:brightness(1.08);border-color:var(--red)}
 .root :global(.dnt-tabs){display:flex;gap:2px;flex-wrap:wrap;background:var(--surface);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
 .root :global(.dnt-tabs) button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer}
 .root :global(.dnt-tabs) button:hover{color:var(--ink);background:var(--sunken)}
