@@ -4,15 +4,33 @@
  * content and of the per-student state stored in `TypingProgress.state`.
  */
 
-export type LessonType = "letters" | "weak" | "timed" | "copy" | "free" | "test";
+export type LessonType = "letters" | "steps" | "weak" | "timed" | "copy" | "free" | "test";
 export type WordPool = "top" | "common" | "academic" | "all";
+
+/**
+ * One short exercise in a "steps" lesson — the gentle, typing.com-style start:
+ * a new pair of keys, a drill mixing the keys learnt so far, or easy words.
+ */
+export type LessonStep = {
+  kind: "keys" | "mix" | "words";
+  title: string;
+  /** keys: the new keys; mix: the keys to mix. */
+  keys?: string;
+  /** keys: keys already learnt, mixed in with the new ones. */
+  with?: string;
+  /** words: the words to choose from. */
+  words?: string[];
+  /** Shown above the typing box: which finger, where it goes. */
+  note: string;
+};
 
 export type Lesson = {
   t: LessonType;
   title: string;
   desc: string;
   tip?: string;
-  /** letters/test: the letters in play, or "common"/"all" for a test on words. */
+  /** letters/test: the letters in play, or "common"/"all" for a test on words.
+   *  steps: keys already learnt before the first step. */
   set?: string;
   /** letters: the letters this lesson introduces. */
   neu?: string;
@@ -31,6 +49,8 @@ export type Lesson = {
   src?: "t1" | "t2" | "all";
   /** free: key into PROMPTS. */
   prompt?: string;
+  /** steps: the exercises, done in order; each counts as one successful attempt. */
+  steps?: LessonStep[];
 };
 
 export type WritingPrompt = { task: number; mins: number; words: number; html: string };

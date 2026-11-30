@@ -8,8 +8,11 @@ import {
   lessonGen,
   lockedToday,
   PROGRAM,
+  repsNeeded,
   reportValue,
   speedTestGen,
+  stepKeys,
+  stepText,
   TOTAL_DAYS,
   weakLetters,
 } from "./engine";
@@ -57,7 +60,7 @@ describe("typing course", () => {
 
   it("generates text for every non-writing lesson", () => {
     for (const p of PROGRAM) {
-      if (p.t === "free" || p.t === "copy") continue;
+      if (p.t === "free" || p.t === "copy" || p.t === "steps") continue;
       const gen = lessonGen(p, {});
       assert.ok(gen, p.title);
       assert.ok(gen().length > 20, p.title);
@@ -66,9 +69,28 @@ describe("typing course", () => {
   });
 
   it("only uses taught letters in a letters lesson", () => {
-    const p = PROGRAM[0];
+    const p = PROGRAM[2];
     const text = lessonGen(p, {})!();
-    assert.match(text, /^[asdfjkl ]+$/);
+    assert.ok([...text].every((ch) => ch === " " || (p.set ?? "").includes(ch)), text);
+  });
+
+  it("starts gently: Days 1 and 2 are short steps on taught keys only", () => {
+    for (const day of [0, 1]) {
+      const p = PROGRAM[day];
+      assert.equal(p.t, "steps");
+      assert.equal(repsNeeded(p), p.steps!.length);
+      p.steps!.forEach((step, i) => {
+        const known = stepKeys(p, i);
+        for (let n = 0; n < 50; n++) {
+          const text = stepText(step);
+          assert.ok(text.length >= 15 && text.length <= 80, `${step.title}: ${text}`);
+          assert.ok([...text].every((ch) => ch === " " || known.includes(ch)), `${step.title}: ${text}`);
+          if (step.kind !== "words") for (const k of step.keys!) assert.ok(text.includes(k), `${step.title}: ${text}`);
+        }
+      });
+    }
+    // Day 1 begins with F and J alone.
+    assert.equal(stepKeys(PROGRAM[0], 0), "fj");
   });
 
   it("finds weak letters only once there is enough data", () => {

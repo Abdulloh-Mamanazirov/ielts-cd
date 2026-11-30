@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 import {
   canOpen,
@@ -12,12 +12,16 @@ import {
   PROGRAM,
   PROMPTS,
   record,
+  repsNeeded,
+  stepKeys,
+  stepText,
   TOTAL_DAYS,
   weekOf,
   WEEKS,
 } from "@/lib/typing/engine";
 import type { DayStat, Lesson, TypingStats } from "@/lib/typing/types";
 import { FreeWriter } from "./FreeWriter";
+import { fingerOf } from "./Keyboard";
 import { useTyping } from "./store";
 import { TypeBox } from "./TypeBox";
 import { InvalidResult, ResultCard } from "./Result";
@@ -27,6 +31,7 @@ function goalChips(p: Lesson, day: number): string[] {
     const pr = PROMPTS[p.prompt ?? ""];
     return [`${pr.mins} minutes`, `at least ${pr.words} words`];
   }
+  if (p.t === "steps") return [`${p.steps?.length ?? 0} short steps`, `accuracy ${p.acc}%+`];
   const g: string[] = [];
   if (p.dur) g.push(`${p.dur} seconds`);
   if (p.acc) g.push(`accuracy ${p.acc}%+`);
@@ -45,8 +50,8 @@ export function LessonView() {
 
   const p = PROGRAM[day];
   const st = S.days[day];
-  const reps = p.t === "free" ? 1 : (p.reps ?? 1);
-  const have = p.t === "free" ? (st?.done ? 1 : 0) : st?.done ? reps : (st?.reps ?? 0);
+  const reps = repsNeeded(p);
+  const have = st?.done ? reps : Math.min(st?.reps ?? 0, reps);
 
   return (
     <>
@@ -92,7 +97,13 @@ export function LessonView() {
         </div>
       </div>
 
-      {p.t === "free" ? <WritingLesson key={day} day={day} /> : <TypingLesson key={day} day={day} />}
+      {p.t === "free" ? (
+        <WritingLesson key={day} day={day} />
+      ) : p.t === "steps" ? (
+        <StepsLesson key={day} day={day} />
+      ) : (
+        <TypingLesson key={day} day={day} />
+      )}
     </>
   );
 }
@@ -221,6 +232,179 @@ function TypingLesson({ day }: { day: number }) {
         </ResultCard>
       )}
     </TypeBox>
+  );
+}
+
+/**
+ * The gentle start (Days 1 and 2): short steps in a row, typing.com style. A
+ * wrong key holds the cursor; each passed step counts as one successful try.
+ */
+function StepsLesson({ day }: { day: number }) {
+  const { S, update, addKey, addTime, go, setRepDay } = useTyping();
+  const p = PROGRAM[day];
+  const steps = p.steps ?? [];
+  const done = Boolean(S.days[day]?.done);
+  const passedCount = done ? steps.length : Math.min(S.days[day]?.reps ?? 0, steps.length);
+
+  const [round, setRound] = useState(() => {
+    const idx = passedCount >= steps.length ? 0 : passedCount;
+    return { idx, n: 0, text: stepText(steps[idx]) };
+  });
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [finished, setFinished] = useState(false);
+
+  const openStep = (idx: number) => {
+    setRound((r) => ({ idx, n: r.n + 1, text: stepText(steps[idx]) }));
+    setOutcome(null);
+    setFinished(false);
+  };
+
+  const { idx } = round;
+  const step = steps[idx];
+  const last = idx === steps.length - 1;
+
+  const onDone = (r: TypingStats) => {
+    const prev: DayStat = { ...emptyDay(), ...S.days[day] };
+    const pass = r.acc >= (p.acc ?? 0);
+    const next: DayStat = {
+      ...prev,
+      n: prev.n + 1,
+      accSum: prev.accSum + r.acc,
+      ms: prev.ms + r.ms,
+      best: Math.max(prev.best, r.wpm),
+    };
+    let justDone = false;
+    if (pass && !prev.done && idx >= prev.reps) {
+      next.reps = idx + 1;
+      if (next.reps >= steps.length) {
+        next.done = true;
+        next.doneAt = Date.now();
+        justDone = true;
+      }
+    }
+    update((d) => {
+      record(d, `${dayLabel(day)}: ${p.title} · ${step.title}`, r, day, "lesson");
+      d.days[day] = next;
+    });
+
+    let message: string;
+    if (justDone) message = "Lesson complete! Your report card is ready. Send it to your teacher.";
+    else if (pass && !last) message = `Well done! Next: ${steps[idx + 1].title}.`;
+    else if (pass) message = "Well done!";
+    else
+      message = `Your accuracy was below ${p.acc}%. Go slowly, and look at the keyboard on the screen, not at your hands.`;
+    setFinished(justDone || (pass && last && next.done));
+    setOutcome({ kind: "result", stats: r, pass, message });
+  };
+
+  return (
+    <>
+      <ol className="dnt-steps" aria-label="Steps">
+        {steps.map((s, i) => {
+          const passed = i < passedCount;
+          const reachable = i <= passedCount || S.unlock;
+          const cls = ["dnt-step", passed && "done", i === idx && "on"].filter(Boolean).join(" ");
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                className={cls}
+                disabled={!reachable}
+                aria-current={i === idx ? "step" : undefined}
+                onClick={() => openStep(i)}
+              >
+                <span className="n">{passed ? "✓" : i + 1}</span>
+                <span className="t">{s.title}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="dnt-card dnt-step-intro">
+        <div className="dnt-step-text">
+          <span className="dnt-chip dnt-chip-accent">
+            Step {idx + 1} of {steps.length}
+            {step.kind === "keys" ? " · new keys" : step.kind === "words" ? " · words" : ""}
+          </span>
+          <h2>{step.title}</h2>
+          <p>{step.note}</p>
+        </div>
+        {step.kind === "keys" && (
+          <div className="dnt-newkeys">
+            {[...(step.keys ?? "")].map((k) => {
+              const f = fingerOf(k);
+              return (
+                <div key={k} className="dnt-newkey" style={{ "--f": f.color } as CSSProperties}>
+                  <kbd>{k.toUpperCase()}</kbd>
+                  <span>{f.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <TypeBox
+        key={round.n}
+        text={round.text}
+        dur={0}
+        strict
+        keyboard={{ dim: { letters: stepKeys(p, idx), shift: false, punct: false } }}
+        ariaLabel="Typing area. Click and start typing."
+        autoFocus={round.n > 0}
+        hint={
+          <>
+            <span>Wrong key? The cursor waits until you press the right one.</span>
+            <span>
+              <kbd>Tab</kbd> or <kbd>Esc</kbd>: start the step again
+            </span>
+          </>
+        }
+        onDone={onDone}
+        onRestart={() => openStep(idx)}
+        onInvalid={() => setOutcome({ kind: "invalid" })}
+        onKeystroke={addKey}
+        onTime={addTime}
+      >
+        {outcome?.kind === "invalid" && <InvalidResult />}
+        {outcome?.kind === "result" && (
+          <ResultCard stats={outcome.stats} pass={outcome.pass} message={outcome.message}>
+            {finished ? (
+              <>
+                <button
+                  className="dnt-btn dnt-btn-pri"
+                  type="button"
+                  autoFocus
+                  onClick={() => {
+                    setRepDay(day);
+                    go("report");
+                  }}
+                >
+                  Open report card
+                </button>
+                <button className="dnt-btn" type="button" onClick={() => openStep(0)}>
+                  Start the steps again
+                </button>
+              </>
+            ) : outcome.pass && !last ? (
+              <>
+                <button className="dnt-btn dnt-btn-pri" type="button" autoFocus onClick={() => openStep(idx + 1)}>
+                  Next step →
+                </button>
+                <button className="dnt-btn" type="button" onClick={() => openStep(idx)}>
+                  Do this step again
+                </button>
+              </>
+            ) : (
+              <button className="dnt-btn dnt-btn-pri" type="button" autoFocus onClick={() => openStep(idx)}>
+                {outcome.pass ? "Do this step again" : "Try again"}
+              </button>
+            )}
+          </ResultCard>
+        )}
+      </TypeBox>
+    </>
   );
 }
 

@@ -160,6 +160,7 @@
 .root :global(.dnt-text) span:global(.w){color:var(--bad);background:var(--bad-soft);border-radius:3px}
 .root :global(.dnt-text) span:global(.cur){box-shadow:-2px 0 0 0 var(--accent)}
 .root :global(.dnt-text) span:global(.endcur){box-shadow:2px 0 0 0 var(--accent)}
+.root :global(.dnt-text) span:global(.miss){color:var(--bad);background:var(--bad-soft);border-radius:3px;box-shadow:-2px 0 0 0 var(--bad)}
 .root :global(.dnt-tbox):global(.dnt-blur) :global(.dnt-words){filter:blur(4px);opacity:.55}
 .root :global(.dnt-blurmsg){position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink);pointer-events:none}
 .root :global(.dnt-tbox):not(:global(.dnt-blur)) :global(.dnt-blurmsg){display:none}
@@ -273,3 +274,20 @@
 /* The site's CSS reset strips list markers; these lists are numbered and bulleted. */
 .root :global(.dnt-ol){list-style:decimal}
 .root :global(.dnt-ul){list-style:disc}
+
+/* ---------- step lessons (the gentle start) ---------- */
+.root :global(.dnt-steps){list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.root :global(.dnt-step){display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 5px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .12s}
+.root :global(.dnt-step):hover:not([disabled]){border-color:var(--accent)}
+.root :global(.dnt-step)[disabled]{opacity:.45;cursor:not-allowed}
+.root :global(.dnt-step) :global(.n){display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;background:var(--sunken);font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.root :global(.dnt-step):global(.done) :global(.n){background:var(--good-soft);color:var(--good)}
+.root :global(.dnt-step):global(.on){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.root :global(.dnt-step):global(.on) :global(.n){background:var(--accent);color:var(--on-accent)}
+.root :global(.dnt-step-intro){display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.root :global(.dnt-step-text){display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:620px}
+.root :global(.dnt-step-text) h2{font-size:22px}
+.root :global(.dnt-step-text) p{color:var(--muted)}
+.root :global(.dnt-newkeys){display:flex;gap:14px}
+.root :global(.dnt-newkey){display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--f);text-align:center;max-width:110px}
+.root :global(.dnt-newkey) kbd{font-size:30px;font-weight:700;padding:10px 0;width:64px;text-align:center;color:var(--ink);border-color:var(--f);border-width:2px 2px 4px;border-radius:10px}

@@ -731,26 +731,215 @@ export const CONTENT: TypingContent = {
   ],
   "PROGRAM": [
     {
-      "t": "letters",
-      "title": "Home row",
-      "set": "asdfjkl",
-      "neu": "asdfjkl",
-      "reps": 5,
-      "acc": 94,
-      "wpm": 0,
-      "tip": "Find the small bumps on F and J with your index fingers.",
-      "desc": "Put your left fingers on A S D F and your right fingers on J K L ;. Press the space bar with your thumb. Don't look down at your keyboard. Look at the coloured keyboard on the screen instead."
+      "t": "steps",
+      "title": "Home row: first keys",
+      "acc": 80,
+      "tip": "Find the small bumps on F and J with your index fingers. Always come back to them.",
+      "desc": "Short, easy steps. You learn two keys at a time, starting with F and J. Look at the screen, not at your hands. If you press a wrong key, the cursor waits until you press the right one.",
+      "steps": [
+        {
+          "kind": "keys",
+          "title": "F and J",
+          "keys": "fj",
+          "note": "Put your left index finger on F and your right index finger on J. Feel the small bumps. Press the space bar with your thumb."
+        },
+        {
+          "kind": "mix",
+          "title": "Practise F and J",
+          "keys": "fj",
+          "note": "The same two keys, mixed up. Keep all your fingers resting on the home row."
+        },
+        {
+          "kind": "keys",
+          "title": "D and K",
+          "keys": "dk",
+          "with": "fj",
+          "note": "Your middle fingers: D with the left hand, K with the right. They sit next to F and J."
+        },
+        {
+          "kind": "mix",
+          "title": "Practise F J D K",
+          "keys": "fjdk",
+          "note": "Four keys now. Go slowly and press each key without looking down."
+        },
+        {
+          "kind": "keys",
+          "title": "S and L",
+          "keys": "sl",
+          "with": "fjdk",
+          "note": "Your ring fingers: S with the left hand, L with the right."
+        },
+        {
+          "kind": "mix",
+          "title": "Practise six keys",
+          "keys": "fjdksl",
+          "note": "F J D K S L together. Your index fingers stay on the bumps."
+        },
+        {
+          "kind": "keys",
+          "title": "A and ;",
+          "keys": "a;",
+          "with": "sl",
+          "note": "Your little fingers: A with the left hand, ; (semicolon) with the right. These are your weakest fingers, so take your time."
+        },
+        {
+          "kind": "mix",
+          "title": "The whole home row",
+          "keys": "asdfjkl;",
+          "note": "All eight home-row keys. This is where your fingers live."
+        },
+        {
+          "kind": "words",
+          "title": "Your first words",
+          "words": [
+            "a",
+            "as",
+            "ad",
+            "add",
+            "all",
+            "ask",
+            "dad",
+            "fad",
+            "fall",
+            "lad",
+            "sad",
+            "lass",
+            "alas",
+            "salad",
+            "flask",
+            "falls",
+            "asks",
+            "adds",
+            "dads",
+            "lads",
+            "salads",
+            "flasks"
+          ],
+          "note": "Real words made only from home-row letters. Well done for getting here!"
+        }
+      ]
     },
     {
-      "t": "letters",
+      "t": "steps",
       "title": "G and H",
-      "set": "asdfjklgh",
-      "neu": "gh",
-      "reps": 5,
-      "acc": 94,
-      "wpm": 0,
-      "tip": "After each key, move your finger straight back to F or J.",
-      "desc": "Press G with your left index finger and H with your right index finger."
+      "set": "asdfjkl;",
+      "acc": 80,
+      "tip": "After G or H, move your finger straight back to F or J.",
+      "desc": "Two new keys in the middle of the keyboard, then more real words. The same short steps as Day 1.",
+      "steps": [
+        {
+          "kind": "mix",
+          "title": "Warm-up",
+          "keys": "asdfjkl;",
+          "note": "Put your fingers on the home row and warm up with the keys from Day 1."
+        },
+        {
+          "kind": "keys",
+          "title": "G",
+          "keys": "g",
+          "with": "f",
+          "note": "Stretch your left index finger one key to the right, from F to G. Then go back to F."
+        },
+        {
+          "kind": "keys",
+          "title": "H",
+          "keys": "h",
+          "with": "j",
+          "note": "Stretch your right index finger one key to the left, from J to H. Then go back to J."
+        },
+        {
+          "kind": "mix",
+          "title": "Practise G and H",
+          "keys": "fgjh",
+          "note": "Both index fingers: F G with the left, J H with the right."
+        },
+        {
+          "kind": "mix",
+          "title": "Home row with G and H",
+          "keys": "asdfghjkl",
+          "note": "The whole middle row of the keyboard, from A to L."
+        },
+        {
+          "kind": "words",
+          "title": "Words with G and H",
+          "words": [
+            "has",
+            "had",
+            "half",
+            "hall",
+            "halls",
+            "gas",
+            "glass",
+            "glad",
+            "dash",
+            "flash",
+            "shall",
+            "ash",
+            "lash",
+            "hash",
+            "sash",
+            "slash",
+            "flag",
+            "flags",
+            "lag",
+            "gall",
+            "ha",
+            "aha"
+          ],
+          "note": "Words like \"has\", \"glass\" and \"flash\"."
+        },
+        {
+          "kind": "words",
+          "title": "Home row words",
+          "words": [
+            "a",
+            "as",
+            "ad",
+            "add",
+            "all",
+            "ask",
+            "dad",
+            "fad",
+            "fall",
+            "lad",
+            "sad",
+            "lass",
+            "alas",
+            "salad",
+            "flask",
+            "falls",
+            "asks",
+            "adds",
+            "dads",
+            "lads",
+            "salads",
+            "flasks",
+            "has",
+            "had",
+            "half",
+            "hall",
+            "halls",
+            "gas",
+            "glass",
+            "glad",
+            "dash",
+            "flash",
+            "shall",
+            "ash",
+            "lash",
+            "hash",
+            "sash",
+            "slash",
+            "flag",
+            "flags",
+            "lag",
+            "gall",
+            "ha",
+            "aha"
+          ],
+          "note": "Every word you know so far. Keep a steady rhythm."
+        }
+      ]
     },
     {
       "t": "letters",

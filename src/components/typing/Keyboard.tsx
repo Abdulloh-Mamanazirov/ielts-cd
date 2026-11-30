@@ -32,6 +32,16 @@ const FLEG: Array<[string, string]> = [
   ["#c98a0a", "thumb"],
 ];
 
+const FNAME = ["little", "ring", "middle", "index", "index", "middle", "ring", "little", "thumb"];
+
+/** The finger for a key, in words and in its colour on the keyboard. */
+export function fingerOf(key: string): { name: string; color: string } {
+  const f = FING[key] ?? FING[key.toLowerCase()];
+  if (f === undefined) return { name: "", color: "#999" };
+  if (f === 8) return { name: "thumb", color: FCOL[8] };
+  return { name: `${f < 4 ? "left" : "right"} ${FNAME[f]} finger`, color: FCOL[f] };
+}
+
 /** Shifted character to the key it is on. */
 export const SHIFTMAP: Record<string, string> = {
   "!": "1", "@": "2", "#": "3", $: "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0",

@@ -16,6 +16,8 @@ type Run = {
   /** Epoch ms of the first key press; 0 before it. */
   start: number;
   done: boolean;
+  /** strict: the position of a wrong press not yet put right, else -1. */
+  miss: number;
 };
 
 export type TypeBoxProps = {
@@ -25,6 +27,8 @@ export type TypeBoxProps = {
   gen?: (() => string) | null;
   /** Seconds; 0 for an attempt that ends when the text is typed. */
   dur: number;
+  /** A wrong key does not move the cursor: it waits for the right one (the beginner steps). */
+  strict?: boolean;
   /** Show the on-screen keyboard, optionally dimming letters not yet taught. */
   keyboard?: { dim: KeyboardDim | null } | null;
   hint: ReactNode;
@@ -70,7 +74,7 @@ function pop(run: Run): Run {
  * the original app's `Typer`.
  */
 export function TypeBox(props: TypeBoxProps) {
-  const { text, gen, dur, keyboard, hint, ariaLabel, autoFocus, children } = props;
+  const { text, gen, dur, strict, keyboard, hint, ariaLabel, autoFocus, children } = props;
   const [run, setRun] = useState<Run>({
     text,
     typed: "",
@@ -79,6 +83,7 @@ export function TypeBox(props: TypeBoxProps) {
     errs: 0,
     start: 0,
     done: false,
+    miss: -1,
   });
   const [now, setNow] = useState(0);
   const [focused, setFocused] = useState(false);
@@ -160,6 +165,16 @@ export function TypeBox(props: TypeBoxProps) {
 
     const at = Date.now();
     const ok = ev.key === expected;
+    const base = SHIFTMAP[expected] ?? expected.toLowerCase();
+    if (base !== " ") props.onKeystroke(base, ok);
+
+    if (strict && !ok) {
+      // Counted as a mistake, but the cursor stays until the right key comes.
+      setRun({ ...run, start: run.start || at, keys: run.keys + 1, errs: run.errs + 1, miss: i });
+      setNow(at);
+      return;
+    }
+
     let next: Run = {
       ...run,
       start: run.start || at,
@@ -167,10 +182,8 @@ export function TypeBox(props: TypeBoxProps) {
       keys: run.keys + 1,
       correct: run.correct + (ok ? 1 : 0),
       errs: run.errs + (ok ? 0 : 1),
+      miss: -1,
     };
-
-    const base = SHIFTMAP[expected] ?? expected.toLowerCase();
-    if (base !== " ") props.onKeystroke(base, ok);
 
     if (gen && next.text.length - next.typed.length < 140) next = { ...next, text: `${next.text} ${gen()}` };
     if (!gen && next.typed.length >= next.text.length) {
@@ -220,7 +233,7 @@ export function TypeBox(props: TypeBoxProps) {
           <div className="dnt-text" ref={trackRef}>
             {chars.map((ch, i) => {
               let cls = i < cursor ? (run.typed[i] === ch ? "c" : "w") : "";
-              if (i === cursor) cls += " cur";
+              if (i === cursor) cls += run.miss === cursor ? " cur miss" : " cur";
               else if (cursor >= chars.length && i === chars.length - 1) cls += " endcur";
               return (
                 <span

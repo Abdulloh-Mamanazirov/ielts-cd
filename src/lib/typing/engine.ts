@@ -5,7 +5,7 @@
  */
 
 import { CONTENT } from "./content";
-import type { DayStat, HistEntry, HistKind, Lesson, TypingState, TypingStats, WordPool } from "./types";
+import type { DayStat, HistEntry, HistKind, Lesson, LessonStep, TypingState, TypingStats, WordPool } from "./types";
 
 export const { PROGRAM, WEEKS, PROMPTS } = CONTENT;
 export const TOTAL_DAYS = PROGRAM.length;
@@ -177,6 +177,66 @@ export function lessonGen(p: Lesson, keys: KeyStats): (() => string) | null {
     return () => letterWords(p.set ?? "", "", 40).join(" ");
   }
   return null;
+}
+
+// --- step lessons: the gentle start ------------------------------------------------
+
+/** Successful attempts a day needs to be done: one per step on a steps day. */
+export function repsNeeded(p: Lesson): number {
+  if (p.t === "free") return 1;
+  if (p.t === "steps") return p.steps?.length || 1;
+  return p.reps ?? 1;
+}
+
+/** A drill group of `len` keys from `from`, with one of `must` somewhere in it. */
+function group(must: string, from: string, len: number): string {
+  const at = rnd(len);
+  let s = "";
+  for (let i = 0; i < len; i++) s += i === at ? pick([...must]) : pick([...from]);
+  return s;
+}
+
+/**
+ * The text for one step: short (one or two lines) and made of nothing but the
+ * keys taught so far, like the first lessons on typing.com.
+ */
+export function stepText(step: LessonStep): string {
+  if (step.kind === "words") {
+    const words = step.words ?? [];
+    const out: string[] = [];
+    while (out.length < 9) {
+      const w = pick(words);
+      if (w !== out[out.length - 1] || words.length < 2) out.push(w);
+    }
+    return out.join(" ");
+  }
+  const keys = step.keys ?? "";
+  if (step.kind === "mix") {
+    // Ten groups, with every key in them at least once.
+    for (let tries = 0; ; tries++) {
+      const text = Array.from({ length: 10 }, () => group(keys, keys, 2 + rnd(3))).join(" ");
+      if (tries >= 30 || [...keys].every((k) => text.includes(k))) return text;
+    }
+  }
+  // New keys: each on its own ("fff jjj"; a single new key next to a known
+  // one, "fff ggg"), then short groups with the keys already learnt.
+  const head: string[] = [];
+  for (let r = 0; r < 2; r++) {
+    if (keys.length === 1 && step.with) head.push(step.with[0].repeat(3));
+    for (const k of keys) head.push(k.repeat(3));
+  }
+  const from = keys + (step.with ?? "");
+  const tail = Array.from({ length: 8 }, () => group(keys, from, 2 + rnd(2)));
+  return head.concat(tail).join(" ");
+}
+
+/** The keys a steps lesson has taught by the end of step `upto`. */
+export function stepKeys(p: Lesson, upto: number): string {
+  let s = p.set ?? "";
+  for (const st of (p.steps ?? []).slice(0, upto + 1)) {
+    s += (st.keys ?? "") + (st.with ?? "") + (st.words ?? []).join("");
+  }
+  return [...new Set(s.replace(/\s/g, ""))].join("");
 }
 
 /** The model paragraph for a copying lesson's next attempt. */
