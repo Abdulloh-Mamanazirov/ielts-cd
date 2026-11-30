@@ -144,90 +144,100 @@ function MapLabelling({
 }: GroupViewProps) {
   const letters = (group.wordBank ?? []).map((item) => item.letter);
 
+  // On a laptop the map and its questions sit side by side, so a student can
+  // look from a place name to the plan without scrolling between them; the
+  // map stays put while the list scrolls. Narrower, the map goes on top.
   return (
-    <div>
-      {group.imageUrl && (
-        /* eslint-disable-next-line @next/next/no-img-element -- maps and
-           diagrams are arbitrary uploaded artwork with no known intrinsic
-           size, which next/image requires. */
-        <img
-          src={group.imageUrl}
-          alt="Map to label"
-          className="mb-6 w-full max-w-2xl rounded-[10px] bg-white"
-        />
-      )}
+    <div className="@container">
+      <div className="grid gap-6 @4xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @4xl:items-start @4xl:gap-8">
+        {group.imageUrl && (
+          /* eslint-disable-next-line @next/next/no-img-element -- maps and
+             diagrams are arbitrary uploaded artwork with no known intrinsic
+             size, which next/image requires. */
+          <img
+            src={group.imageUrl}
+            alt="Map to label"
+            className="w-full max-w-2xl rounded-[10px] bg-white @4xl:sticky @4xl:top-0 @4xl:max-w-none"
+          />
+        )}
 
-      <ol className="space-y-1.5">
-        {group.questions?.map((question) => {
-          const review = reviewFor(question.number);
-          const value = (answers[String(question.number)] ?? "").toUpperCase();
+        {/* Where there is room, one grid for the whole list, so every row's
+            letters start at the same place however long the place name is.
+            Narrower, each row wraps its letters under the name instead. */}
+        <div className="@container/labels">
+          <ol className="flex flex-col gap-y-1.5 @lg/labels:grid @lg/labels:grid-cols-[auto_minmax(0,max-content)_1fr]">
+            {group.questions?.map((question) => {
+              const review = reviewFor(question.number);
+              const value = (answers[String(question.number)] ?? "").toUpperCase();
 
-          return (
-            <li
-              key={question.number}
-              id={`q${question.number}`}
-              className={cn(
-                "relative flex flex-wrap items-center gap-3 rounded-md py-1.5 transition",
-                review?.correct && "bg-ok-soft px-2",
-                review && !review.correct && "bg-bad-soft px-2",
-              )}
-            >
-              {activeQuestion === question.number && !reviewMode && <ActiveRule />}
+              return (
+                <li
+                  key={question.number}
+                  id={`q${question.number}`}
+                  className={cn(
+                    "relative flex flex-wrap items-center gap-3 rounded-md py-1.5 transition @lg/labels:col-span-3 @lg/labels:grid @lg/labels:grid-cols-subgrid @lg/labels:gap-y-1",
+                    review?.correct && "bg-ok-soft px-2",
+                    review && !review.correct && "bg-bad-soft px-2",
+                  )}
+                >
+                  {activeQuestion === question.number && !reviewMode && <ActiveRule />}
 
-              <QuestionNumber
-                label={String(question.number)}
-                verdict={review ? (review.correct ? "correct" : "incorrect") : undefined}
-              />
+                  <QuestionNumber
+                    label={String(question.number)}
+                    verdict={review ? (review.correct ? "correct" : "incorrect") : undefined}
+                  />
 
-              {/* Not flex-1: letting the label grow pushed the answer letters
-                  to the far right, leaving a wide gap between each place name
-                  and its options. Sitting them next to the label reads better. */}
-              <span className="min-w-0 text-ink">{question.textHtml}</span>
+                  {/* The label column is as wide as the longest place name and no
+                      wider: growing it pushed the letters to the far right, leaving
+                      a wide gap between each place name and its options. */}
+                  <span className="min-w-0 text-ink">{question.textHtml}</span>
 
-              <span className="flex flex-wrap gap-1">
-                {letters.map((letter) => {
-                  const chosen = value === letter;
-                  const isRight =
-                    review?.allAccepted.some((a) => a.trim().toUpperCase() === letter) ?? false;
+                  <span className="flex flex-wrap gap-1">
+                    {letters.map((letter) => {
+                      const chosen = value === letter;
+                      const isRight =
+                        review?.allAccepted.some((a) => a.trim().toUpperCase() === letter) ?? false;
 
-                  return (
-                    <button
-                      key={letter}
-                      type="button"
-                      disabled={reviewMode}
-                      aria-pressed={chosen}
-                      aria-label={`Question ${question.number}, option ${letter}`}
-                      onClick={() => {
-                        onFocusQuestion(question.number);
-                        onAnswer(question.number, chosen ? "" : letter);
-                      }}
-                      className={cn(
-                        "h-8 w-8 rounded text-xs font-bold transition",
-                        !review &&
-                          (chosen
-                            ? "bg-brand-blue text-white"
-                            : "bg-white text-ink shadow-[inset_0_0_0_1.5px_rgba(11,17,32,.25)] hover:shadow-[inset_0_0_0_1.5px_rgba(11,17,32,.55)]"),
-                        review && chosen && isRight && "bg-ok text-white",
-                        review && chosen && !isRight && "bg-brand-red-cta text-white",
-                        review && !chosen && isRight && "bg-ok/20 text-ok shadow-[inset_0_0_0_1.5px_#0b7a52]",
-                        review && !chosen && !isRight && "bg-white text-ink-subtle",
-                      )}
-                    >
-                      {letter}
-                    </button>
-                  );
-                })}
-              </span>
+                      return (
+                        <button
+                          key={letter}
+                          type="button"
+                          disabled={reviewMode}
+                          aria-pressed={chosen}
+                          aria-label={`Question ${question.number}, option ${letter}`}
+                          onClick={() => {
+                            onFocusQuestion(question.number);
+                            onAnswer(question.number, chosen ? "" : letter);
+                          }}
+                          className={cn(
+                            "h-8 w-8 rounded text-xs font-bold transition",
+                            !review &&
+                              (chosen
+                                ? "bg-brand-blue text-white"
+                                : "bg-white text-ink shadow-[inset_0_0_0_1.5px_rgba(11,17,32,.25)] hover:shadow-[inset_0_0_0_1.5px_rgba(11,17,32,.55)]"),
+                            review && chosen && isRight && "bg-ok text-white",
+                            review && chosen && !isRight && "bg-brand-red-cta text-white",
+                            review && !chosen && isRight && "bg-ok/20 text-ok shadow-[inset_0_0_0_1.5px_#0b7a52]",
+                            review && !chosen && !isRight && "bg-white text-ink-subtle",
+                          )}
+                        >
+                          {letter}
+                        </button>
+                      );
+                    })}
+                  </span>
 
-              {review && !review.correct && (
-                <span className="w-full text-xs font-bold text-ok">
-                  Correct answer: {review.expected}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                  {review && !review.correct && (
+                    <span className="w-full text-xs font-bold text-ok @lg/labels:col-span-3">
+                      Correct answer: {review.expected}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
     </div>
   );
 }

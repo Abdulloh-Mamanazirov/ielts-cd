@@ -60,6 +60,12 @@ export function MatchingBoard({
     [bank],
   );
 
+  // "Which paragraph contains …": the answers are bare letters. They need no
+  // column of their own, so they sit in one row above the questions and the
+  // boxes stay small, leaving the statements the full width. Given half the
+  // width and a wide box beside them, they wrapped a word or two to a line.
+  const lettersOnly = bank.every((item) => isBareLetter(item.letter, htmlToText(item.textHtml)));
+
   const placed = questions.filter((q) => (answers[String(q.number)] ?? "").trim()).length;
   const used = new Set(
     questions.map((q) => (answers[String(q.number)] ?? "").trim()).filter(Boolean),
@@ -122,7 +128,7 @@ export function MatchingBoard({
         </p>
       )}
 
-      <div className="grid gap-x-6 gap-y-5 @2xl:grid-cols-2">
+      <div className={cn("grid gap-x-6 gap-y-5", !lettersOnly && "@2xl:grid-cols-2")}>
         <ol className="space-y-2.5">
           {questions.map((question) => {
             const letter = (answers[String(question.number)] ?? "").trim();
@@ -137,7 +143,14 @@ export function MatchingBoard({
                   />
                 )}
 
-                <div className="flex flex-col gap-1.5 @md:flex-row @md:items-center @md:gap-3">
+                <div
+                  className={cn(
+                    "flex gap-1.5",
+                    lettersOnly
+                      ? "flex-row items-center gap-3"
+                      : "flex-col @md:flex-row @md:items-center @md:gap-3",
+                  )}
+                >
                   <div className="flex min-w-0 flex-1 items-start gap-2.5">
                     <span className="min-w-[1.6em] flex-none font-bold tabular-nums text-ink">
                       {question.number}
@@ -166,6 +179,7 @@ export function MatchingBoard({
                     held={held}
                     over={over === question.number}
                     reviewMode={reviewMode}
+                    compact={lettersOnly}
                     correct={review?.correct}
                     onDropLetter={(dropped) => place(question.number, dropped)}
                     onEnter={() => setOver(question.number)}
@@ -185,7 +199,8 @@ export function MatchingBoard({
                   <>
                     <p className="mt-1.5 text-[0.85em] font-bold text-ok @md:pl-[1.6em]">
                       <span aria-hidden>→ </span>
-                      {review.expected} {textFor(review.expected)}
+                      {review.expected}
+                      {!lettersOnly && ` ${textFor(review.expected)}`}
                     </p>
                     <Explanation
                       review={review}
@@ -205,7 +220,12 @@ export function MatchingBoard({
           above the questions instead — that is the order the paper test reads
           in, and a box below the list is a box nobody scrolls to.
         */}
-        <div className="order-first self-start @2xl:order-none @2xl:sticky @2xl:top-0">
+        <div
+          className={cn(
+            "order-first self-start",
+            !lettersOnly && "@2xl:order-none @2xl:sticky @2xl:top-0",
+          )}
+        >
           <p className="mb-2 flex items-baseline justify-between gap-3 text-[10px] font-bold tracking-[0.16em] text-ink-subtle">
             ANSWERS
             <span className="tabular-nums">
@@ -213,7 +233,7 @@ export function MatchingBoard({
             </span>
           </p>
 
-          <ul className="space-y-1">
+          <ul className={lettersOnly ? "flex flex-wrap gap-1.5" : "space-y-1"}>
             {bank.map((item) => (
               <li key={item.letter}>
                 <BankOption
@@ -225,6 +245,7 @@ export function MatchingBoard({
                   // it wrongly signals it is spent, so leave it looking pickable.
                   used={!allowsReuse && used.has(item.letter)}
                   reviewMode={reviewMode}
+                  compact={lettersOnly}
                   onPick={() => {
                     const next = held === item.letter ? null : item.letter;
                     setHeld(next);
@@ -254,6 +275,7 @@ function Zone({
   held,
   over,
   reviewMode,
+  compact,
   correct,
   onDropLetter,
   onEnter,
@@ -266,6 +288,8 @@ function Zone({
   held: string | null;
   over: boolean;
   reviewMode: boolean;
+  /** A box for a bare letter: small, beside the statement. */
+  compact?: boolean;
   correct?: boolean;
   onDropLetter: (letter: string) => void;
   onEnter: () => void;
@@ -302,7 +326,8 @@ function Zone({
             : `Question ${number}, empty`
       }
       className={cn(
-        "flex min-h-[40px] w-full items-center gap-2.5 rounded-md border-2 px-3 py-1.5 text-left text-[0.95em] transition @md:w-[54%] @md:flex-none",
+        "flex min-h-[40px] items-center gap-2.5 rounded-md border-2 px-3 py-1.5 text-left text-[0.95em] transition",
+        compact ? "w-[4.5em] flex-none justify-center" : "w-full @md:w-[54%] @md:flex-none",
         !filled && "border-dashed border-ink/25",
         filled && "border-solid border-ink/35 bg-white",
         // Wrong answers are outlined, never filled red. A block of red behind
@@ -340,6 +365,7 @@ function BankOption({
   held,
   used,
   reviewMode,
+  compact,
   onPick,
   onDragEnd,
 }: {
@@ -348,6 +374,7 @@ function BankOption({
   held: boolean;
   used: boolean;
   reviewMode: boolean;
+  compact?: boolean;
   onPick: () => void;
   onDragEnd: () => void;
 }) {
@@ -367,13 +394,14 @@ function BankOption({
       }}
       onDragEnd={onDragEnd}
       className={cn(
-        "flex w-full items-start gap-2.5 rounded-md border-2 border-transparent bg-surface-alt px-3 py-2 text-left text-[0.95em] transition",
+        "flex items-start gap-2.5 rounded-md border-2 border-transparent bg-surface-alt py-2 text-left text-[0.95em] transition",
+        compact ? "min-w-[2.6em] justify-center px-2" : "w-full px-3",
         !reviewMode && "cursor-grab hover:bg-ink/[0.08]",
         used && !held && "opacity-45",
         held && "cursor-grabbing border-brand-blue bg-brand-blue-soft opacity-100",
       )}
     >
-      <span className="w-[0.9em] flex-none font-bold text-ink">{letter}</span>
+      <span className={cn("flex-none font-bold text-ink", !compact && "w-[0.9em]")}>{letter}</span>
       {!isBareLetter(letter, label) && (
         <span className="min-w-0 flex-1 text-ink">{label}</span>
       )}
