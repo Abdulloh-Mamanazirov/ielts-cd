@@ -17,6 +17,15 @@ import { saveAuthSettings } from "@/lib/auth-settings-store";
 import { saveMarkingSettings } from "@/lib/marking-settings-store";
 import { saveMockSettings } from "@/lib/mock-settings-store";
 import { saveTypingSettings } from "@/lib/typing/store";
+import { saveReferralSettings } from "@/lib/telegram/referral";
+import {
+  CAPTION_LIMIT,
+  DEFAULT_POSTER_URL,
+  GOAL_RANGE,
+  normalizeContact,
+  REPEAT_RANGE,
+  worstCaptionLength,
+} from "@/lib/telegram/referral-settings";
 
 /**
  * Admin mutations.
@@ -1266,3 +1275,60 @@ export async function setEventSpeakingBand(input: unknown): Promise<ActionResult
   };
 }
 
+const referralSettingsSchema = z.object({
+  enabled: z.boolean(),
+  goal: z
+    .number()
+    .int()
+    .min(GOAL_RANGE.min, `Friends needed: ${GOAL_RANGE.min}–${GOAL_RANGE.max}`)
+    .max(GOAL_RANGE.max, `Friends needed: ${GOAL_RANGE.min}–${GOAL_RANGE.max}`),
+  contact: z.string().transform((value, ctx) => {
+    const contact = normalizeContact(value);
+    if (!contact) {
+      ctx.addIssue({ code: "custom", message: "Screenshots go to: enter a Telegram username, e.g. @dn_ielts_manager" });
+      return z.NEVER;
+    }
+    return contact;
+  }),
+  repeatDays: z
+    .number()
+    .int()
+    .min(REPEAT_RANGE.min, `Repeat every ${REPEAT_RANGE.min}–${REPEAT_RANGE.max} days`)
+    .max(REPEAT_RANGE.max, `Repeat every ${REPEAT_RANGE.min}–${REPEAT_RANGE.max} days`),
+  // Telegram fetches the poster from this site, so it has to live here.
+  posterUrl: z
+    .string()
+    .refine(
+      (url) => url === DEFAULT_POSTER_URL || (isSiteImageUrl(url) && /\.(jpe?g|png)$/i.test(url)),
+      "Upload a JPEG or PNG poster here, or use the original one",
+    ),
+  text: z.string().trim().min(20, "The text is too short").max(2000, "The text is too long"),
+});
+
+/** The referral programme: on or off, the goal, the contact, poster and text. */
+export async function updateReferralSettings(input: unknown): Promise<ActionResult> {
+  const admin = await assertAdmin();
+  if (!admin) return { ok: false, error: "Not allowed" };
+
+  const parsed = referralSettingsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid request" };
+
+  // A caption over Telegram's limit is refused outright, poster and all.
+  const length = worstCaptionLength(parsed.data);
+  if (length > CAPTION_LIMIT) {
+    return {
+      ok: false,
+      error: `The text is too long by ${length - CAPTION_LIMIT} characters: with the progress line and the link, Telegram allows ${CAPTION_LIMIT}.`,
+    };
+  }
+
+  await saveReferralSettings(parsed.data);
+  revalidatePath("/admin/settings");
+  revalidatePath("/admin/students");
+  return {
+    ok: true,
+    message: parsed.data.enabled
+      ? "Referral programme saved and running."
+      : "Referral programme saved. It is switched off: no posters are sent and new link visits are not recorded.",
+  };
+}

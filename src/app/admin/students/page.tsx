@@ -4,6 +4,7 @@ import { AdminPage, EmptyState } from "@/components/admin/AdminPage";
 import { StudentRow, type StudentRowData } from "@/components/admin/StudentRow";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
+import { loadReferralSettings } from "@/lib/telegram/referral";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Students · Admin" };
@@ -15,6 +16,7 @@ type Filters = {
   student?: string;
   source?: string;
   mocks?: string;
+  invited?: string;
 };
 
 const PLAN_FILTERS = [
@@ -37,6 +39,13 @@ const SOURCE_FILTERS = [
   { value: "email", label: "Email" },
 ];
 
+// The referral programme: friends who joined the channel through the student's link.
+const INVITE_FILTERS = [
+  { value: "", label: "Any referrals" },
+  { value: "some", label: "Invited friends" },
+  { value: "goal", label: "Reached the referral goal" },
+];
+
 const MOCK_FILTERS = [
   { value: "", label: "Any mocks" },
   { value: "unlimited", label: "Unlimited unlocked" },
@@ -46,7 +55,7 @@ const MOCK_FILTERS = [
 
 export default async function StudentsPage({ searchParams }: { searchParams: Promise<Filters> }) {
   const filters = await searchParams;
-  const { q, plan, student, source, mocks } = filters;
+  const { q, plan, student, source, mocks, invited } = filters;
 
   const where: Prisma.UserWhereInput = { role: "STUDENT" };
 
@@ -57,6 +66,8 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       { email: { contains: term, mode: "insensitive" } },
       { phone: { contains: term, mode: "insensitive" } },
       { telegramUsername: { contains: term, mode: "insensitive" } },
+      // The code at the bottom of the bot's congratulation screenshot.
+      { referralCode: term },
     ];
   }
 
@@ -78,6 +89,11 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   if (mocks === "used") where.fullMocks = { some: {} };
   if (mocks === "none") where.fullMocks = { none: {} };
 
+  if (invited === "some") where.referrals = { some: { status: "JOINED" } };
+  if (invited === "goal") where.referralGoalAt = { not: null };
+
+  const referral = await loadReferralSettings();
+
   const students = await prisma.user.findMany({
     where,
     orderBy: [{ createdAt: "desc" }],
@@ -94,7 +110,16 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       unlimitedMocks: true,
       createdAt: true,
       lastLoginAt: true,
-      _count: { select: { attempts: true, fullMocks: true } },
+      referralCode: true,
+      referrals: {
+        where: { status: "JOINED" },
+        orderBy: { joinedAt: "asc" },
+        take: 50,
+        select: { name: true, username: true, joinedAt: true },
+      },
+      _count: {
+        select: { attempts: true, fullMocks: true, referrals: { where: { status: "JOINED" } } },
+      },
     },
   });
 
@@ -112,6 +137,13 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
     mocks: entry._count.fullMocks,
     joined: entry.createdAt.toLocaleDateString(),
     lastSeen: entry.lastLoginAt ? entry.lastLoginAt.toLocaleDateString() : null,
+    referralCode: entry.referralCode,
+    invited: entry._count.referrals,
+    invitedFriends: entry.referrals.map((friend) => ({
+      name: friend.name,
+      username: friend.username,
+      joined: friend.joinedAt ? friend.joinedAt.toLocaleDateString() : null,
+    })),
   }));
 
   return (
@@ -124,7 +156,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         <input
           name="q"
           defaultValue={q ?? ""}
-          placeholder="Search name, email, phone or @username"
+          placeholder="Search name, email, phone, @username or referral code"
           className="min-w-[240px] flex-1 rounded-[9px] bg-white px-3.5 py-2.5 text-[13px] text-ink shadow-[0_1px_2px_rgba(11,17,32,.08)] outline-none focus:shadow-[inset_0_0_0_2px_#0154f8]"
         />
         {/* Searching keeps whatever chips are already on. */}
@@ -132,6 +164,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         {student && <input type="hidden" name="student" value={student} />}
         {source && <input type="hidden" name="source" value={source} />}
         {mocks && <input type="hidden" name="mocks" value={mocks} />}
+        {invited && <input type="hidden" name="invited" value={invited} />}
         <button
           type="submit"
           className="rounded-[9px] bg-ink px-4 py-2.5 text-[12px] font-bold text-white transition hover:bg-ink/90"
@@ -145,6 +178,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         <FilterRow name="student" options={STUDENT_FILTERS} filters={filters} />
         <FilterRow name="source" options={SOURCE_FILTERS} filters={filters} />
         <FilterRow name="mocks" options={MOCK_FILTERS} filters={filters} />
+        <FilterRow name="invited" options={INVITE_FILTERS} filters={filters} />
       </div>
 
       {rows.length === 0 ? (
@@ -152,7 +186,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       ) : (
         <ul className="space-y-px bg-rule">
           {rows.map((row) => (
-            <StudentRow key={row.id} student={row} />
+            <StudentRow key={row.id} student={row} referralGoal={referral.goal} />
           ))}
         </ul>
       )}

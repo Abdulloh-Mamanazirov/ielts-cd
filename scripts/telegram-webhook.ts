@@ -3,9 +3,15 @@ import "dotenv/config";
 /**
  * Points the bot at this server, or shows where it currently points.
  *
- *   npm run telegram:webhook -- --set
+ *   npm run telegram:webhook -- --set           webhook, command menu, profile text
+ *   npm run telegram:webhook -- --set --drop    the same, discarding queued updates
  *   npm run telegram:webhook -- --info
  *   npm run telegram:webhook -- --delete
+ *
+ * `chat_member` updates are what tell the bot someone joined or left the
+ * channel (it has to be an administrator there), which is how a friend who
+ * joins through a referral link counts even if they never come back to tap
+ * "Qo'shildim".
  *
  * Reads TELEGRAM_BOT_TOKEN, NEXT_PUBLIC_SITE_URL and TELEGRAM_WEBHOOK_SECRET
  * from the environment — the token is never passed on the command line, where
@@ -63,13 +69,43 @@ async function main() {
   const result = await api("setWebhook", {
     url: `${site}/api/telegram/webhook`,
     secret_token: secret,
-    allowed_updates: ["message", "callback_query"],
-    drop_pending_updates: true,
+    allowed_updates: ["message", "callback_query", "chat_member"],
+    // Re-pointing a running bot keeps what students sent meanwhile; --drop is
+    // for a first setup, when the queue holds nothing worth answering.
+    drop_pending_updates: process.argv.includes("--drop"),
   });
 
   console.log(JSON.stringify(result, null, 2));
   console.log(`\nWebhook -> ${site}/api/telegram/webhook`);
+
+  // The menu next to the message box, and the text a new user sees before
+  // pressing Start — in Uzbek, like the bot.
+  const profile = await Promise.all([
+    api("setMyCommands", {
+      commands: [
+        { command: "start", description: "Boshlash va ro'yxatdan o'tish" },
+        { command: "login", description: "Shaxsiy kabinetga kirish havolasi" },
+        { command: "taklif", description: "Do'stlarni taklif qilish — Premium sovg'a" },
+      ],
+    }),
+    api("setMyDescription", { description: DESCRIPTION }),
+    api("setMyShortDescription", { short_description: SHORT_DESCRIPTION }),
+  ]);
+  console.log("Commands, description, short description:", profile.map((r) => r.ok).join(", "));
 }
+
+const DESCRIPTION = [
+  "DN IELTS (dn-ielts.uz) — Davronbek Nabievning IELTS platformasi.",
+  "",
+  "Parolsiz, bir bosishda shaxsiy kabinetingizga kirasiz: kompyuterda topshiriladigan IELTS mock testlari, darhol band ball va har bir javob tahlili.",
+  "",
+  "🎁 Do'stlaringizni taklif qiling va 1 oylik Premium oling!",
+  "",
+  "Boshlash uchun /start ni bosing.",
+].join("\n");
+
+const SHORT_DESCRIPTION =
+  "Davronbek Nabievning IELTS platformasi: mock testlar va darhol band ball. Do'stlarni taklif qilib Premium oling!";
 
 main().catch((error) => {
   console.error(error);

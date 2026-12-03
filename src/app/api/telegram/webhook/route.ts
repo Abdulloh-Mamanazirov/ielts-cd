@@ -2,18 +2,33 @@ import { prisma } from "@/lib/db";
 import {
   answerCallback,
   botConfigured,
-  hasJoinedChannel,
+  channelStatus,
+  isMember,
+  isRequiredChannel,
   issueLoginLink,
   REQUIRED_CHANNEL,
   returnPathFromStart,
   sendMessage,
+  type ChatMemberInfo,
 } from "@/lib/telegram/bot";
+import {
+  creditReferral,
+  loadReferralSettings,
+  markReferralLeft,
+  recordReferralVisit,
+  REFERRAL_PAYLOAD,
+  referralStatsMessage,
+  sendReferralPosterNow,
+} from "@/lib/telegram/referral";
+import { escapeHtml, STATS_CALLBACK } from "@/lib/telegram/referral-settings";
 
 /**
- * The registration conversation.
+ * The registration conversation, in Uzbek.
  *
- * /start -> check the channel -> name -> "do you study with Davronbek?" ->
- * phone (optional) -> account created -> one-time login link.
+ * /start -> check the channel -> name -> account created -> one-time login
+ * link, then the referral poster. A /start that came through a student's
+ * referral link (`/start ref_<code>`) is remembered, and the friend counts
+ * for that student once they have joined the channel.
  *
  * Telegram calls this endpoint. It is protected by the secret token set when
  * the webhook is registered, which Telegram echoes in a header; without that
@@ -22,18 +37,26 @@ import {
 
 export const dynamic = "force-dynamic";
 
+type TelegramUser = { id: number; username?: string; first_name?: string; last_name?: string };
+
 type Update = {
   message?: {
     chat: { id: number };
-    from?: { id: number; username?: string; first_name?: string; last_name?: string };
+    from?: TelegramUser;
     text?: string;
     contact?: { phone_number: string; user_id?: number };
   };
   callback_query?: {
     id: string;
-    from: { id: number; username?: string; first_name?: string; last_name?: string };
+    from: TelegramUser;
     data?: string;
     message?: { chat: { id: number } };
+  };
+  /** Someone joined or left a chat the bot administers — the channel. */
+  chat_member?: {
+    chat: { id: number; username?: string };
+    old_chat_member: ChatMemberInfo & { user: TelegramUser };
+    new_chat_member: ChatMemberInfo & { user: TelegramUser };
   };
 };
 
@@ -41,6 +64,24 @@ function ok() {
   // Always 200: a non-2xx makes Telegram retry the same update forever.
   return Response.json({ ok: true });
 }
+
+function displayName(user: TelegramUser): string | null {
+  return [user.first_name, user.last_name].filter(Boolean).join(" ").trim() || null;
+}
+
+/**
+ * The referral programme must never break signing in: a failure in it is
+ * logged and the conversation carries on.
+ */
+async function safely(label: string, work: () => Promise<unknown>): Promise<void> {
+  try {
+    await work();
+  } catch (error) {
+    console.error(`[telegram] ${label} failed`, error);
+  }
+}
+
+const LINK_NOTE = "Havola faqat bir marta ishlaydi va 15 daqiqadan so'ng eskiradi.";
 
 export async function POST(request: Request) {
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
@@ -53,6 +94,30 @@ export async function POST(request: Request) {
   try {
     update = (await request.json()) as Update;
   } catch {
+    return ok();
+  }
+
+  // Joins and leaves in the channel move the referral count. Nothing is sent
+  // to the member from here: a bot cannot open a chat with someone who has
+  // never written to it.
+  if (update.chat_member) {
+    const change = update.chat_member;
+    if (isRequiredChannel(change.chat)) {
+      const person = change.new_chat_member.user;
+      const was = isMember(change.old_chat_member);
+      const now = isMember(change.new_chat_member);
+      if (!was && now) {
+        await safely("referral join", () =>
+          creditReferral({
+            telegramId: String(person.id),
+            username: person.username ?? null,
+            name: displayName(person),
+          }),
+        );
+      } else if (was && !now) {
+        await safely("referral leave", () => markReferralLeft(String(person.id)));
+      }
+    }
     return ok();
   }
 
@@ -71,27 +136,58 @@ export async function POST(request: Request) {
   // "/start login" rather than a bare "/start". Match the command, not the
   // whole message, or the very first thing a student sends falls through to
   // the "press /start" branch.
-  const command = (name: string) => new RegExp(`^/${name}(?:@\\w+)?(?:\\s|$)`).test(text ?? "");
+  const command = (name: string) => new RegExp(`^/${name}(?:@\\w+)?(?:\\s|$)`, "i").test(text ?? "");
   const isStart = command("start");
   const isLogin = command("login");
+  const isInvite = ["taklif", "referal", "ref", "invite"].some(command);
 
   // "/start join_abc" — the site's event link asks to come back to that event.
+  // "/start ref_abc" — a student's referral link.
   const startPayload = text?.match(/^\/start(?:@\w+)?\s+(\S+)/)?.[1];
   const returnTo = returnPathFromStart(startPayload);
+  const referralCode = startPayload?.match(REFERRAL_PAYLOAD)?.[1] ?? null;
 
-  // Already registered: hand them a fresh link rather than starting again.
   const existing = await prisma.user.findUnique({
     where: { telegramId },
     select: { id: true, fullName: true },
   });
 
-  if (existing && (isStart || isLogin)) {
+  // "📊 Natijam" under the poster.
+  if (data === STATS_CALLBACK) {
+    if (update.callback_query) await answerCallback(update.callback_query.id);
+    await sendMessage(
+      chatId,
+      existing ? await referralStatsMessage(existing.id) : "Avval ro'yxatdan o'ting: /start",
+    );
+    return ok();
+  }
+
+  // /taklif: the poster and link again, whenever the student wants them.
+  if (isInvite) {
+    if (!existing) {
+      await sendMessage(chatId, "Taklif havolasini olish uchun avval ro'yxatdan o'ting: /start");
+      return ok();
+    }
+    if (!(await loadReferralSettings()).enabled) {
+      await sendMessage(chatId, "Taklif dasturi hozircha faol emas.");
+      return ok();
+    }
+    if (!(await sendReferralPosterNow(existing.id))) {
+      await sendMessage(chatId, "Hozir yuborib bo'lmadi. Birozdan so'ng qayta urinib ko'ring.");
+    }
+    return ok();
+  }
+
+  // Already registered: hand them a fresh link rather than starting again —
+  // also when they tap an old "Qo'shildim" button.
+  if (existing && (isStart || isLogin || data === "joined")) {
+    if (data === "joined" && update.callback_query) await answerCallback(update.callback_query.id);
     const link = await issueLoginLink(existing.id, returnTo);
     await sendMessage(
       chatId,
-      `Welcome back, ${escapeHtml(existing.fullName)}.\n\n<a href="${link}">${
-        returnTo ? "Open the mock test" : "Open your dashboard"
-      }</a>\n\nThe link works once and expires in 15 minutes.`,
+      `Qaytganingizdan xursandmiz, ${escapeHtml(existing.fullName)}!\n\n<a href="${link}">${
+        returnTo ? "Mock testni ochish" : "Shaxsiy kabinetni ochish"
+      }</a>\n\n${LINK_NOTE}`,
     );
     return ok();
   }
@@ -112,11 +208,11 @@ export async function POST(request: Request) {
       },
     });
 
-    const suggested = [from.first_name, from.last_name].filter(Boolean).join(" ");
+    const suggested = displayName(from);
     await sendMessage(
       chatId,
-      `Welcome to <b>DN IELTS</b>.\n\nWhat is your full name?${
-        suggested ? `\n\nSend it, or tap the suggestion below.` : ""
+      `<b>DN IELTS</b> ga xush kelibsiz!\n\nIsm va familiyangizni yozing.${
+        suggested ? `\n\nYozib yuboring yoki pastdagi tugmani bosing.` : ""
       }`,
       suggested
         ? { keyboard: [[{ text: suggested }]], resize_keyboard: true, one_time_keyboard: true }
@@ -133,18 +229,31 @@ export async function POST(request: Request) {
     sendMessage(
       chatId,
       again
-        ? `You are not in the channel yet. Join it, then tap <b>I've joined</b> again.`
-        : `One step first: please join our channel.\n\nOnce you have, tap <b>I've joined</b> below.`,
+        ? `Siz hali kanalga qo'shilmagansiz. Kanalga qo'shiling va <b>✅ Qo'shildim</b> tugmasini yana bosing.`
+        : `👋 <b>DN IELTS</b> botiga xush kelibsiz!\n\nDavom etish uchun avval kanalimizga qo'shiling, so'ng <b>✅ Qo'shildim</b> tugmasini bosing.`,
       {
         inline_keyboard: [
-          [{ text: "📣 Open the channel", url: `https://t.me/${REQUIRED_CHANNEL.replace(/^@/, "")}` }],
-          [{ text: "✅ I've joined", callback_data: "joined" }],
+          [{ text: "📣 Kanalga o'tish", url: `https://t.me/${REQUIRED_CHANNEL.replace(/^@/, "")}` }],
+          [{ text: "✅ Qo'shildim", callback_data: "joined" }],
         ],
       },
     );
 
   if (isStart) {
-    if (!(await hasJoinedChannel(telegramId))) {
+    // Failing open, as the join check always has: "unknown" lets them through.
+    const status = await channelStatus(telegramId);
+    if (referralCode) {
+      await safely("referral visit", () =>
+        recordReferralVisit({
+          code: referralCode,
+          telegramId,
+          username,
+          name: displayName(from),
+          status,
+        }),
+      );
+    }
+    if (status === "left") {
       await askToJoin();
       return ok();
     }
@@ -152,12 +261,19 @@ export async function POST(request: Request) {
     return ok();
   }
 
-  // "I've joined" — re-check rather than take their word for it.
+  // "Qo'shildim" — re-check rather than take their word for it.
   if (data === "joined") {
     if (update.callback_query) await answerCallback(update.callback_query.id);
-    if (!(await hasJoinedChannel(telegramId))) {
+    const status = await channelStatus(telegramId);
+    if (status === "left") {
       await askToJoin(true);
       return ok();
+    }
+    // Only a definite answer counts a friend for the student who invited them.
+    if (status === "member") {
+      await safely("referral credit", () =>
+        creditReferral({ telegramId, username, name: displayName(from) }),
+      );
     }
     await beginRegistration();
     return ok();
@@ -165,7 +281,7 @@ export async function POST(request: Request) {
 
   const registration = await prisma.telegramRegistration.findUnique({ where: { telegramId } });
   if (!registration) {
-    await sendMessage(chatId, "Press /start to begin.");
+    await sendMessage(chatId, "Boshlash uchun /start ni bosing.");
     return ok();
   }
 
@@ -191,18 +307,21 @@ export async function POST(request: Request) {
     const link = await issueLoginLink(user.id, registration.returnTo);
     await sendMessage(
       chatId,
-      `You're all set, ${escapeHtml(fullName)}.\n\n<a href="${link}">${
-        registration.returnTo ? "Open the mock test" : "Open your dashboard"
-      }</a>\n\nThe link works once and expires in 15 minutes. Send /login any time for a new one.`,
+      `Tayyor, ${escapeHtml(fullName)}! 🎉\n\n<a href="${link}">${
+        registration.returnTo ? "Mock testni ochish" : "Shaxsiy kabinetni ochish"
+      }</a>\n\n${LINK_NOTE} Yangi havola kerak bo'lsa, istalgan vaqtda /login yuboring.`,
       { remove_keyboard: true },
     );
+
+    // They have just joined the channel and have an account: their own
+    // poster and link, so the friend can invite friends in turn.
+    await safely("poster", () => sendReferralPosterNow(user.id));
     return ok();
   }
 
-  await sendMessage(chatId, "Press /start to begin, or /login if you already have an account.");
+  await sendMessage(
+    chatId,
+    "Boshlash uchun /start ni, akkauntingiz bo'lsa /login ni bosing.",
+  );
   return ok();
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

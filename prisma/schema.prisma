@@ -101,6 +101,15 @@ model User {
   /// Whether they said they already study with the instructor.
   isStudent          Boolean   @default(false)
   lastLoginAt        DateTime?
+  /// Referral programme (the Telegram bot). The code in this student's
+  /// invite link, t.me/<bot>?start=ref_<code>; made the first time it is needed.
+  referralCode       String?   @unique
+  /// When the bot last sent the referral poster, so it repeats at most every
+  /// few days however often the student signs in or opens the dashboard.
+  referralPosterAt   DateTime?
+  /// When enough invited friends first joined the channel — the congratulation
+  /// telling the student to send a screenshot has gone out.
+  referralGoalAt     DateTime?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -111,6 +120,7 @@ model User {
   loginTokens     LoginToken[]
   reviewedWriting WritingSubmission[] @relation("WritingReviewer")
   typingProgress  TypingProgress?
+  referrals       Referral[]
 
   @@index([isPremium])
   @@index([createdAt])
@@ -436,6 +446,36 @@ model TelegramRegistration {
   /// it has to be kept somewhere in between.
   returnTo   String?
   updatedAt  DateTime @updatedAt
+}
+
+/// A friend who opened the bot through a student's referral link.
+///
+/// One row per Telegram account, ever, so a friend can be counted for one
+/// student only. Only a friend who was not in the channel when they opened the
+/// link can count, and only once they have joined it.
+model Referral {
+  id         String         @id @default(cuid())
+  referrerId String
+  referrer   User           @relation(fields: [referrerId], references: [id], onDelete: Cascade)
+  telegramId String         @unique
+  username   String?
+  name       String?
+  status     ReferralStatus @default(PENDING)
+  /// First time they joined the channel through the link.
+  joinedAt   DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([referrerId, status])
+}
+
+enum ReferralStatus {
+  /// Opened the link, not in the channel yet.
+  PENDING
+  /// Joined the channel through the link: counts.
+  JOINED
+  /// Joined, then left the channel: does not count unless they come back.
+  LEFT
 }
 
 /// A single-use link the bot sends so a chat can become a browser session.

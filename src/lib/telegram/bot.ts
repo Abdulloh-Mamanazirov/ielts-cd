@@ -16,13 +16,14 @@ import { prisma } from "@/lib/db";
  * The instructor sets TELEGRAM_BOT_TOKEN in /srv/ielts/.env.
  */
 
-const API = "https://api.telegram.org";
+// Overridable so a local run can talk to a stand-in instead of real students.
+const API = process.env.TELEGRAM_API_BASE ?? "https://api.telegram.org";
 
 export const BOT_USERNAME = process.env.TELEGRAM_BOT_USERNAME ?? "dn_ielts_reg_bot";
 /** The channel a student has to join before they can register. */
 export const REQUIRED_CHANNEL = process.env.TELEGRAM_CHANNEL ?? "@DN_IELTS";
 /** Where the bot sends its finished link. */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dn-ielts.uz";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dn-ielts.uz";
 
 const LOGIN_TOKEN_TTL_MINUTES = 15;
 
@@ -36,7 +37,10 @@ export function botConfigured(): boolean {
   return Boolean(process.env.TELEGRAM_BOT_TOKEN);
 }
 
-async function call<T>(method: string, body: unknown): Promise<T | null> {
+type CallResult<T> = { result: T | null; errorCode: number | null };
+
+/** A Bot API call that also says why it failed: 403 means the user blocked the bot. */
+async function callDetailed<T>(method: string, body: unknown): Promise<CallResult<T>> {
   try {
     const response = await fetch(`${API}/bot${token()}/${method}`, {
       method: "POST",
@@ -44,14 +48,20 @@ async function call<T>(method: string, body: unknown): Promise<T | null> {
       body: JSON.stringify(body),
       cache: "no-store",
     });
-    const data = (await response.json()) as { ok: boolean; result?: T };
-    return data.ok ? (data.result ?? null) : null;
+    const data = (await response.json()) as { ok: boolean; result?: T; error_code?: number };
+    return data.ok
+      ? { result: data.result ?? null, errorCode: null }
+      : { result: null, errorCode: data.error_code ?? response.status };
   } catch {
-    return null;
+    return { result: null, errorCode: null };
   }
 }
 
-type Keyboard = {
+async function call<T>(method: string, body: unknown): Promise<T | null> {
+  return (await callDetailed<T>(method, body)).result;
+}
+
+export type Keyboard = {
   inline_keyboard?: Array<Array<{ text: string; url?: string; callback_data?: string }>>;
   keyboard?: Array<Array<{ text: string; request_contact?: boolean }>>;
   resize_keyboard?: boolean;
@@ -69,6 +79,24 @@ export async function sendMessage(chatId: string, text: string, keyboard?: Keybo
   });
 }
 
+export type SentPhoto = { photo?: Array<{ file_id: string; width: number; height: number }> };
+
+/** A picture with a caption: an image URL Telegram fetches, or a file_id it already has. */
+export async function sendPhoto(
+  chatId: string,
+  photo: string,
+  caption: string,
+  keyboard?: Keyboard,
+): Promise<CallResult<SentPhoto>> {
+  return callDetailed<SentPhoto>("sendPhoto", {
+    chat_id: chatId,
+    photo,
+    caption,
+    parse_mode: "HTML",
+    ...(keyboard ? { reply_markup: keyboard } : {}),
+  });
+}
+
 /**
  * Stops the spinner on an inline button. Telegram keeps a tapped button looking
  * busy until this is called, which reads as the bot having hung.
@@ -80,21 +108,36 @@ export async function answerCallback(callbackId: string, text?: string) {
   });
 }
 
+export type ChatMemberInfo = { status: string; is_member?: boolean };
+
+/** Whether a chat member record means "in the channel". */
+export function isMember(member: ChatMemberInfo): boolean {
+  if (member.status === "restricted") return member.is_member !== false;
+  return ["creator", "administrator", "member"].includes(member.status);
+}
+
 /**
- * Whether the user has joined the channel.
+ * Whether the user is in the channel: "member", "left" (never joined, left, or
+ * banned) or "unknown" when the API would not say — the bot is not an
+ * administrator of the channel, or Telegram did not answer.
  *
- * Deliberately fails open: if the bot has not been made an administrator of the
- * channel the API returns an error, and refusing every sign-up because of a
- * configuration step would be worse than letting people in. The check starts
- * working the moment the bot is promoted.
+ * Registration treats "unknown" as joined (fails open): refusing every sign-up
+ * because of a configuration step would be worse than letting people in. The
+ * referral count does not: a friend only counts on a definite answer.
  */
-export async function hasJoinedChannel(telegramId: string): Promise<boolean> {
-  const result = await call<{ status: string }>("getChatMember", {
+export async function channelStatus(telegramId: string): Promise<"member" | "left" | "unknown"> {
+  const result = await call<ChatMemberInfo>("getChatMember", {
     chat_id: REQUIRED_CHANNEL,
     user_id: Number(telegramId),
   });
-  if (!result) return true;
-  return ["creator", "administrator", "member", "restricted"].includes(result.status);
+  if (!result) return "unknown";
+  return isMember(result) ? "member" : "left";
+}
+
+/** Whether an update's chat is the channel students have to join. */
+export function isRequiredChannel(chat: { id: number; username?: string }): boolean {
+  const wanted = REQUIRED_CHANNEL.replace(/^@/, "").toLowerCase();
+  return String(chat.id) === wanted || chat.username?.toLowerCase() === wanted;
 }
 
 /**

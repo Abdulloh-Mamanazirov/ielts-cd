@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { after } from "next/server";
 
 import { AppShell } from "@/components/app/AppShell";
 import { BandHistory, type BandPoint } from "@/components/app/BandHistory";
@@ -9,6 +10,7 @@ import { prisma } from "@/lib/db";
 import { fullMockBlockers } from "@/lib/full-mock/service";
 import { revealsBands } from "@/lib/mock-settings";
 import { loadMockSettings } from "@/lib/mock-settings-store";
+import { maybeSendReferralPoster } from "@/lib/telegram/referral";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Dashboard" };
@@ -23,6 +25,11 @@ const SKILL_LABEL: Record<string, string> = {
 
 export default async function DashboardPage() {
   const user = await requireUser("/dashboard");
+
+  // Sessions last a month and renew themselves, so most students never sign
+  // in again: opening the dashboard sends the referral poster too, at most
+  // once every few days (Admin → Settings). After the response, never blocking it.
+  after(() => maybeSendReferralPoster(user.id));
 
   const [rawAttempts, inProgress, testsBySkill, mockSettings] = await Promise.all([
     prisma.attempt.findMany({

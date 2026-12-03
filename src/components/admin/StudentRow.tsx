@@ -19,6 +19,10 @@ export type StudentRowData = {
   mocks: number;
   joined: string;
   lastSeen: string | null;
+  referralCode: string | null;
+  /** Friends who joined the channel through the student's referral link. */
+  invited: number;
+  invitedFriends: Array<{ name: string | null; username: string | null; joined: string | null }>;
 };
 
 const PLAN_TINT: Record<StudentRowData["plan"], string> = {
@@ -32,7 +36,14 @@ const PLAN_TINT: Record<StudentRowData["plan"], string> = {
  * "Edit" toggle: who they are, whether they study with him, their subscription
  * and whether their mock allowance is lifted.
  */
-export function StudentRow({ student }: { student: StudentRowData }) {
+export function StudentRow({
+  student,
+  referralGoal,
+}: {
+  student: StudentRowData;
+  /** Friends needed for the referral reward, to mark who has reached it. */
+  referralGoal: number;
+}) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(student);
   const [message, setMessage] = useState<string | null>(null);
@@ -77,6 +88,24 @@ export function StudentRow({ student }: { student: StudentRowData }) {
     draft.plan !== "FREE" &&
     new Date(draft.planExpiresAt).getTime() < now;
 
+  /**
+   * The referral reward, ready to save: Premium for a month from today, or
+   * from the end of Premium they already have.
+   */
+  const addPremiumMonth = () => {
+    const current = draft.planExpiresAt ? new Date(draft.planExpiresAt) : null;
+    const from =
+      draft.plan === "PREMIUM" && current && current.getTime() > now ? current : new Date(now);
+    const ends = new Date(from);
+    ends.setMonth(ends.getMonth() + 1);
+    // The local date, as the date field shows it (toISOString is UTC and can
+    // land a day early).
+    const day = `${ends.getFullYear()}-${String(ends.getMonth() + 1).padStart(2, "0")}-${String(ends.getDate()).padStart(2, "0")}`;
+    setDraft({ ...draft, plan: "PREMIUM", planExpiresAt: day });
+    setMessage("Premium until " + ends.toLocaleDateString() + " — press Save to give it.");
+  };
+  const reachedGoal = student.invited >= referralGoal;
+
   return (
     <li className="bg-white px-5 py-4">
       <div className="flex flex-wrap items-center gap-4">
@@ -95,6 +124,18 @@ export function StudentRow({ student }: { student: StudentRowData }) {
             {draft.lastSeen ? ` · last seen ${draft.lastSeen}` : " · never signed in"}
           </p>
         </div>
+
+        {student.invited > 0 && (
+          <span
+            title={`${student.invited} friend${student.invited === 1 ? "" : "s"} joined the channel through their referral link`}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.08em] tabular-nums",
+              reachedGoal ? "bg-ok-soft text-ok" : "bg-surface-alt text-ink-muted",
+            )}
+          >
+            {student.invited}/{referralGoal} INVITED
+          </span>
+        )}
 
         <span className="text-xs tabular-nums text-ink-subtle">
           {draft.attempts} attempt{draft.attempts === 1 ? "" : "s"} · {draft.mocks} mock
@@ -184,7 +225,38 @@ export function StudentRow({ student }: { student: StudentRowData }) {
             Unlimited full mocks
           </label>
 
-          <div className="flex items-center gap-3 sm:col-span-2">
+          {(student.invited > 0 || student.referralCode) && (
+            <div className="rounded-lg bg-white p-3 text-[12px] text-ink-muted sm:col-span-2 lg:col-span-4">
+              <p className="font-bold text-ink">
+                Referral programme: {student.invited} of {referralGoal} friends joined
+                {student.referralCode ? (
+                  <span className="font-normal text-ink-subtle"> · code {student.referralCode}</span>
+                ) : null}
+              </p>
+              {student.invitedFriends.length > 0 && (
+                <ol className="mt-1.5 list-decimal space-y-0.5 pl-5">
+                  {student.invitedFriends.map((friend, i) => (
+                    <li key={i}>
+                      {friend.name ?? "No name"}
+                      {friend.username ? (
+                        <a
+                          href={`https://t.me/${friend.username}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-1 text-brand-blue hover:underline"
+                        >
+                          @{friend.username}
+                        </a>
+                      ) : null}
+                      {friend.joined ? <span className="text-ink-subtle"> · joined {friend.joined}</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-4">
             <button
               type="button"
               onClick={save}
@@ -193,6 +265,20 @@ export function StudentRow({ student }: { student: StudentRowData }) {
             >
               {pending ? "Saving…" : "Save"}
             </button>
+            {draft.plan !== "STUDENT" && (
+              <button
+                type="button"
+                onClick={addPremiumMonth}
+                className={cn(
+                  "rounded-[9px] px-4 py-2.5 text-[12px] font-bold transition",
+                  reachedGoal
+                    ? "bg-ok-soft text-ok hover:bg-ok hover:text-white"
+                    : "bg-white text-ink-muted hover:bg-ink/10",
+                )}
+              >
+                + 1 month Premium
+              </button>
+            )}
             {message && <span className="text-[12px] font-bold text-ok">{message}</span>}
             {error && <span className="text-[12px] font-bold text-bad">{error}</span>}
           </div>

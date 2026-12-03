@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 
 import { prisma } from "@/lib/db";
 import { safeNext } from "@/lib/auth/request";
 import { createSession } from "@/lib/auth/session";
 import { consumeLoginToken } from "@/lib/telegram/bot";
+import { maybeSendReferralPoster } from "@/lib/telegram/referral";
 
 /**
  * Turns the bot's one-time link into a browser session.
@@ -31,6 +33,10 @@ export async function GET(request: Request) {
   await prisma.user
     .update({ where: { id: userId }, data: { lastLoginAt: new Date() } })
     .catch(() => {});
+
+  // The referral poster, in their Telegram chat. After the response, so
+  // signing in never waits on Telegram; `after` still runs past the redirect.
+  after(() => maybeSendReferralPoster(userId));
 
   redirect(next);
 }
