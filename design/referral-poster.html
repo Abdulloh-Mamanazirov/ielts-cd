@@ -2,10 +2,11 @@
 <html lang="uz">
 <head>
 <!--
-  Source of public/referral/poster.jpg, the referral programme's default poster
+  Source of the referral programme's default poster
   (Admin -> Settings can replace it with an upload). To change it: edit this
   file, open it in Chrome at exactly 1080x1350 (DevTools device toolbar) and
-  capture a screenshot, then save that as a JPEG over public/referral/poster.jpg.
+  capture a screenshot, then save it as a JPEG under a new name in public/referral/ (Telegram caches
+  an image by its URL) and point DEFAULT_POSTER_URL in src/lib/telegram/referral-settings.ts at it.
 -->
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,6 +70,16 @@
   .step p { font-size: 31px; font-weight: 700; line-height: 1.15; }
   .step p em { font-style: normal; color: var(--red); }
 
+  /* The saving, as a sticker on the photo. */
+  .sticker { position: absolute; right: 46px; top: 560px; width: 250px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff2f6d 0, var(--red) 60%, #b4003a 100%); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    transform: rotate(-9deg); box-shadow: 0 22px 44px -14px rgba(225,0,70,.55); border: 6px solid #fff; }
+  .sticker .top { font-family: "Archivo Black"; font-size: 27px; letter-spacing: .04em; margin-top: 2px; }
+  .sticker .sum { font-family: "Archivo Black"; font-size: 46px; line-height: 1; }
+  .sticker .cur { font-family: "Archivo Black"; font-size: 30px; line-height: 1.05; }
+  .sticker .day { margin-top: 8px; font-weight: 700; font-size: 17px; background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; }
+
   footer { position: absolute; left: 0; right: 0; bottom: 0; height: 214px; background: var(--blue); color: #fff; padding: 34px 64px 0; }
   footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--red); }
   .perks-title { font-family: "Archivo Black"; font-size: 26px; letter-spacing: .12em; opacity: .85; }
@@ -102,7 +113,7 @@
     </div>
     <h1>
       <span class="l1">Do‘stlaringizni<br>taklif qiling —</span>
-      <span class="l2">1 OYLIK</span>
+      <span class="l2">1 YILLIK</span>
       <span class="l3">PREMIUM</span>
       <span class="l4">sovg‘a!</span>
     </h1>
@@ -111,8 +122,15 @@
   <section class="steps">
     <div class="step"><span class="num">1</span><p>Shaxsiy havolangizni do‘stlaringizga yuboring</p></div>
     <div class="step"><span class="num">2</span><p>Ular bot orqali kanalimizga qo‘shilsin</p></div>
-    <div class="step"><span class="num">3</span><p><em>5 ta do‘st</em> = 1 oy Premium bepul!</p></div>
+    <div class="step"><span class="num">3</span><p><em>5 ta do‘st</em> = 1 yil Premium bepul!</p></div>
   </section>
+
+  <div class="sticker">
+    <span class="sum">365 000</span>
+    <span class="cur">SO‘M</span>
+    <span class="top">TEJAYSIZ!</span>
+    <span class="day">kuniga 1 000 so‘m</span>
+  </div>
 
   <footer>
     <div class="perks-title">PREMIUM’DA:</div>

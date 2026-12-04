@@ -99,7 +99,7 @@ const DESCRIPTION = [
   "",
   "Parolsiz, bir bosishda shaxsiy kabinetingizga kirasiz: kompyuterda topshiriladigan IELTS mock testlari, darhol band ball va har bir javob tahlili.",
   "",
-  "🎁 Do'stlaringizni taklif qiling va 1 oylik Premium oling!",
+  "🎁 Do'stlaringizni taklif qiling va 1 yillik Premium oling!",
   "",
   "Boshlash uchun /start ni bosing.",
 ].join("\n");

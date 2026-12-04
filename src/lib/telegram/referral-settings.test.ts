@@ -57,11 +57,25 @@ describe("referral messages", () => {
     assert.match(posterCaption(DEFAULT_REFERRAL_SETTINGS, { count: 6, link }), /6\/5 ✅/);
   });
 
-  it("fills in the goal and contact, keeps **bold** and escapes the rest", () => {
-    const html = promoHtml({ text: "**Hi** {goal} → {contact} <script> & co", goal: 3, contact: "@boss" });
-    assert.equal(html, "<b>Hi</b> 3 → @boss &lt;script&gt; &amp; co");
-    assert.equal(visibleLength(html), "Hi 3 → @boss <script> & co".length);
-    assert.doesNotMatch(promoHtml(DEFAULT_REFERRAL_SETTINGS), /\{goal\}|\{contact\}|\*\*/);
+  it("fills in the placeholders, keeps **bold** and escapes the rest", () => {
+    const html = promoHtml({
+      text: "**Hi** {goal} → {contact}: {reward}, {price} <script> & co",
+      goal: 3,
+      contact: "@boss",
+      reward: "1 yillik Premium",
+      rewardPrice: "365 000 so'm",
+    });
+    assert.equal(html, "<b>Hi</b> 3 → @boss: 1 yillik Premium, 365 000 so'm &lt;script&gt; &amp; co");
+    assert.equal(visibleLength(html), "Hi 3 → @boss: 1 yillik Premium, 365 000 so'm <script> & co".length);
+    assert.doesNotMatch(promoHtml(DEFAULT_REFERRAL_SETTINGS), /\{goal\}|\{contact\}|\{reward\}|\{price\}|\*\*/);
+  });
+
+  it("leads with the year of Premium and the money it saves", () => {
+    const html = promoHtml(DEFAULT_REFERRAL_SETTINGS);
+    assert.match(html, /1 yillik Premiumni bepul oling/);
+    assert.match(html, /<b>365 000 so'm tejaysiz!<\/b>/);
+    assert.match(html, /kuniga atigi 1 000 so'm/);
+    assert.match(html, /@DavronbekNabiev ga yuboring/);
   });
 
   it("shares the link through Telegram's own share sheet", () => {
@@ -71,11 +85,16 @@ describe("referral messages", () => {
   });
 
   it("counts down to the goal, then congratulates once with the name and code", () => {
-    assert.match(friendJoinedText({ friend: "Ali <b>", count: 3, goal: 5 }), /Ali &lt;b&gt;[^]*\n\n[^]*3\/5[^]*\nYana 2 ta/);
-    assert.match(friendJoinedText({ friend: "Ali", count: 7, goal: 5 }), /Jami: <b>7 ta do'st<\/b>/);
-    const goal = goalReachedText({ goal: 5, contact: "@dn_ielts_manager", fullName: "Vali & Co", code: "Ab3dE9xQ" });
+    const reward = { reward: "1 yillik Premium", price: "365 000 so'm" };
+    assert.match(
+      friendJoinedText({ friend: "Ali <b>", count: 3, goal: 5, ...reward }),
+      /Ali &lt;b&gt;[^]*\n\n[^]*3\/5[^]*\nYana 2 ta do'st qoldi — 1 yillik Premium \(365 000 so'm\)/,
+    );
+    assert.match(friendJoinedText({ friend: "Ali", count: 7, goal: 5, ...reward }), /Jami: <b>7 ta do'st<\/b>/);
+    const goal = goalReachedText({ goal: 5, contact: "@DavronbekNabiev", fullName: "Vali & Co", code: "Ab3dE9xQ", ...reward });
     assert.match(goal, /5 ta do'stingiz/);
-    assert.match(goal, /@dn_ielts_manager ga yuboring/);
+    assert.match(goal, /1 yillik Premium \(365 000 so'm qiymatida\)/);
+    assert.match(goal, /@DavronbekNabiev ga yuboring/);
     assert.match(goal, /Vali &amp; Co/);
     assert.match(goal, /Ab3dE9xQ/);
   });
@@ -90,11 +109,15 @@ describe("referral messages", () => {
         { name: "Ali", username: "ali" },
         { name: null, username: "vali" },
       ],
+      reward: "1 yillik Premium",
     });
     assert.match(text, /2\/5/);
     assert.match(text, /hali qo'shilmaganlar: 1/);
     assert.match(text, /1\. Ali \(@ali\)\n2\. @vali/);
-    assert.match(text, /Yana 3 ta do'st kerak/);
-    assert.match(statsText({ count: 5, pending: 0, goal: 5, contact: "@m", friends: [] }), /Maqsadga erishdingiz/);
+    assert.match(text, /Yana 3 ta do'st kerak — 1 yillik Premium sizni kutmoqda/);
+    assert.match(
+      statsText({ count: 5, pending: 0, goal: 5, contact: "@m", friends: [], reward: "1 yillik Premium" }),
+      /Maqsadga erishdingiz! 1 yillik Premium olish uchun/,
+    );
   });
 });

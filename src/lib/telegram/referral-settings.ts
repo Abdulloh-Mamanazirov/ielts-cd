@@ -6,7 +6,7 @@
  * A friend who opens it and joins the channel through the bot counts for that
  * student. When enough friends have joined, the bot congratulates the student
  * and tells them to send a screenshot to the instructor's account, who grants
- * the month of Premium by hand.
+ * the year of Premium by hand.
  *
  * Settings live in `SiteSetting` under `referral` and are edited in
  * Admin → Settings.
@@ -19,28 +19,34 @@ export type ReferralSettings = {
   goal: number;
   /** The Telegram account the screenshots go to, as "@username". */
   contact: string;
+  /** The reward, as the messages name it: "1 yillik Premium". */
+  reward: string;
+  /** What the reward would otherwise cost: the saving the ad leads with. */
+  rewardPrice: string;
   /** Days before signing in or opening the dashboard sends the poster again. */
   repeatDays: number;
   /** The poster: a path on this site — the default or an admin upload. */
   posterUrl: string;
   /**
    * The ad above the student's progress and link. Plain text; **bold** is
-   * allowed, and {goal} and {contact} are filled in.
+   * allowed, and {goal}, {contact}, {reward} and {price} are filled in.
    */
   text: string;
 };
 
-export const DEFAULT_POSTER_URL = "/referral/poster.jpg";
+export const DEFAULT_POSTER_URL = "/referral/poster-1y.jpg";
 
 export const DEFAULT_REFERRAL_TEXT = [
-  "🎁 **Do'stlaringizni taklif qiling — 1 oylik PREMIUM sovg'a!**",
+  "🎁 **Do'stlaringizni taklif qiling — {reward}ni bepul oling!**",
+  "",
+  "💰 **{price} tejaysiz!** Premium bir yilga {price} turadi — kuniga atigi 1 000 so'm. {goal} ta do'stingiz kanalga qo'shilsa, u siz uchun mutlaqo bepul.",
   "",
   "DN IELTS — Davronbek Nabievning IELTS platformasi: haqiqiy imtihon formatidagi Listening, Reading, Writing va Speaking testlari, darhol chiqadigan band ball va har bir javob tahlili.",
   "",
   "**Qanday ishlaydi?**",
   "1️⃣ Pastdagi shaxsiy havolangizni do'stlaringizga yuboring.",
   "2️⃣ Do'stingiz havola orqali botga kirib, kanalimizga qo'shiladi.",
-  "3️⃣ {goal} ta do'stingiz qo'shilgach, natijangizni skrinshot qilib {contact} ga yuboring — 1 oylik Premium sizniki!",
+  "3️⃣ {goal} ta do'stingiz qo'shilgach, natijangizni skrinshot qilib {contact} ga yuboring — {reward} sizniki!",
   "",
   "💎 Premium: barcha Real Exam va Cambridge testlari hamda cheksiz full mock imtihonlar.",
 ].join("\n");
@@ -50,7 +56,9 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   // in Admin → Settings: a message sent to every student cannot be unsent.
   enabled: false,
   goal: 5,
-  contact: "@dn_ielts_manager",
+  contact: "@DavronbekNabiev",
+  reward: "1 yillik Premium",
+  rewardPrice: "365 000 so'm",
   repeatDays: 7,
   posterUrl: DEFAULT_POSTER_URL,
   text: DEFAULT_REFERRAL_TEXT,
@@ -82,6 +90,11 @@ export function contactUrl(contact: string): string {
   return `https://t.me/${contact.replace(/^@/, "")}`;
 }
 
+/** A short label from the admin: trimmed, not empty, not a paragraph. */
+function label(value: unknown, fallback: string): string {
+  return typeof value === "string" && value.trim() && value.trim().length <= 60 ? value.trim() : fallback;
+}
+
 function int(value: unknown, range: { min: number; max: number }, fallback: number): number {
   return typeof value === "number" && Number.isInteger(value) && value >= range.min && value <= range.max
     ? value
@@ -97,6 +110,8 @@ export function mergeReferralSettings(stored: unknown): ReferralSettings {
     enabled: typeof s.enabled === "boolean" ? s.enabled : d.enabled,
     goal: int(s.goal, GOAL_RANGE, d.goal),
     contact: (typeof s.contact === "string" && normalizeContact(s.contact)) || d.contact,
+    reward: label(s.reward, d.reward),
+    rewardPrice: label(s.rewardPrice, d.rewardPrice),
     repeatDays: int(s.repeatDays, REPEAT_RANGE, d.repeatDays),
     posterUrl:
       typeof s.posterUrl === "string" && s.posterUrl.startsWith("/") ? s.posterUrl : d.posterUrl,
@@ -110,11 +125,16 @@ export function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/** What the texts are made from. */
+export type TextSettings = Pick<ReferralSettings, "text" | "goal" | "contact" | "reward" | "rewardPrice">;
+
 /** The admin's text as Telegram HTML: escaped, placeholders filled, **bold** kept. */
-export function promoHtml(settings: Pick<ReferralSettings, "text" | "goal" | "contact">): string {
+export function promoHtml(settings: TextSettings): string {
   return escapeHtml(settings.text.trim())
     .replace(/\{goal\}/g, String(settings.goal))
     .replace(/\{contact\}/g, escapeHtml(settings.contact))
+    .replace(/\{reward\}/g, escapeHtml(settings.reward))
+    .replace(/\{price\}/g, escapeHtml(settings.rewardPrice))
     .replace(/\*\*([^*\n]+?)\*\*/g, "<b>$1</b>");
 }
 
@@ -134,7 +154,7 @@ function progress(count: number, goal: number): string {
 
 /** The poster's caption: the ad, then the student's progress, then their link. */
 export function posterCaption(
-  settings: Pick<ReferralSettings, "text" | "goal" | "contact">,
+  settings: TextSettings,
   { count, link }: { count: number; link: string },
 ): string {
   return [
@@ -148,7 +168,7 @@ export function posterCaption(
 }
 
 /** The longest caption these settings can produce, for the admin's check. */
-export function worstCaptionLength(settings: Pick<ReferralSettings, "text" | "goal" | "contact">): number {
+export function worstCaptionLength(settings: TextSettings): number {
   return visibleLength(
     posterCaption(settings, { count: 999, link: "https://t.me/dn_ielts_reg_bot?start=ref_XXXXXXXXXXXX" }),
   );
@@ -183,14 +203,21 @@ export function friendJoinedText({
   friend,
   count,
   goal,
+  reward,
+  price,
 }: {
   friend: string;
   count: number;
   goal: number;
+  reward: string;
+  price: string;
 }): string {
   const lines = [`🎉 <b>${escapeHtml(friend)}</b> sizning havolangiz orqali kanalga qo'shildi!`, ""];
   if (count < goal) {
-    lines.push(`📊 Natijangiz: <b>${count}/${goal}</b>`, `Yana ${goal - count} ta do'st qoldi. Havolangiz: /taklif`);
+    lines.push(
+      `📊 Natijangiz: <b>${count}/${goal}</b>`,
+      `Yana ${goal - count} ta do'st qoldi — ${escapeHtml(reward)} (${escapeHtml(price)}) sizniki bo'ladi. Havolangiz: /taklif`,
+    );
   } else {
     lines.push(`📊 Jami: <b>${count} ta do'st</b>`);
   }
@@ -207,16 +234,20 @@ export function goalReachedText({
   contact,
   fullName,
   code,
+  reward,
+  price,
 }: {
   goal: number;
   contact: string;
   fullName: string;
   code: string;
+  reward: string;
+  price: string;
 }): string {
   return [
     `🏆 <b>Tabriklaymiz!</b> Sizning havolangiz orqali ${goal} ta do'stingiz kanalga qo'shildi.`,
     "",
-    `1 oylik Premium olish uchun shu xabarni skrinshot qiling va ${escapeHtml(contact)} ga yuboring.`,
+    `${escapeHtml(reward)} (${escapeHtml(price)} qiymatida) olish uchun shu xabarni skrinshot qiling va ${escapeHtml(contact)} ga yuboring.`,
     "",
     `👤 ${escapeHtml(fullName)}`,
     `🆔 ${escapeHtml(code)}`,
@@ -238,12 +269,14 @@ export function statsText({
   goal,
   contact,
   friends,
+  reward,
 }: {
   count: number;
   pending: number;
   goal: number;
   contact: string;
   friends: FriendRow[];
+  reward: string;
 }): string {
   const lines = [
     "📊 <b>Taklif natijangiz</b>",
@@ -259,8 +292,8 @@ export function statsText({
   lines.push(
     "",
     count >= goal
-      ? `🏆 Maqsadga erishdingiz! Natijangizni skrinshot qilib ${escapeHtml(contact)} ga yuboring.`
-      : `Yana ${goal - count} ta do'st kerak. Havolangizni ulashing: /taklif`,
+      ? `🏆 Maqsadga erishdingiz! ${escapeHtml(reward)} olish uchun natijangizni skrinshot qilib ${escapeHtml(contact)} ga yuboring.`
+      : `Yana ${goal - count} ta do'st kerak — ${escapeHtml(reward)} sizni kutmoqda. Havolangizni ulashing: /taklif`,
   );
   return lines.join("\n");
 }

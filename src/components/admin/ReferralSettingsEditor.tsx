@@ -17,7 +17,7 @@ const SAMPLE_LINK = "https://t.me/dn_ielts_reg_bot?start=ref_Ab3dE9xQ";
 
 /**
  * The referral programme in the Telegram bot: the poster and text a student
- * gets with their invite link, how many friends earn the month of Premium, and
+ * gets with their invite link, how many friends earn the reward, and
  * who the screenshot goes to. The preview is what a student sees.
  */
 export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings }) {
@@ -76,8 +76,8 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
         The bot sends each student a poster with their own invite link: after they register, when they
         sign in or open the dashboard (at most once every few days), and whenever they send /taklif. A
         friend counts when they open the link, were not in the channel before, and join it. When enough
-        friends have joined, the bot tells the student to send a screenshot; you then grant the month of
-        Premium in Students, where each student shows how many friends they invited.
+        friends have joined, the bot tells the student to send a screenshot; you then grant the reward in
+        Students, where each student shows how many friends they invited.
       </p>
 
       <div className="mt-5 flex items-start justify-between gap-6 border-b border-rule pb-4">
@@ -136,7 +136,7 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 onChange={(e) => setSettings({ ...settings, goal: Number(e.target.value) })}
               />
               <span className="mt-1 block text-xs font-normal text-ink-subtle">
-                For one month of Premium. The default poster says 5.
+                For the reward. The default poster says 5.
               </span>
             </label>
             <label className="block text-[13px] font-semibold text-ink">
@@ -148,7 +148,31 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 onChange={(e) => setSettings({ ...settings, contact: e.target.value })}
               />
               <span className="mt-1 block text-xs font-normal text-ink-subtle">
-                A Telegram username, e.g. @dn_ielts_manager.
+                A Telegram username, e.g. @DavronbekNabiev.
+              </span>
+            </label>
+            <label className="block text-[13px] font-semibold text-ink">
+              Reward
+              <input
+                className={field}
+                value={settings.reward}
+                autoComplete="off"
+                onChange={(e) => setSettings({ ...settings, reward: e.target.value })}
+              />
+              <span className="mt-1 block text-xs font-normal text-ink-subtle">
+                As the bot names it: {"{reward}"}. The poster says 1 yillik.
+              </span>
+            </label>
+            <label className="block text-[13px] font-semibold text-ink">
+              What it would cost
+              <input
+                className={field}
+                value={settings.rewardPrice}
+                autoComplete="off"
+                onChange={(e) => setSettings({ ...settings, rewardPrice: e.target.value })}
+              />
+              <span className="mt-1 block text-xs font-normal text-ink-subtle">
+                The saving the ad leads with: {"{price}"}.
               </span>
             </label>
             <label className="block text-[13px] font-semibold text-ink">
@@ -179,8 +203,9 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
             />
             <span className="mt-1 flex flex-wrap justify-between gap-2 text-xs font-normal text-ink-subtle">
               <span>
-                <code>**bold**</code> for bold; <code>{"{goal}"}</code> and <code>{"{contact}"}</code> are
-                filled in. The student&apos;s progress and link are added at the bottom.
+                <code>**bold**</code> for bold; <code>{"{goal}"}</code>, <code>{"{contact}"}</code>,{" "}
+                <code>{"{reward}"}</code> and <code>{"{price}"}</code> are filled in. The student&apos;s progress
+                and link are added at the bottom.
               </span>
               <span className={cn("tabular-nums", length > CAPTION_LIMIT && "font-bold text-bad")}>
                 {length} / {CAPTION_LIMIT}

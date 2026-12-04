@@ -89,15 +89,15 @@ export function StudentRow({
     new Date(draft.planExpiresAt).getTime() < now;
 
   /**
-   * The referral reward, ready to save: Premium for a month from today, or
+   * The referral reward, ready to save: Premium for a year from today, or
    * from the end of Premium they already have.
    */
-  const addPremiumMonth = () => {
+  const addPremiumYear = () => {
     const current = draft.planExpiresAt ? new Date(draft.planExpiresAt) : null;
     const from =
       draft.plan === "PREMIUM" && current && current.getTime() > now ? current : new Date(now);
     const ends = new Date(from);
-    ends.setMonth(ends.getMonth() + 1);
+    ends.setFullYear(ends.getFullYear() + 1);
     // The local date, as the date field shows it (toISOString is UTC and can
     // land a day early).
     const day = `${ends.getFullYear()}-${String(ends.getMonth() + 1).padStart(2, "0")}-${String(ends.getDate()).padStart(2, "0")}`;
@@ -268,7 +268,7 @@ export function StudentRow({
             {draft.plan !== "STUDENT" && (
               <button
                 type="button"
-                onClick={addPremiumMonth}
+                onClick={addPremiumYear}
                 className={cn(
                   "rounded-[9px] px-4 py-2.5 text-[12px] font-bold transition",
                   reachedGoal
@@ -276,7 +276,7 @@ export function StudentRow({
                     : "bg-white text-ink-muted hover:bg-ink/10",
                 )}
               >
-                + 1 month Premium
+                + 1 year Premium
               </button>
             )}
             {message && <span className="text-[12px] font-bold text-ok">{message}</span>}

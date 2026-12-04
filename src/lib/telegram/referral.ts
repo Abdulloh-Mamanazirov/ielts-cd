@@ -225,6 +225,8 @@ async function notifyReferrer(referrerId: string, friend: string): Promise<void>
             contact: settings.contact,
             fullName: referrer.fullName,
             code: referrer.referralCode ?? "",
+            reward: settings.reward,
+            price: settings.rewardPrice,
           }),
           contactKeyboard(settings.contact),
         );
@@ -233,7 +235,10 @@ async function notifyReferrer(referrerId: string, friend: string): Promise<void>
     }
   }
 
-  await sendMessage(referrer.telegramId, friendJoinedText({ friend, count, goal: settings.goal }));
+  await sendMessage(
+    referrer.telegramId,
+    friendJoinedText({ friend, count, goal: settings.goal, reward: settings.reward, price: settings.rewardPrice }),
+  );
 }
 
 /** The "📊 Natijam" reply for a student. */
@@ -249,7 +254,14 @@ export async function referralStatsMessage(userId: string): Promise<string> {
       select: { name: true, username: true },
     }),
   ]);
-  return statsText({ count, pending, goal: settings.goal, contact: settings.contact, friends });
+  return statsText({
+    count,
+    pending,
+    goal: settings.goal,
+    contact: settings.contact,
+    friends,
+    reward: settings.reward,
+  });
 }
 
 // --- the poster -----------------------------------------------------------------------

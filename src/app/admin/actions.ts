@@ -1290,6 +1290,8 @@ const referralSettingsSchema = z.object({
     }
     return contact;
   }),
+  reward: z.string().trim().min(3, "Name the reward, e.g. 1 yillik Premium").max(60, "The reward name is too long"),
+  rewardPrice: z.string().trim().min(1, "Give the reward's price, e.g. 365 000 so'm").max(60, "The price is too long"),
   repeatDays: z
     .number()
     .int()
