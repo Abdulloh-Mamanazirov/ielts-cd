@@ -4,9 +4,10 @@
  *
  * A student gets a poster with a personal link (t.me/<bot>?start=ref_<code>).
  * A friend who opens it and joins the channel through the bot counts for that
- * student. When enough friends have joined, the bot congratulates the student
- * and tells them to send a screenshot to the instructor's account, who grants
- * the year of Premium by hand.
+ * student once they have stayed in the channel for `holdDays` — joining for a
+ * minute and leaving again counts for nothing. When enough friends count, the
+ * bot congratulates the student and tells them to send a screenshot to the
+ * instructor's account, who grants the year of Premium by hand.
  *
  * Settings live in `SiteSetting` under `referral` and are edited in
  * Admin → Settings.
@@ -25,6 +26,11 @@ export type ReferralSettings = {
   rewardPrice: string;
   /** Days before signing in or opening the dashboard sends the poster again. */
   repeatDays: number;
+  /**
+   * Days a friend has to stay in the channel before they count. 0 counts them
+   * the moment they join. Leaving at any point stops them counting.
+   */
+  holdDays: number;
   /** The poster: a path on this site — the default or an admin upload. */
   posterUrl: string;
   /**
@@ -60,6 +66,7 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   reward: "1 yillik Premium",
   rewardPrice: "365 000 so'm",
   repeatDays: 7,
+  holdDays: 3,
   posterUrl: DEFAULT_POSTER_URL,
   text: DEFAULT_REFERRAL_TEXT,
 };
@@ -69,6 +76,7 @@ export const CAPTION_LIMIT = 1024;
 
 export const GOAL_RANGE = { min: 1, max: 50 } as const;
 export const REPEAT_RANGE = { min: 1, max: 90 } as const;
+export const HOLD_RANGE = { min: 0, max: 30 } as const;
 
 const USERNAME = /^[A-Za-z][A-Za-z0-9_]{3,31}$/;
 
@@ -113,6 +121,7 @@ export function mergeReferralSettings(stored: unknown): ReferralSettings {
     reward: label(s.reward, d.reward),
     rewardPrice: label(s.rewardPrice, d.rewardPrice),
     repeatDays: int(s.repeatDays, REPEAT_RANGE, d.repeatDays),
+    holdDays: int(s.holdDays, HOLD_RANGE, d.holdDays),
     posterUrl:
       typeof s.posterUrl === "string" && s.posterUrl.startsWith("/") ? s.posterUrl : d.posterUrl,
     text: typeof s.text === "string" && s.text.trim() ? s.text : d.text,
@@ -127,6 +136,8 @@ export function escapeHtml(value: string): string {
 
 /** What the texts are made from. */
 export type TextSettings = Pick<ReferralSettings, "text" | "goal" | "contact" | "reward" | "rewardPrice">;
+/** The same, with the hold the progress lines explain. */
+export type CaptionSettings = TextSettings & Pick<ReferralSettings, "holdDays">;
 
 /** The admin's text as Telegram HTML: escaped, placeholders filled, **bold** kept. */
 export function promoHtml(settings: TextSettings): string {
@@ -152,15 +163,33 @@ function progress(count: number, goal: number): string {
   return `${count}/${goal}${count >= goal ? " ✅" : ""}`;
 }
 
+/**
+ * Where a student stands: friends who count, and friends in the channel who
+ * have not stayed long enough yet.
+ */
+export type Progress = { count: number; checking: number };
+
+/** "📊 Natijangiz: 2/5 · tekshiruvda: 3 ta" */
+function progressLine({ count, checking }: Progress, goal: number): string {
+  return `📊 Natijangiz: <b>${progress(count, goal)}</b>${checking > 0 ? ` · tekshiruvda: ${checking} ta` : ""}`;
+}
+
+/** The rule, said where the count is shown: only friends who stay count. */
+function holdRule(holdDays: number): string | null {
+  return holdDays > 0 ? `ℹ️ Do'stingiz kanalda kamida ${holdDays} kun qolsagina hisobga olinadi.` : null;
+}
+
 /** The poster's caption: the ad, then the student's progress, then their link. */
 export function posterCaption(
-  settings: TextSettings,
-  { count, link }: { count: number; link: string },
+  settings: CaptionSettings,
+  { count, checking = 0, link }: { count: number; checking?: number; link: string },
 ): string {
+  const rule = holdRule(settings.holdDays);
   return [
     promoHtml(settings),
     "",
-    `📊 Natijangiz: <b>${progress(count, settings.goal)}</b>`,
+    progressLine({ count, checking }, settings.goal),
+    ...(rule ? [rule] : []),
     "",
     "👇 Shaxsiy havolangiz:",
     escapeHtml(link),
@@ -168,9 +197,12 @@ export function posterCaption(
 }
 
 /** The longest caption these settings can produce, for the admin's check. */
-export function worstCaptionLength(settings: TextSettings): number {
+export function worstCaptionLength(settings: CaptionSettings): number {
   return visibleLength(
-    posterCaption(settings, { count: 999, link: "https://t.me/dn_ielts_reg_bot?start=ref_XXXXXXXXXXXX" }),
+    posterCaption(
+      { ...settings, holdDays: Math.max(settings.holdDays, 10) },
+      { count: 999, checking: 999, link: "https://t.me/dn_ielts_reg_bot?start=ref_XXXXXXXXXXXX" },
+    ),
   );
 }
 
@@ -232,28 +264,60 @@ export function contactKeyboard(contact: string) {
   return { inline_keyboard: [[{ text: `✉️ ${contact} ga yozish`, url: contactUrl(contact) }]] };
 }
 
-/** To the student, each time a friend joins through their link. */
-export function friendJoinedText({
+/**
+ * What happened to one of the student's friends:
+ * - joined: joined the channel through their link for the first time;
+ * - counted: has now stayed the hold, and counts;
+ * - returned: came back to the channel after leaving it;
+ * - left: left the channel, and no longer counts.
+ */
+export type FriendEvent = "joined" | "counted" | "returned" | "left";
+
+/** To the student, each time one of their friends joins, counts or leaves. */
+export function friendUpdateText({
+  event,
   friend,
   count,
+  checking,
   goal,
+  holdDays,
   reward,
   price,
-}: {
+}: Progress & {
+  event: FriendEvent;
   friend: string;
-  count: number;
   goal: number;
+  holdDays: number;
   reward: string;
   price: string;
 }): string {
-  const lines = [`🎉 <b>${escapeHtml(friend)}</b> sizning havolangiz orqali kanalga qo'shildi!`, ""];
-  if (count < goal) {
+  const who = `<b>${escapeHtml(friend)}</b>`;
+  const lines: string[] = [];
+  if (event === "joined") {
+    lines.push(`🎉 ${who} sizning havolangiz orqali kanalga qo'shildi!`, "");
+    if (holdDays > 0) lines.push(`⏳ U kanalda ${holdDays} kun qolsa, hisobga olinadi.`);
+  } else if (event === "returned") {
     lines.push(
-      `📊 Natijangiz: <b>${count}/${goal}</b>`,
-      `Yana ${goal - count} ta do'st qoldi — ${escapeHtml(reward)} (${escapeHtml(price)}) sizniki bo'ladi. Havolangiz: /taklif`,
+      holdDays > 0
+        ? `🔄 ${who} kanalga qaytdi. U kanalda ${holdDays} kun qolsa, yana hisobga olinadi.`
+        : `🔄 ${who} kanalga qaytdi va yana hisobga olindi.`,
+      "",
     );
+  } else if (event === "counted") {
+    lines.push(`✅ ${who} kanalda ${holdDays} kun qoldi va hisobga olindi!`, "");
   } else {
-    lines.push(`📊 Jami: <b>${count} ta do'st</b>`);
+    lines.push(`⚠️ ${who} kanaldan chiqib ketdi, shuning uchun hisobga olinmaydi.`, "");
+  }
+
+  if (count >= goal) {
+    lines.push(`📊 Jami: <b>${count} ta do'st</b>${checking > 0 ? ` · tekshiruvda: ${checking} ta` : ""}`);
+  } else {
+    lines.push(progressLine({ count, checking }, goal));
+    lines.push(
+      event === "left"
+        ? "Faqat kanalda qolgan do'stlar hisoblanadi."
+        : `Yana ${goal - count} ta do'st qoldi — ${escapeHtml(reward)} (${escapeHtml(price)}) sizniki bo'ladi. Havolangiz: /taklif`,
+    );
   }
   return lines.join("\n");
 }
@@ -289,11 +353,17 @@ export function goalReachedText({
 }
 
 export type FriendRow = { name: string | null; username: string | null };
+/** A friend still staying out the hold, with whole days to go (0: today). */
+export type CheckingRow = FriendRow & { daysLeft: number };
+
+/** A friend as the student would recognise them. */
+export function friendName(friend: FriendRow): string {
+  return friend.name?.trim() || (friend.username ? `@${friend.username}` : "Do'stingiz");
+}
 
 function friendLabel(friend: FriendRow): string {
-  const name = friend.name?.trim() || (friend.username ? `@${friend.username}` : "Do'stingiz");
   const handle = friend.username && friend.name?.trim() ? ` (@${friend.username})` : "";
-  return escapeHtml(`${name}${handle}`);
+  return escapeHtml(`${friendName(friend)}${handle}`);
 }
 
 /** The "📊 Natijam" reply. */
@@ -303,26 +373,48 @@ export function statsText({
   goal,
   contact,
   friends,
+  checking = [],
+  left = 0,
+  holdDays = 0,
   reward,
 }: {
   count: number;
+  /** Opened the link, not in the channel yet. */
   pending: number;
   goal: number;
   contact: string;
+  /** Friends who count (the first few). */
   friends: FriendRow[];
+  /** Friends in the channel who have not stayed long enough yet. */
+  checking?: CheckingRow[];
+  /** Friends who joined and then left. */
+  left?: number;
+  holdDays?: number;
   reward: string;
 }): string {
   const lines = [
     "📊 <b>Taklif natijangiz</b>",
     "",
-    `✅ Kanalga qo'shilgan do'stlar: <b>${progress(count, goal)}</b>`,
+    `✅ Hisobga olingan do'stlar: <b>${progress(count, goal)}</b>`,
   ];
-  if (pending > 0) lines.push(`⏳ Havolani ochgan, lekin hali qo'shilmaganlar: ${pending}`);
+  if (checking.length > 0) {
+    lines.push(`⏳ Tekshiruvda: ${checking.length} ta — kanalda ${holdDays} kun qolgach hisobga olinadi`);
+  }
+  if (pending > 0) lines.push(`🔗 Havolani ochgan, lekin hali qo'shilmaganlar: ${pending}`);
+  if (left > 0) lines.push(`🚪 Kanaldan chiqib ketganlar: ${left} ta (hisobga olinmaydi)`);
   if (friends.length) {
-    lines.push("", "Qo'shilganlar:");
+    lines.push("", "Hisobga olinganlar:");
     friends.forEach((friend, i) => lines.push(`${i + 1}. ${friendLabel(friend)}`));
     if (count > friends.length) lines.push(`… va yana ${count - friends.length} ta`);
   }
+  if (checking.length) {
+    lines.push("", "Tekshiruvda:");
+    checking.slice(0, 30).forEach((friend, i) =>
+      lines.push(`${i + 1}. ${friendLabel(friend)} — ${friend.daysLeft > 0 ? `yana ${friend.daysLeft} kun` : "bugun"}`),
+    );
+    if (checking.length > 30) lines.push(`… va yana ${checking.length - 30} ta`);
+  }
+  if (holdDays > 0) lines.push("", holdRule(holdDays)!);
   lines.push(
     "",
     count >= goal

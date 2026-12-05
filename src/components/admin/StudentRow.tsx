@@ -20,9 +20,16 @@ export type StudentRowData = {
   joined: string;
   lastSeen: string | null;
   referralCode: string | null;
-  /** Friends who joined the channel through the student's referral link. */
+  /** Friends who joined the channel through the student's link and count. */
   invited: number;
-  invitedFriends: Array<{ name: string | null; username: string | null; joined: string | null }>;
+  /** Friends in the channel who have not stayed the hold yet. */
+  checking: number;
+  invitedFriends: Array<{
+    name: string | null;
+    username: string | null;
+    joined: string | null;
+    state: "counted" | "checking" | "left";
+  }>;
 };
 
 const PLAN_TINT: Record<StudentRowData["plan"], string> = {
@@ -39,10 +46,13 @@ const PLAN_TINT: Record<StudentRowData["plan"], string> = {
 export function StudentRow({
   student,
   referralGoal,
+  referralHoldDays,
 }: {
   student: StudentRowData;
   /** Friends needed for the referral reward, to mark who has reached it. */
   referralGoal: number;
+  /** Days a friend has to stay in the channel before they count. */
+  referralHoldDays: number;
 }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(student);
@@ -125,15 +135,16 @@ export function StudentRow({
           </p>
         </div>
 
-        {student.invited > 0 && (
+        {(student.invited > 0 || student.checking > 0) && (
           <span
-            title={`${student.invited} friend${student.invited === 1 ? "" : "s"} joined the channel through their referral link`}
+            title={`${student.invited} friend${student.invited === 1 ? "" : "s"} joined the channel through their referral link and stayed${student.checking ? `; ${student.checking} more still within the first ${referralHoldDays} days` : ""}`}
             className={cn(
               "rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.08em] tabular-nums",
               reachedGoal ? "bg-ok-soft text-ok" : "bg-surface-alt text-ink-muted",
             )}
           >
             {student.invited}/{referralGoal} INVITED
+            {student.checking > 0 ? ` · +${student.checking} WAITING` : ""}
           </span>
         )}
 
@@ -225,10 +236,13 @@ export function StudentRow({
             Unlimited full mocks
           </label>
 
-          {(student.invited > 0 || student.referralCode) && (
+          {(student.invitedFriends.length > 0 || student.referralCode) && (
             <div className="rounded-lg bg-white p-3 text-[12px] text-ink-muted sm:col-span-2 lg:col-span-4">
               <p className="font-bold text-ink">
-                Referral programme: {student.invited} of {referralGoal} friends joined
+                Referral programme: {student.invited} of {referralGoal} friends count
+                {student.checking > 0
+                  ? ` · ${student.checking} joined less than ${referralHoldDays} day${referralHoldDays === 1 ? "" : "s"} ago`
+                  : ""}
                 {student.referralCode ? (
                   <span className="font-normal text-ink-subtle"> · code {student.referralCode}</span>
                 ) : null}
@@ -249,6 +263,11 @@ export function StudentRow({
                         </a>
                       ) : null}
                       {friend.joined ? <span className="text-ink-subtle"> · joined {friend.joined}</span> : null}
+                      {friend.state !== "counted" ? (
+                        <span className={cn("ml-1.5 font-bold", friend.state === "left" ? "text-bad" : "text-ink-subtle")}>
+                          {friend.state === "left" ? "left the channel" : "waiting"}
+                        </span>
+                      ) : null}
                     </li>
                   ))}
                 </ol>

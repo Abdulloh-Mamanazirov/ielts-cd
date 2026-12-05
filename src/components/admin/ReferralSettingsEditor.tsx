@@ -75,9 +75,10 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
       <p className="mt-1.5 max-w-[70ch] text-[13px] leading-relaxed text-ink-muted">
         The bot sends each student a poster with their own invite link: after they register, when they
         sign in or open the dashboard (at most once every few days), and whenever they send /taklif. A
-        friend counts when they open the link, were not in the channel before, and join it. When enough
-        friends have joined, the bot tells the student to send a screenshot; you then grant the reward in
-        Students, where each student shows how many friends they invited.
+        friend counts when they open the link, were not in the channel before, join it, and stay for the
+        days set below; a friend who leaves stops counting, and the student is told. When enough friends
+        count, the bot tells the student to send a screenshot; you then grant the reward in Students,
+        where each student shows how many friends they invited.
       </p>
 
       <div className="mt-5 flex items-start justify-between gap-6 border-b border-rule pb-4">
@@ -192,6 +193,24 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 On sign-in or opening the dashboard.
               </span>
             </label>
+            <label className="block text-[13px] font-semibold text-ink">
+              Friends must stay
+              <span className="mt-1.5 flex items-center gap-2">
+                <input
+                  className={cn(field, "mt-0")}
+                  type="number"
+                  min={0}
+                  max={30}
+                  value={settings.holdDays}
+                  onChange={(e) => setSettings({ ...settings, holdDays: Number(e.target.value) })}
+                />
+                <span className="text-[13px] font-normal text-ink-muted">days</span>
+              </span>
+              <span className="mt-1 block text-xs font-normal text-ink-subtle">
+                In the channel before they count, so joining and leaving again earns nothing. 0 counts them
+                at once.
+              </span>
+            </label>
           </div>
 
           <label className="block text-[13px] font-semibold text-ink">
@@ -244,7 +263,7 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 className="whitespace-pre-wrap break-words px-3 py-2.5 text-[13px] leading-snug text-ink [&_b]:font-bold"
                 // Our own escaped text with <b> added: see promoHtml.
                 dangerouslySetInnerHTML={{
-                  __html: posterCaption(settings, { count: 2, link: SAMPLE_LINK }),
+                  __html: posterCaption(settings, { count: 2, checking: 1, link: SAMPLE_LINK }),
                 }}
               />
             </div>

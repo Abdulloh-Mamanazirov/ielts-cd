@@ -112,13 +112,17 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       lastLoginAt: true,
       referralCode: true,
       referrals: {
-        where: { status: "JOINED" },
+        where: { status: { in: ["JOINED", "LEFT"] } },
         orderBy: { joinedAt: "asc" },
-        take: 50,
-        select: { name: true, username: true, joinedAt: true },
+        take: 60,
+        select: { name: true, username: true, joinedAt: true, status: true, countedAt: true },
       },
       _count: {
-        select: { attempts: true, fullMocks: true, referrals: { where: { status: "JOINED" } } },
+        select: {
+          attempts: true,
+          fullMocks: true,
+          referrals: { where: { status: "JOINED", countedAt: { not: null } } },
+        },
       },
     },
   });
@@ -139,10 +143,12 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
     lastSeen: entry.lastLoginAt ? entry.lastLoginAt.toLocaleDateString() : null,
     referralCode: entry.referralCode,
     invited: entry._count.referrals,
+    checking: entry.referrals.filter((friend) => friend.status === "JOINED" && !friend.countedAt).length,
     invitedFriends: entry.referrals.map((friend) => ({
       name: friend.name,
       username: friend.username,
       joined: friend.joinedAt ? friend.joinedAt.toLocaleDateString() : null,
+      state: friend.status === "LEFT" ? "left" : friend.countedAt ? "counted" : "checking",
     })),
   }));
 
@@ -186,7 +192,12 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       ) : (
         <ul className="space-y-px bg-rule">
           {rows.map((row) => (
-            <StudentRow key={row.id} student={row} referralGoal={referral.goal} />
+            <StudentRow
+              key={row.id}
+              student={row}
+              referralGoal={referral.goal}
+              referralHoldDays={referral.holdDays}
+            />
           ))}
         </ul>
       )}

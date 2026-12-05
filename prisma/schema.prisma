@@ -435,40 +435,47 @@ model Testimonial {
 /// Where a Telegram sign-up has got to. One row per chat, deleted once the
 /// account exists, so an abandoned registration leaves nothing behind.
 model TelegramRegistration {
-  telegramId String   @id
+  telegramId  String    @id
   /// NAME -> STUDENT -> PHONE -> done.
-  step       String   @default("NAME")
-  fullName   String?
-  isStudent  Boolean?
-  username   String?
+  step        String    @default("NAME")
+  fullName    String?
+  isStudent   Boolean?
+  username    String?
   /// Where to send them once they are in — an event's join page, say. The
   /// bot's deep link carries it, and registration takes several messages, so
   /// it has to be kept somewhere in between.
-  returnTo   String?
+  returnTo    String?
   /// When the platform video went out: a newcomer gets it once, on their
   /// first /start, so the row now starts there (step JOIN) for those who
   /// still have to join the channel.
   introSentAt DateTime?
-  updatedAt  DateTime @updatedAt
+  updatedAt   DateTime  @updatedAt
 }
 
 /// A friend who opened the bot through a student's referral link.
 ///
 /// One row per Telegram account, ever, so a friend can be counted for one
 /// student only. Only a friend who was not in the channel when they opened the
-/// link can count, and only once they have joined it.
+/// link can count, and only once they have joined it and stayed for the
+/// programme's hold. Leaving stops them counting; coming back starts the hold
+/// again.
 model Referral {
-  id         String         @id @default(cuid())
-  referrerId String
-  referrer   User           @relation(fields: [referrerId], references: [id], onDelete: Cascade)
-  telegramId String         @unique
-  username   String?
-  name       String?
-  status     ReferralStatus @default(PENDING)
+  id          String         @id @default(cuid())
+  referrerId  String
+  referrer    User           @relation(fields: [referrerId], references: [id], onDelete: Cascade)
+  telegramId  String         @unique
+  username    String?
+  name        String?
+  status      ReferralStatus @default(PENDING)
   /// First time they joined the channel through the link.
-  joinedAt   DateTime?
-  createdAt  DateTime       @default(now())
-  updatedAt  DateTime       @updatedAt
+  joinedAt    DateTime?
+  /// When their current stay in the channel began; reset when they rejoin.
+  memberSince DateTime?
+  /// When they started counting for the student: after staying in the channel
+  /// for the programme's `holdDays`. Cleared when they leave.
+  countedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
 
   @@index([referrerId, status])
 }

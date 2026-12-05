@@ -14,13 +14,16 @@ import {
 import { sendIntroVideo } from "./intro-video";
 import {
   contactKeyboard,
-  friendJoinedText,
+  friendName,
+  friendUpdateText,
   goalReachedText,
   introShareCaption,
   mergeReferralSettings,
   posterCaption,
   posterKeyboard,
   statsText,
+  type FriendEvent,
+  type Progress,
   type ReferralSettings,
 } from "./referral-settings";
 
@@ -86,9 +89,21 @@ export async function ensureReferralCode(userId: string): Promise<string> {
 }
 
 // --- counting -------------------------------------------------------------------------
+//
+// A friend in the channel (JOINED) counts once `countedAt` is set: right away
+// when the programme has no hold, otherwise when `confirmDueReferrals` finds
+// they have stayed `holdDays` since `memberSince`. Leaving (LEFT) clears both,
+// so coming back starts the hold again.
 
-export function joinedCount(referrerId: string): Promise<number> {
-  return prisma.referral.count({ where: { referrerId, status: "JOINED" } });
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Friends who count for the student, and friends still staying out the hold. */
+export async function referralProgress(referrerId: string): Promise<Progress> {
+  const [count, checking] = await Promise.all([
+    prisma.referral.count({ where: { referrerId, status: "JOINED", countedAt: { not: null } } }),
+    prisma.referral.count({ where: { referrerId, status: "JOINED", countedAt: null } }),
+  ]);
+  return { count, checking };
 }
 
 /**
@@ -138,7 +153,8 @@ export async function recordReferralVisit({
 
 /**
  * The friend is in the channel now (they tapped "Qo'shildim", or Telegram
- * reported the join). Counts once; the first time, the student is told.
+ * reported the join). With no hold they count at once; otherwise their stay
+ * starts now. The student hears about it either way.
  */
 export async function creditReferral({
   telegramId,
@@ -152,31 +168,79 @@ export async function creditReferral({
   const referral = await prisma.referral.findUnique({ where: { telegramId } });
   if (!referral || referral.status === "JOINED") return;
 
+  const settings = await loadReferralSettings();
+  const now = new Date();
   // The tap and Telegram's own notice can arrive together; the status
   // condition lets exactly one of them through.
   const moved = await prisma.referral.updateMany({
     where: { id: referral.id, status: { in: ["PENDING", "LEFT"] } },
     data: {
       status: "JOINED",
-      joinedAt: referral.joinedAt ?? new Date(),
+      joinedAt: referral.joinedAt ?? now,
+      memberSince: now,
+      countedAt: settings.holdDays === 0 ? now : null,
       ...(username ? { username } : {}),
       ...(name ? { name } : {}),
     },
   });
-  // Coming back after leaving restores the count without another message.
-  if (moved.count === 0 || referral.joinedAt) return;
+  if (moved.count === 0) return;
 
-  const handle = username || referral.username;
-  const friend = name || referral.name || (handle ? `@${handle}` : "Do'stingiz");
-  await notifyReferrer(referral.referrerId, friend);
+  const friend = friendName({ name: name || referral.name, username: username || referral.username });
+  await notifyReferrer(referral.referrerId, friend, referral.joinedAt ? "returned" : "joined");
 }
 
-/** The friend left the channel: they stop counting until they come back. */
+/** The friend left the channel: they stop counting, and the student is told. */
 export async function markReferralLeft(telegramId: string): Promise<void> {
-  await prisma.referral.updateMany({
-    where: { telegramId, status: "JOINED" },
-    data: { status: "LEFT" },
+  const referral = await prisma.referral.findUnique({ where: { telegramId } });
+  if (!referral || referral.status !== "JOINED") return;
+  const moved = await prisma.referral.updateMany({
+    where: { id: referral.id, status: "JOINED" },
+    data: { status: "LEFT", memberSince: null, countedAt: null },
   });
+  if (moved.count === 1) await notifyReferrer(referral.referrerId, friendName(referral), "left");
+}
+
+/**
+ * Friends who have stayed in the channel for the hold start counting, after
+ * a fresh look at the channel: one who has gone without Telegram telling us
+ * is marked as having left instead. Runs every few minutes (see
+ * instrumentation.ts) and before a student's progress is shown; the
+ * conditional update means two runs at once count a friend once.
+ */
+export async function confirmDueReferrals(referrerId?: string): Promise<number> {
+  if (!botConfigured()) return 0;
+  const settings = await loadReferralSettings();
+  if (!settings.enabled) return 0;
+
+  const due = await prisma.referral.findMany({
+    where: {
+      status: "JOINED",
+      countedAt: null,
+      memberSince: { lte: new Date(Date.now() - settings.holdDays * DAY_MS) },
+      ...(referrerId ? { referrerId } : {}),
+    },
+    orderBy: { memberSince: "asc" },
+    take: 100,
+  });
+
+  let counted = 0;
+  for (const referral of due) {
+    const state = await channelStatus(referral.telegramId);
+    if (state === "unknown") continue; // Telegram did not say: try again next time
+    if (state === "left") {
+      await markReferralLeft(referral.telegramId);
+      continue;
+    }
+    const moved = await prisma.referral.updateMany({
+      where: { id: referral.id, status: "JOINED", countedAt: null },
+      data: { countedAt: new Date() },
+    });
+    if (moved.count === 1) {
+      counted++;
+      await notifyReferrer(referral.referrerId, friendName(referral), "counted");
+    }
+  }
+  return counted;
 }
 
 /**
@@ -184,23 +248,18 @@ export async function markReferralLeft(telegramId: string): Promise<void> {
  * count is used for the reward. A friend Telegram says has gone stops
  * counting; one it will not answer about keeps counting.
  */
-async function verifiedJoinedCount(referrerId: string): Promise<number> {
-  const joined = await prisma.referral.findMany({
-    where: { referrerId, status: "JOINED" },
+async function verifiedCount(referrerId: string): Promise<number> {
+  const counted = await prisma.referral.findMany({
+    where: { referrerId, status: "JOINED", countedAt: { not: null } },
     select: { telegramId: true },
   });
-  const states = await Promise.all(joined.map((row) => channelStatus(row.telegramId)));
-  const gone = joined.filter((_, i) => states[i] === "left").map((row) => row.telegramId);
-  if (gone.length) {
-    await prisma.referral.updateMany({
-      where: { telegramId: { in: gone }, status: "JOINED" },
-      data: { status: "LEFT" },
-    });
-  }
-  return joined.length - gone.length;
+  const states = await Promise.all(counted.map((row) => channelStatus(row.telegramId)));
+  const gone = counted.filter((_, i) => states[i] === "left");
+  for (const row of gone) await markReferralLeft(row.telegramId);
+  return counted.length - gone.length;
 }
 
-async function notifyReferrer(referrerId: string, friend: string): Promise<void> {
+async function notifyReferrer(referrerId: string, friend: string, event: FriendEvent): Promise<void> {
   const settings = await loadReferralSettings();
   if (!settings.enabled) return;
 
@@ -210,10 +269,10 @@ async function notifyReferrer(referrerId: string, friend: string): Promise<void>
   });
   if (!referrer?.telegramId) return;
 
-  let count = await joinedCount(referrerId);
-  if (count >= settings.goal && !referrer.referralGoalAt) {
-    count = await verifiedJoinedCount(referrerId);
-    if (count >= settings.goal) {
+  const progress = await referralProgress(referrerId);
+  if (event !== "left" && progress.count >= settings.goal && !referrer.referralGoalAt) {
+    progress.count = await verifiedCount(referrerId);
+    if (progress.count >= settings.goal) {
       // Once per student: the message they screenshot is not sent twice.
       const claimed = await prisma.user.updateMany({
         where: { id: referrerId, referralGoalAt: null },
@@ -239,29 +298,56 @@ async function notifyReferrer(referrerId: string, friend: string): Promise<void>
 
   await sendMessage(
     referrer.telegramId,
-    friendJoinedText({ friend, count, goal: settings.goal, reward: settings.reward, price: settings.rewardPrice }),
+    friendUpdateText({
+      event,
+      friend,
+      ...progress,
+      goal: settings.goal,
+      holdDays: settings.holdDays,
+      reward: settings.reward,
+      price: settings.rewardPrice,
+    }),
   );
 }
 
 /** The "📊 Natijam" reply for a student. */
 export async function referralStatsMessage(userId: string): Promise<string> {
+  // Anyone whose stay has just ended counts in what the student is about to see.
+  await confirmDueReferrals(userId);
   const settings = await loadReferralSettings();
-  const [count, pending, friends] = await Promise.all([
-    joinedCount(userId),
+  const [count, pending, left, friends, checking] = await Promise.all([
+    prisma.referral.count({ where: { referrerId: userId, status: "JOINED", countedAt: { not: null } } }),
     prisma.referral.count({ where: { referrerId: userId, status: "PENDING" } }),
+    prisma.referral.count({ where: { referrerId: userId, status: "LEFT" } }),
     prisma.referral.findMany({
-      where: { referrerId: userId, status: "JOINED" },
-      orderBy: { joinedAt: "asc" },
+      where: { referrerId: userId, status: "JOINED", countedAt: { not: null } },
+      orderBy: { countedAt: "asc" },
       take: 30,
       select: { name: true, username: true },
     }),
+    prisma.referral.findMany({
+      where: { referrerId: userId, status: "JOINED", countedAt: null },
+      orderBy: { memberSince: "asc" },
+      select: { name: true, username: true, memberSince: true },
+    }),
   ]);
+  const now = Date.now();
   return statsText({
     count,
     pending,
+    left,
     goal: settings.goal,
     contact: settings.contact,
     friends,
+    checking: checking.map((friend) => ({
+      name: friend.name,
+      username: friend.username,
+      daysLeft: Math.max(
+        0,
+        Math.ceil(((friend.memberSince?.getTime() ?? now) + settings.holdDays * DAY_MS - now) / DAY_MS),
+      ),
+    })),
+    holdDays: settings.holdDays,
     reward: settings.reward,
   });
 }
@@ -294,7 +380,7 @@ export async function sendReferralPoster(
 
   const code = await ensureReferralCode(userId);
   const link = referralLink(code);
-  const caption = posterCaption(settings, { count: await joinedCount(userId), link });
+  const caption = posterCaption(settings, { ...(await referralProgress(userId)), link });
   const keyboard = posterKeyboard(link);
 
   const url = /^https?:\/\//.test(settings.posterUrl)

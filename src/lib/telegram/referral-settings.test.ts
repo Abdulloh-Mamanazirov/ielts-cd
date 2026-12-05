@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import {
   CAPTION_LIMIT,
   DEFAULT_REFERRAL_SETTINGS,
-  friendJoinedText,
+  friendUpdateText,
   goalReachedText,
   introShareCaption,
   introWelcomeCaption,
@@ -102,17 +102,48 @@ describe("referral messages", () => {
 
   it("counts down to the goal, then congratulates once with the name and code", () => {
     const reward = { reward: "1 yillik Premium", price: "365 000 so'm" };
+    const now = { event: "joined" as const, holdDays: 0, checking: 0, goal: 5, ...reward };
     assert.match(
-      friendJoinedText({ friend: "Ali <b>", count: 3, goal: 5, ...reward }),
+      friendUpdateText({ ...now, friend: "Ali <b>", count: 3 }),
       /Ali &lt;b&gt;[^]*\n\n[^]*3\/5[^]*\nYana 2 ta do'st qoldi — 1 yillik Premium \(365 000 so'm\)/,
     );
-    assert.match(friendJoinedText({ friend: "Ali", count: 7, goal: 5, ...reward }), /Jami: <b>7 ta do'st<\/b>/);
+    assert.match(friendUpdateText({ ...now, friend: "Ali", count: 7 }), /Jami: <b>7 ta do'st<\/b>/);
     const goal = goalReachedText({ goal: 5, contact: "@DavronbekNabiev", fullName: "Vali & Co", code: "Ab3dE9xQ", ...reward });
     assert.match(goal, /5 ta do'stingiz/);
     assert.match(goal, /1 yillik Premium \(365 000 so'm qiymatida\)/);
     assert.match(goal, /@DavronbekNabiev ga yuboring/);
     assert.match(goal, /Vali &amp; Co/);
     assert.match(goal, /Ab3dE9xQ/);
+  });
+
+  it("counts a friend only after they have stayed, and says so", () => {
+    const base = { friend: "Ali", goal: 5, holdDays: 3, reward: "1 yillik Premium", price: "365 000 so'm" };
+    const joined = friendUpdateText({ ...base, event: "joined", count: 1, checking: 2 });
+    assert.match(joined, /Ali<\/b> sizning havolangiz orqali kanalga qo'shildi/);
+    assert.match(joined, /U kanalda 3 kun qolsa, hisobga olinadi/);
+    assert.match(joined, /Natijangiz: <b>1\/5<\/b> · tekshiruvda: 2 ta/);
+    const counted = friendUpdateText({ ...base, event: "counted", count: 2, checking: 1 });
+    assert.match(counted, /Ali<\/b> kanalda 3 kun qoldi va hisobga olindi/);
+    assert.match(counted, /Yana 3 ta do'st qoldi/);
+    const left = friendUpdateText({ ...base, event: "left", count: 1, checking: 0 });
+    assert.match(left, /kanaldan chiqib ketdi, shuning uchun hisobga olinmaydi/);
+    assert.match(left, /Natijangiz: <b>1\/5<\/b>\nFaqat kanalda qolgan do'stlar hisoblanadi/);
+    assert.match(
+      friendUpdateText({ ...base, event: "returned", count: 1, checking: 1 }),
+      /kanalga qaytdi. U kanalda 3 kun qolsa, yana hisobga olinadi/,
+    );
+    assert.match(
+      friendUpdateText({ ...base, holdDays: 0, event: "returned", count: 2, checking: 0 }),
+      /kanalga qaytdi va yana hisobga olindi/,
+    );
+
+    const settings = { ...DEFAULT_REFERRAL_SETTINGS };
+    const caption = posterCaption(settings, { count: 1, checking: 2, link });
+    assert.match(caption, /Natijangiz: <b>1\/5<\/b> · tekshiruvda: 2 ta\nℹ️ Do'stingiz kanalda kamida 3 kun qolsagina hisobga olinadi/);
+    assert.doesNotMatch(posterCaption({ ...settings, holdDays: 0 }, { count: 1, link }), /qolsagina|tekshiruvda/);
+    assert.equal(mergeReferralSettings({}).holdDays, 3);
+    assert.equal(mergeReferralSettings({ holdDays: 0 }).holdDays, 0);
+    assert.equal(mergeReferralSettings({ holdDays: 31 }).holdDays, 3);
   });
 
   it("lists the friends who joined on the progress screen", () => {
@@ -131,6 +162,24 @@ describe("referral messages", () => {
     assert.match(text, /hali qo'shilmaganlar: 1/);
     assert.match(text, /1\. Ali \(@ali\)\n2\. @vali/);
     assert.match(text, /Yana 3 ta do'st kerak — 1 yillik Premium sizni kutmoqda/);
+    const held = statsText({
+      count: 1,
+      pending: 0,
+      left: 2,
+      holdDays: 3,
+      goal: 5,
+      contact: "@m",
+      friends: [{ name: "Ali", username: null }],
+      checking: [
+        { name: "Vali", username: "vali", daysLeft: 2 },
+        { name: null, username: "soli", daysLeft: 0 },
+      ],
+      reward: "1 yillik Premium",
+    });
+    assert.match(held, /Hisobga olingan do'stlar: <b>1\/5<\/b>/);
+    assert.match(held, /Tekshiruvda: 2 ta — kanalda 3 kun qolgach hisobga olinadi/);
+    assert.match(held, /Kanaldan chiqib ketganlar: 2 ta/);
+    assert.match(held, /Tekshiruvda:\n1\. Vali \(@vali\) — yana 2 kun\n2\. @soli — bugun/);
     assert.match(
       statsText({ count: 5, pending: 0, goal: 5, contact: "@m", friends: [], reward: "1 yillik Premium" }),
       /Maqsadga erishdingiz! 1 yillik Premium olish uchun/,

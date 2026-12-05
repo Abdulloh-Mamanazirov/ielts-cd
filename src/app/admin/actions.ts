@@ -22,6 +22,7 @@ import {
   CAPTION_LIMIT,
   DEFAULT_POSTER_URL,
   GOAL_RANGE,
+  HOLD_RANGE,
   normalizeContact,
   REPEAT_RANGE,
   worstCaptionLength,
@@ -1297,6 +1298,11 @@ const referralSettingsSchema = z.object({
     .int()
     .min(REPEAT_RANGE.min, `Repeat every ${REPEAT_RANGE.min}–${REPEAT_RANGE.max} days`)
     .max(REPEAT_RANGE.max, `Repeat every ${REPEAT_RANGE.min}–${REPEAT_RANGE.max} days`),
+  holdDays: z
+    .number()
+    .int()
+    .min(HOLD_RANGE.min, `Friends must stay ${HOLD_RANGE.min}–${HOLD_RANGE.max} days`)
+    .max(HOLD_RANGE.max, `Friends must stay ${HOLD_RANGE.min}–${HOLD_RANGE.max} days`),
   // Telegram fetches the poster from this site, so it has to live here.
   posterUrl: z
     .string()
