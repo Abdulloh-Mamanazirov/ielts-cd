@@ -57,6 +57,23 @@ async function callDetailed<T>(method: string, body: unknown): Promise<CallResul
   }
 }
 
+/** The same, for a multipart upload (a video Telegram does not have yet). */
+async function callForm<T>(method: string, form: FormData): Promise<CallResult<T>> {
+  try {
+    const response = await fetch(`${API}/bot${token()}/${method}`, {
+      method: "POST",
+      body: form,
+      cache: "no-store",
+    });
+    const data = (await response.json()) as { ok: boolean; result?: T; error_code?: number };
+    return data.ok
+      ? { result: data.result ?? null, errorCode: null }
+      : { result: null, errorCode: data.error_code ?? response.status };
+  } catch {
+    return { result: null, errorCode: null };
+  }
+}
+
 async function call<T>(method: string, body: unknown): Promise<T | null> {
   return (await callDetailed<T>(method, body)).result;
 }
@@ -95,6 +112,51 @@ export async function sendPhoto(
     parse_mode: "HTML",
     ...(keyboard ? { reply_markup: keyboard } : {}),
   });
+}
+
+export type SentVideo = {
+  video?: { file_id: string; cover?: Array<{ file_id: string }> };
+};
+
+/**
+ * A video: a file_id Telegram already has, or the bytes to upload (Telegram
+ * fetches nothing over 20 MB by URL, so a long video is uploaded once and
+ * reused by file_id). `cover` is the picture shown before it plays.
+ */
+export async function sendVideo(
+  chatId: string,
+  video: string | Uint8Array,
+  options: {
+    caption: string;
+    keyboard?: Keyboard;
+    cover?: string | Uint8Array;
+    thumbnail?: Uint8Array;
+    width?: number;
+    height?: number;
+    duration?: number;
+  },
+): Promise<CallResult<SentVideo>> {
+  const form = new FormData();
+  form.set("chat_id", chatId);
+  form.set("caption", options.caption);
+  form.set("parse_mode", "HTML");
+  form.set("supports_streaming", "true");
+  if (options.width) form.set("width", String(options.width));
+  if (options.height) form.set("height", String(options.height));
+  if (options.duration) form.set("duration", String(options.duration));
+  if (options.keyboard) form.set("reply_markup", JSON.stringify(options.keyboard));
+  if (typeof video === "string") form.set("video", video);
+  else form.set("video", new Blob([new Uint8Array(video)], { type: "video/mp4" }), "dn-ielts.mp4");
+  if (typeof options.cover === "string") form.set("cover", options.cover);
+  else if (options.cover) {
+    form.set("cover", "attach://cover_file");
+    form.set("cover_file", new Blob([new Uint8Array(options.cover)], { type: "image/jpeg" }), "cover.jpg");
+  }
+  if (options.thumbnail) {
+    form.set("thumbnail", "attach://thumb_file");
+    form.set("thumb_file", new Blob([new Uint8Array(options.thumbnail)], { type: "image/jpeg" }), "thumb.jpg");
+  }
+  return callForm<SentVideo>("sendVideo", form);
 }
 
 /**

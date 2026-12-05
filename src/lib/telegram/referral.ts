@@ -11,10 +11,12 @@ import {
   sendPhoto,
   SITE_URL,
 } from "./bot";
+import { sendIntroVideo } from "./intro-video";
 import {
   contactKeyboard,
   friendJoinedText,
   goalReachedText,
+  introShareCaption,
   mergeReferralSettings,
   posterCaption,
   posterKeyboard,
@@ -340,6 +342,21 @@ export async function maybeSendReferralPoster(userId: string): Promise<void> {
     await sendReferralPoster(userId, settings);
   } catch (error) {
     console.error("[referral] poster not sent", error);
+  }
+}
+
+/** The platform video for a student to forward, captioned with their own link. */
+export async function sendShareVideo(userId: string, chatId: string): Promise<boolean> {
+  try {
+    const settings = await loadReferralSettings();
+    const code = await ensureReferralCode(userId);
+    return await sendIntroVideo(
+      chatId,
+      introShareCaption({ link: referralLink(code), reward: settings.reward, goal: settings.goal }),
+    );
+  } catch (error) {
+    console.error("[referral] video not sent", error);
+    return false;
   }
 }
 

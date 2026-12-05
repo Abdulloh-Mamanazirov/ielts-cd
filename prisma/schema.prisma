@@ -445,6 +445,10 @@ model TelegramRegistration {
   /// bot's deep link carries it, and registration takes several messages, so
   /// it has to be kept somewhere in between.
   returnTo   String?
+  /// When the platform video went out: a newcomer gets it once, on their
+  /// first /start, so the row now starts there (step JOIN) for those who
+  /// still have to join the channel.
+  introSentAt DateTime?
   updatedAt  DateTime @updatedAt
 }
 

@@ -6,9 +6,12 @@ import {
   DEFAULT_REFERRAL_SETTINGS,
   friendJoinedText,
   goalReachedText,
+  introShareCaption,
+  introWelcomeCaption,
   mergeReferralSettings,
   normalizeContact,
   posterCaption,
+  posterKeyboard,
   promoHtml,
   shareUrl,
   statsText,
@@ -74,8 +77,21 @@ describe("referral messages", () => {
     const html = promoHtml(DEFAULT_REFERRAL_SETTINGS);
     assert.match(html, /1 yillik Premiumni bepul oling/);
     assert.match(html, /<b>365 000 so'm tejaysiz!<\/b>/);
-    assert.match(html, /kuniga atigi 1 000 so'm/);
+    assert.doesNotMatch(html, /kuniga/);
+    assert.doesNotMatch(html, /cheksiz full mock/i);
+    assert.match(html, /Typing darslar va mashqlar/);
     assert.match(html, /@DavronbekNabiev ga yuboring/);
+  });
+
+  it("offers the platform video under the poster, and captions it with the student's link", () => {
+    assert.match(JSON.stringify(posterKeyboard(link)), /"callback_data":"intro_video"/);
+    const share = introShareCaption({ link, reward: "1 yillik Premium", goal: 5 });
+    assert.ok(share.endsWith(`👇 Havola:\n${link}`));
+    assert.match(share, /5 ta do'st = 1 yillik Premium bepul/);
+    const welcome = introWelcomeCaption({ needsJoin: true });
+    assert.match(welcome, /Qo'shildim/);
+    assert.doesNotMatch(introWelcomeCaption({ needsJoin: false }), /Qo'shildim/);
+    for (const c of [share, welcome]) assert.ok(visibleLength(c) <= CAPTION_LIMIT);
   });
 
   it("shares the link through Telegram's own share sheet", () => {

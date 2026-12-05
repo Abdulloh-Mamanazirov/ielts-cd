@@ -1,3 +1,5 @@
+import { after } from "next/server";
+
 import { prisma } from "@/lib/db";
 import {
   answerCallback,
@@ -11,6 +13,7 @@ import {
   sendMessage,
   type ChatMemberInfo,
 } from "@/lib/telegram/bot";
+import { claimIntro, introVideoAvailable, sendIntroVideo } from "@/lib/telegram/intro-video";
 import {
   creditReferral,
   loadReferralSettings,
@@ -19,8 +22,14 @@ import {
   REFERRAL_PAYLOAD,
   referralStatsMessage,
   sendReferralPosterNow,
+  sendShareVideo,
 } from "@/lib/telegram/referral";
-import { escapeHtml, STATS_CALLBACK } from "@/lib/telegram/referral-settings";
+import {
+  escapeHtml,
+  introWelcomeCaption,
+  STATS_CALLBACK,
+  VIDEO_CALLBACK,
+} from "@/lib/telegram/referral-settings";
 
 /**
  * The registration conversation, in Uzbek.
@@ -162,6 +171,23 @@ export async function POST(request: Request) {
     return ok();
   }
 
+  // "🎬 Platforma haqida video" under the poster: the video, captioned with
+  // the student's link so it can be forwarded. Sent after the reply, since
+  // the first send uploads the file and can take a while.
+  if (data === VIDEO_CALLBACK) {
+    if (update.callback_query) await answerCallback(update.callback_query.id);
+    if (!existing) {
+      await sendMessage(chatId, "Avval ro'yxatdan o'ting: /start");
+      return ok();
+    }
+    after(async () => {
+      if (!(await sendShareVideo(existing.id, chatId))) {
+        await sendMessage(chatId, "Video hozircha mavjud emas. Birozdan so'ng qayta urinib ko'ring.");
+      }
+    });
+    return ok();
+  }
+
   // /taklif: the poster and link again, whenever the student wants them.
   if (isInvite) {
     if (!existing) {
@@ -225,18 +251,19 @@ export async function POST(request: Request) {
    * to come back and say so — without the second there is nothing to press
    * after joining, and the conversation just stops.
    */
+  const joinKeyboard = {
+    inline_keyboard: [
+      [{ text: "📣 Kanalga o'tish", url: `https://t.me/${REQUIRED_CHANNEL.replace(/^@/, "")}` }],
+      [{ text: "✅ Qo'shildim", callback_data: "joined" }],
+    ],
+  };
   const askToJoin = async (again = false) =>
     sendMessage(
       chatId,
       again
         ? `Siz hali kanalga qo'shilmagansiz. Kanalga qo'shiling va <b>✅ Qo'shildim</b> tugmasini yana bosing.`
         : `👋 <b>DN IELTS</b> botiga xush kelibsiz!\n\nDavom etish uchun avval kanalimizga qo'shiling, so'ng <b>✅ Qo'shildim</b> tugmasini bosing.`,
-      {
-        inline_keyboard: [
-          [{ text: "📣 Kanalga o'tish", url: `https://t.me/${REQUIRED_CHANNEL.replace(/^@/, "")}` }],
-          [{ text: "✅ Qo'shildim", callback_data: "joined" }],
-        ],
-      },
+      joinKeyboard,
     );
 
   if (isStart) {
@@ -252,6 +279,24 @@ export async function POST(request: Request) {
           status,
         }),
       );
+    }
+    // First visit: the platform video, with the join buttons under it if they
+    // still have to join. Once per person; sent after the reply because the
+    // very first send uploads the file. If the video cannot go, the plain
+    // join message does.
+    if ((await introVideoAvailable()) && (await claimIntro({ telegramId, username, returnTo }))) {
+      const needsJoin = status === "left";
+      after(async () => {
+        let sent = false;
+        try {
+          sent = await sendIntroVideo(chatId, introWelcomeCaption({ needsJoin }), needsJoin ? joinKeyboard : undefined);
+        } catch (error) {
+          console.error("[telegram] intro video failed", error);
+        }
+        if (needsJoin && !sent) await askToJoin();
+        if (!needsJoin) await beginRegistration();
+      });
+      return ok();
     }
     if (status === "left") {
       await askToJoin();

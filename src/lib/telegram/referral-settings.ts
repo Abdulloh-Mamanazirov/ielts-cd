@@ -34,12 +34,12 @@ export type ReferralSettings = {
   text: string;
 };
 
-export const DEFAULT_POSTER_URL = "/referral/poster-1y.jpg";
+export const DEFAULT_POSTER_URL = "/referral/poster-1y-v2.jpg";
 
 export const DEFAULT_REFERRAL_TEXT = [
   "🎁 **Do'stlaringizni taklif qiling — {reward}ni bepul oling!**",
   "",
-  "💰 **{price} tejaysiz!** Premium bir yilga {price} turadi — kuniga atigi 1 000 so'm. {goal} ta do'stingiz kanalga qo'shilsa, u siz uchun mutlaqo bepul.",
+  "💰 **{price} tejaysiz!** Premium bir yilga {price} turadi. {goal} ta do'stingiz kanalga qo'shilsa, u siz uchun mutlaqo bepul.",
   "",
   "DN IELTS — Davronbek Nabievning IELTS platformasi: haqiqiy imtihon formatidagi Listening, Reading, Writing va Speaking testlari, darhol chiqadigan band ball va har bir javob tahlili.",
   "",
@@ -48,7 +48,7 @@ export const DEFAULT_REFERRAL_TEXT = [
   "2️⃣ Do'stingiz havola orqali botga kirib, kanalimizga qo'shiladi.",
   "3️⃣ {goal} ta do'stingiz qo'shilgach, natijangizni skrinshot qilib {contact} ga yuboring — {reward} sizniki!",
   "",
-  "💎 Premium: barcha Real Exam va Cambridge testlari hamda cheksiz full mock imtihonlar.",
+  "💎 Premium: barcha Real Exam va Cambridge testlari, Typing darslar va mashqlar.",
 ].join("\n");
 
 export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
@@ -184,14 +184,48 @@ export function shareUrl(link: string): string {
 
 /** The callback data of the poster's "my progress" button. */
 export const STATS_CALLBACK = "ref_stats";
+/** The callback data of the poster's "video" button. */
+export const VIDEO_CALLBACK = "intro_video";
 
 export function posterKeyboard(link: string) {
   return {
     inline_keyboard: [
       [{ text: "📤 Do'stlarga yuborish", url: shareUrl(link) }],
+      [{ text: "🎬 Platforma haqida video", callback_data: VIDEO_CALLBACK }],
       [{ text: "📊 Natijam", callback_data: STATS_CALLBACK }],
     ],
   };
+}
+
+/**
+ * The platform video for someone opening the bot for the first time. When
+ * they still have to join the channel, the join buttons go under it.
+ */
+export function introWelcomeCaption({ needsJoin }: { needsJoin: boolean }): string {
+  return [
+    "🎬 <b>DN IELTS platformasi bilan tanishing!</b>",
+    "",
+    "Davronbek Nabiev platformani ko'rsatib beradi: Listening, Reading, Writing va Speaking mock testlari, darhol chiqadigan band ball, xatolar tahlili va Typing darslari.",
+    "",
+    needsJoin
+      ? "Davom etish uchun kanalimizga qo'shiling, so'ng <b>✅ Qo'shildim</b> tugmasini bosing."
+      : "Ro'yxatdan o'tish uchun pastdagi savolga javob bering 👇",
+  ].join("\n");
+}
+
+/**
+ * The same video for a student to forward: the caption carries their own
+ * link, so a friend who watches it joins through them.
+ */
+export function introShareCaption({ link, reward, goal }: { link: string; reward: string; goal: number }): string {
+  return [
+    "🎬 <b>DN IELTS platformasi bilan tanishuv</b>",
+    "",
+    `Bu videoni do'stlaringizga yuboring! Ular pastdagi havola orqali botga kirib, kanalga qo'shilsa, sizga hisoblanadi: ${goal} ta do'st = ${escapeHtml(reward)} bepul.`,
+    "",
+    "👇 Havola:",
+    escapeHtml(link),
+  ].join("\n");
 }
 
 export function contactKeyboard(contact: string) {
