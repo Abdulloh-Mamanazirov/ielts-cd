@@ -4,9 +4,9 @@
  *
  * A student gets a poster with a personal link (t.me/<bot>?start=ref_<code>).
  * A friend who opens it and joins the channel through the bot counts for that
- * student once they have stayed in the channel for `holdDays` — joining for a
- * minute and leaving again counts for nothing. When enough friends count, the
- * bot congratulates the student and tells them to send a screenshot to the
+ * student (after `holdDays` in the channel, if the instructor sets one), and
+ * stops counting if they leave. When enough friends count, the bot
+ * congratulates the student and tells them to send a screenshot to the
  * instructor's account, who grants the year of Premium by hand.
  *
  * Settings live in `SiteSetting` under `referral` and are edited in
@@ -66,7 +66,9 @@ export const DEFAULT_REFERRAL_SETTINGS: ReferralSettings = {
   reward: "1 yillik Premium",
   rewardPrice: "365 000 so'm",
   repeatDays: 7,
-  holdDays: 3,
+  // Friends count the moment they join. The instructor tells students himself
+  // that friends should stay; a hold can be set in Admin → Settings.
+  holdDays: 0,
   posterUrl: DEFAULT_POSTER_URL,
   text: DEFAULT_REFERRAL_TEXT,
 };
@@ -136,8 +138,6 @@ export function escapeHtml(value: string): string {
 
 /** What the texts are made from. */
 export type TextSettings = Pick<ReferralSettings, "text" | "goal" | "contact" | "reward" | "rewardPrice">;
-/** The same, with the hold the progress lines explain. */
-export type CaptionSettings = TextSettings & Pick<ReferralSettings, "holdDays">;
 
 /** The admin's text as Telegram HTML: escaped, placeholders filled, **bold** kept. */
 export function promoHtml(settings: TextSettings): string {
@@ -179,17 +179,19 @@ function holdRule(holdDays: number): string | null {
   return holdDays > 0 ? `ℹ️ Do'stingiz kanalda kamida ${holdDays} kun qolsagina hisobga olinadi.` : null;
 }
 
-/** The poster's caption: the ad, then the student's progress, then their link. */
+/**
+ * The poster's caption: the ad, then the student's progress, then their link.
+ * The progress is the plain count; any stay the instructor asks of friends he
+ * explains himself, so the poster does not mention it.
+ */
 export function posterCaption(
-  settings: CaptionSettings,
-  { count, checking = 0, link }: { count: number; checking?: number; link: string },
+  settings: TextSettings,
+  { count, link }: { count: number; link: string },
 ): string {
-  const rule = holdRule(settings.holdDays);
   return [
     promoHtml(settings),
     "",
-    progressLine({ count, checking }, settings.goal),
-    ...(rule ? [rule] : []),
+    `📊 Natijangiz: <b>${progress(count, settings.goal)}</b>`,
     "",
     "👇 Shaxsiy havolangiz:",
     escapeHtml(link),
@@ -197,12 +199,9 @@ export function posterCaption(
 }
 
 /** The longest caption these settings can produce, for the admin's check. */
-export function worstCaptionLength(settings: CaptionSettings): number {
+export function worstCaptionLength(settings: TextSettings): number {
   return visibleLength(
-    posterCaption(
-      { ...settings, holdDays: Math.max(settings.holdDays, 10) },
-      { count: 999, checking: 999, link: "https://t.me/dn_ielts_reg_bot?start=ref_XXXXXXXXXXXX" },
-    ),
+    posterCaption(settings, { count: 999, link: "https://t.me/dn_ielts_reg_bot?start=ref_XXXXXXXXXXXX" }),
   );
 }
 

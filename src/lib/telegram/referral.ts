@@ -296,6 +296,10 @@ async function notifyReferrer(referrerId: string, friend: string, event: FriendE
     }
   }
 
+  // With no hold, a friend the check counts (one who joined while a hold was
+  // set) was announced when they joined: only the goal message is news.
+  if (event === "counted" && settings.holdDays === 0) return;
+
   await sendMessage(
     referrer.telegramId,
     friendUpdateText({
@@ -380,7 +384,7 @@ export async function sendReferralPoster(
 
   const code = await ensureReferralCode(userId);
   const link = referralLink(code);
-  const caption = posterCaption(settings, { ...(await referralProgress(userId)), link });
+  const caption = posterCaption(settings, { count: (await referralProgress(userId)).count, link });
   const keyboard = posterKeyboard(link);
 
   const url = /^https?:\/\//.test(settings.posterUrl)

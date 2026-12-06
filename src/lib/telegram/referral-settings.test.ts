@@ -137,13 +137,15 @@ describe("referral messages", () => {
       /kanalga qaytdi va yana hisobga olindi/,
     );
 
-    const settings = { ...DEFAULT_REFERRAL_SETTINGS };
-    const caption = posterCaption(settings, { count: 1, checking: 2, link });
-    assert.match(caption, /Natijangiz: <b>1\/5<\/b> · tekshiruvda: 2 ta\nℹ️ Do'stingiz kanalda kamida 3 kun qolsagina hisobga olinadi/);
-    assert.doesNotMatch(posterCaption({ ...settings, holdDays: 0 }, { count: 1, link }), /qolsagina|tekshiruvda/);
-    assert.equal(mergeReferralSettings({}).holdDays, 3);
-    assert.equal(mergeReferralSettings({ holdDays: 0 }).holdDays, 0);
-    assert.equal(mergeReferralSettings({ holdDays: 31 }).holdDays, 3);
+    // The poster is the plain count, whatever the hold: the instructor explains any stay himself.
+    for (const holdDays of [0, 3]) {
+      const caption = posterCaption(mergeReferralSettings({ ...DEFAULT_REFERRAL_SETTINGS, holdDays }), { count: 1, link });
+      assert.match(caption, /\n\n📊 Natijangiz: <b>1\/5<\/b>\n\n👇 Shaxsiy havolangiz:\n/);
+      assert.doesNotMatch(caption, /qolsagina|tekshiruvda/);
+    }
+    assert.equal(DEFAULT_REFERRAL_SETTINGS.holdDays, 0, "off unless the instructor sets one");
+    assert.equal(mergeReferralSettings({ holdDays: 3 }).holdDays, 3);
+    assert.equal(mergeReferralSettings({ holdDays: 31 }).holdDays, 0);
   });
 
   it("lists the friends who joined on the progress screen", () => {

@@ -75,8 +75,8 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
       <p className="mt-1.5 max-w-[70ch] text-[13px] leading-relaxed text-ink-muted">
         The bot sends each student a poster with their own invite link: after they register, when they
         sign in or open the dashboard (at most once every few days), and whenever they send /taklif. A
-        friend counts when they open the link, were not in the channel before, join it, and stay for the
-        days set below; a friend who leaves stops counting, and the student is told. When enough friends
+        friend counts when they open the link, were not in the channel before, and join it (and stay for
+        the days set below, if any); a friend who leaves stops counting, and the student is told. When enough friends
         count, the bot tells the student to send a screenshot; you then grant the reward in Students,
         where each student shows how many friends they invited.
       </p>
@@ -207,8 +207,8 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 <span className="text-[13px] font-normal text-ink-muted">days</span>
               </span>
               <span className="mt-1 block text-xs font-normal text-ink-subtle">
-                In the channel before they count, so joining and leaving again earns nothing. 0 counts them
-                at once.
+                In the channel before they count. 0 (the default) counts them at once. The poster never
+                mentions it; the bot&apos;s messages about each friend do.
               </span>
             </label>
           </div>
@@ -263,7 +263,7 @@ export function ReferralSettingsEditor({ initial }: { initial: ReferralSettings 
                 className="whitespace-pre-wrap break-words px-3 py-2.5 text-[13px] leading-snug text-ink [&_b]:font-bold"
                 // Our own escaped text with <b> added: see promoHtml.
                 dangerouslySetInnerHTML={{
-                  __html: posterCaption(settings, { count: 2, checking: 1, link: SAMPLE_LINK }),
+                  __html: posterCaption(settings, { count: 2, link: SAMPLE_LINK }),
                 }}
               />
             </div>
