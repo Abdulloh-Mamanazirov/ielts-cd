@@ -11,10 +11,14 @@ import { prisma } from "../src/lib/db";
  *   npm run showcase:import           # add and update, leave anything else alone
  *   npm run showcase:import -- --prune   # also delete rows the file does not name
  *
- * Rows are matched by student name, so a re-run corrects a transcription rather
- * than adding a second card. `displayOrder` is rewritten from the file's order
- * every time, which is the whole point: the page is meant to read in the order
- * the scans were handed over, not by band.
+ * A student can have more than one card: a first sitting and a One Skill
+ * Retake are two certificates, and both belong on the page. So a row is matched
+ * by student name and bands, which tells those apart, and a re-run that only
+ * swaps the scan or adds the handwritten note updates the card in place. A
+ * student with one entry in the file and one card on the site is matched by
+ * name alone, so a re-run corrects a misread band rather than adding a second
+ * card. `displayOrder` is rewritten from the file's order every time: the page
+ * reads in the file's order, never re-sorted by band.
  *
  * `--prune` is how the four placeholder students the seed writes for local
  * development get cleared off a real site. Without it nothing is deleted.
@@ -50,6 +54,25 @@ function optionalBand(value: unknown, where: string): number | null {
   return value === null || value === undefined ? null : band(value, where);
 }
 
+/**
+ * The overall band is the mean of the four, to the nearest half, with .25 and
+ * .75 rounding up. A form that disagrees with its own skills was misread.
+ */
+function checkOverall(row: Row, where: string) {
+  const skills = [row.listening, row.reading, row.writing, row.speaking];
+  if (skills.some((skill) => skill === null)) return;
+  const mean = (skills as number[]).reduce((sum, skill) => sum + skill, 0) / 4;
+  const expected = Math.round(mean * 2) / 2;
+  if (expected !== row.overallBand) {
+    throw new Error(`${where}: the skills average to ${expected}, not ${row.overallBand}`);
+  }
+}
+
+/** Name and bands: what tells two certificates of one student apart. */
+function identity(row: Pick<Row, "studentName" | "overallBand" | "listening" | "reading" | "writing" | "speaking">) {
+  return [row.studentName, row.overallBand, row.listening, row.reading, row.writing, row.speaking].join("|");
+}
+
 function parse(): Row[] {
   const raw = JSON.parse(readFileSync(resolve(FILE), "utf8"));
   const results = raw?.results;
@@ -77,7 +100,7 @@ function parse(): Row[] {
       throw new Error(`${where}: ${entry.testDate} is not a date`);
     }
 
-    return {
+    const row: Row = {
       studentName,
       overallBand: band(entry.overallBand, `${where}.overallBand`),
       listening: optionalBand(entry.listening, `${where}.listening`),
@@ -88,48 +111,81 @@ function parse(): Row[] {
       certificateUrl,
       testDate,
     };
+    checkOverall(row, where);
+    return row;
   });
 }
+
+const BAND_FIELDS = {
+  studentName: true,
+  overallBand: true,
+  listening: true,
+  reading: true,
+  writing: true,
+  speaking: true,
+} as const;
 
 async function main() {
   const prune = process.argv.includes("--prune");
   const rows = parse();
 
-  const names = new Set(rows.map((row) => row.studentName));
-  if (names.size !== rows.length) {
-    throw new Error("two results share a student name — rows are matched by name");
+  // The same certificate twice would make the matching below ambiguous.
+  const seen = new Set<string>();
+  const scans = new Set<string>();
+  for (const row of rows) {
+    if (seen.has(identity(row))) throw new Error(`${row.studentName} is listed twice with the same bands`);
+    seen.add(identity(row));
+    if (row.certificateUrl && scans.has(row.certificateUrl)) {
+      throw new Error(`${row.certificateUrl} is used by two results`);
+    }
+    if (row.certificateUrl) scans.add(row.certificateUrl);
+  }
+
+  const existing = await prisma.showcaseResult.findMany({
+    select: { id: true, ...BAND_FIELDS },
+    orderBy: { displayOrder: "asc" },
+  });
+  const claimed = new Set<string>();
+  const matches = new Map<number, string>();
+
+  // First the exact certificate: same student, same bands.
+  for (const [index, row] of rows.entries()) {
+    const match = existing.find((card) => !claimed.has(card.id) && identity(card) === identity(row));
+    if (match) {
+      claimed.add(match.id);
+      matches.set(index, match.id);
+    }
+  }
+
+  // Then a student with one card on either side, whose bands were corrected.
+  for (const [index, row] of rows.entries()) {
+    if (matches.has(index)) continue;
+    const inFile = rows.filter((other) => other.studentName === row.studentName);
+    const onSite = existing.filter((card) => card.studentName === row.studentName);
+    if (inFile.length === 1 && onSite.length === 1 && !claimed.has(onSite[0].id)) {
+      claimed.add(onSite[0].id);
+      matches.set(index, onSite[0].id);
+    }
   }
 
   let created = 0;
   let updated = 0;
 
   for (const [index, row] of rows.entries()) {
-    const existing = await prisma.showcaseResult.findFirst({
-      where: { studentName: row.studentName },
-      select: { id: true },
-    });
-
-    if (existing) {
-      await prisma.showcaseResult.update({
-        where: { id: existing.id },
-        data: { ...row, displayOrder: index, isVisible: true },
-      });
+    const data = { ...row, displayOrder: index, isVisible: true };
+    const id = matches.get(index);
+    if (id) {
+      await prisma.showcaseResult.update({ where: { id }, data });
       updated += 1;
-      continue;
+    } else {
+      await prisma.showcaseResult.create({ data });
+      created += 1;
     }
-
-    await prisma.showcaseResult.create({
-      data: { ...row, displayOrder: index, isVisible: true },
-    });
-    created += 1;
   }
 
   console.log(`ok    ${created} added, ${updated} updated, in file order`);
 
-  const others = await prisma.showcaseResult.findMany({
-    where: { studentName: { notIn: [...names] } },
-    select: { id: true, studentName: true },
-  });
+  const others = existing.filter((card) => !claimed.has(card.id));
 
   if (others.length === 0) {
     // Nothing else in the table, so the page reads exactly like the file.

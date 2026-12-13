@@ -1,5 +1,5 @@
 {
-  "$comment": "Real Test Report Forms from students of Davronbek Nabiev, in the order the scans were supplied. Loaded by `npm run showcase:import`, which is a deliberate one-off: /admin/showcase is the editor after that. Bands and dates are transcribed from the forms; the handwritten notes are transcribed as written, with spelling and punctuation tidied where the hand was hard to read.",
+  "$comment": "Real Test Report Forms from students of Davronbek Nabiev, best band first and, within a band, in the order the scans were supplied. A student with a first sitting and a One Skill Retake has a card for each. Loaded by `npm run showcase:import`, which is a deliberate one-off: /admin/showcase is the editor after that. Bands and dates are transcribed from the forms (a retake keeps the original test date, as the form does); the handwritten notes are transcribed as written, with spelling and punctuation tidied where the hand was hard to read.",
   "results": [
     {
       "studentName": "Shaxboz Ibroximjonov",
@@ -130,8 +130,8 @@
       "writing": 7,
       "speaking": 6.5,
       "testDate": "2026-08-08",
-      "certificateUrl": "/test-media/trf-12-bexzod-nurillayev.jpg",
-      "quoteEn": null
+      "certificateUrl": "/test-media/trf-12-bexzod-nurillayev-note.jpg",
+      "quoteEn": "Dear Davronbek Nabiev, thank you for everything that you tried to give us. I really appreciate your efforts, and I should admit that they were the key factors in my achievement. I'll never regret choosing you, because you were the best teacher I've ever met."
     },
     {
       "studentName": "Erkinjon Voxidjonov",
@@ -141,8 +141,41 @@
       "writing": 7,
       "speaking": 6.5,
       "testDate": "2026-08-20",
-      "certificateUrl": "/test-media/trf-13-erkinjon-voxidjonov.jpg",
-      "quoteEn": null
+      "certificateUrl": "/test-media/trf-13-erkinjon-voxidjonov-note.jpg",
+      "quoteEn": "A huge thank you to my teacher, Davronbek Nabiyev! Your guidance, knowledge and dedication played a huge role in my IELTS journey, and I'm proud to have achieved an overall 7.5! Thank you for believing in me, teacher!"
+    },
+    {
+      "studentName": "Oybek Zikirillayev",
+      "overallBand": 7.5,
+      "listening": 8.5,
+      "reading": 7,
+      "writing": 7,
+      "speaking": 7,
+      "testDate": "2026-10-15",
+      "certificateUrl": "/test-media/trf-48-oybek-zikirillayev.jpg",
+      "quoteEn": "I truly appreciate everything you did. Your dedication, guidance and encouragement always kept me motivated. I'll never regret choosing you — thank you, my dear teacher Nabiyev Davronbek."
+    },
+    {
+      "studentName": "Oybek Zikirillayev",
+      "overallBand": 7.5,
+      "listening": 8.5,
+      "reading": 8,
+      "writing": 7,
+      "speaking": 7,
+      "testDate": "2026-10-15",
+      "certificateUrl": "/test-media/trf-50-oybek-zikirillayev-reading-retake.jpg",
+      "quoteEn": "Your impact goes far beyond the classroom. You have made learning an enjoyable experience and encouraged me to aim higher. It has been a privilege to learn from you."
+    },
+    {
+      "studentName": "Madina Khudoybokova",
+      "overallBand": 7.5,
+      "listening": 7.5,
+      "reading": 8.5,
+      "writing": 6.5,
+      "speaking": 7,
+      "testDate": "2026-10-30",
+      "certificateUrl": "/test-media/trf-49-madina-khudoybokova.jpg",
+      "quoteEn": "Thank you, Davron Nabiev, for your dedication, kind support and inspiring lessons. You always motivate me to do my best and believe in my potential. Truly appreciate you!"
     },
     {
       "studentName": "Munavvarabonu Karimova",
@@ -163,8 +196,8 @@
       "writing": 6.5,
       "speaking": 6.5,
       "testDate": "2025-02-02",
-      "certificateUrl": "/test-media/trf-15-islomjon-isoqov.jpg",
-      "quoteEn": null
+      "certificateUrl": "/test-media/trf-15-islomjon-isoqov-note.jpg",
+      "quoteEn": "To begin with, Everest's been an amazing place for my IELTS journey! Huge thanks to my teacher, Mr Davron — without his effort and the supportive environment this place offers, I simply wouldn't be holding this certificate. Wishing the best to all IELTS warriors here. Trust the process!"
     },
     {
       "studentName": "Nigora Abdumannopova",
@@ -306,8 +339,8 @@
       "writing": 6,
       "speaking": 6,
       "testDate": "2026-07-31",
-      "certificateUrl": "/test-media/trf-28-sevinch-jalilova.jpg",
-      "quoteEn": null
+      "certificateUrl": "/test-media/trf-28-sevinch-jalilova-note.jpg",
+      "quoteEn": "Thank you for all your dedication to making us even better, just as we wanted. I'm really grateful for being your student and achiever. Thanks a lot, Mr Davron!"
     },
     {
       "studentName": "Umidjon Ismailov",
@@ -317,8 +350,8 @@
       "writing": 6.5,
       "speaking": 7,
       "testDate": "2026-07-30",
-      "certificateUrl": "/test-media/trf-29-umidjon-ismailov.jpg",
-      "quoteEn": null
+      "certificateUrl": "/test-media/trf-29-umidjon-ismailov-note.jpg",
+      "quoteEn": "I wanted to express my deepest gratitude for your incredible patience, support and excellent lessons. You are not just a teacher, but a true mentor who always motivated me not to give up. Thank you for your hard work and for believing in me even when I had doubts about taking risks."
     },
     {
       "studentName": "Ezoza Eshmuradova",
@@ -328,8 +361,195 @@
       "writing": 6,
       "speaking": 6.5,
       "testDate": "2026-08-16",
-      "certificateUrl": "/test-media/trf-30-ezoza-eshmuradova.jpg",
+      "certificateUrl": "/test-media/trf-30-ezoza-eshmuradova-note.jpg",
+      "quoteEn": "My name is Ezoza. I got 7 in the exam because of my teacher. I am very glad. I learned so much practical knowledge there and achieved this result. For this amazing score, I want to express my appreciation to my teacher!"
+    },
+    {
+      "studentName": "Mohizar Adizova",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 8,
+      "writing": 6,
+      "speaking": 6,
+      "testDate": "2026-08-16",
+      "certificateUrl": "/test-media/trf-31-mohizar-adizova.jpg",
       "quoteEn": null
+    },
+    {
+      "studentName": "Nozila Usmonnazarova",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 7.5,
+      "writing": 7,
+      "speaking": 6,
+      "testDate": "2025-08-04",
+      "certificateUrl": "/test-media/trf-32-nozila-usmonnazarova.jpg",
+      "quoteEn": "Thank you for being such an inspiring and dedicated mentor. Your patience, guidance and support have made a big difference in my learning journey. I truly appreciate all your hard work and encouragement."
+    },
+    {
+      "studentName": "Abror Asrorov",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 7.5,
+      "writing": 6,
+      "speaking": 6,
+      "testDate": "2026-08-16",
+      "certificateUrl": "/test-media/trf-33-abror-asrorov.jpg",
+      "quoteEn": "Thank you for being such an inspiring and dedicated mentor. Your patience, guidance and support have made a big difference in my learning journey. I truly appreciate all your hard work and encouragement."
+    },
+    {
+      "studentName": "Jasminabonu Rakhmatillaeva",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 8.5,
+      "writing": 6,
+      "speaking": 6,
+      "testDate": "2026-07-30",
+      "certificateUrl": "/test-media/trf-34-jasminabonu-rakhmatillaeva.jpg",
+      "quoteEn": "I truly appreciate everything you did. Your dedication, guidance, encouragement and especially your sense of humour always kept me motivated. I think you are the best teacher that I have ever met. Thank you, my dear teacher Davronbek Nabiyev."
+    },
+    {
+      "studentName": "Behruz Abdusamatov",
+      "overallBand": 7,
+      "listening": 7,
+      "reading": 8,
+      "writing": 7,
+      "speaking": 6,
+      "testDate": "2026-08-22",
+      "certificateUrl": "/test-media/trf-35-behruz-abdusamatov.jpg",
+      "quoteEn": "I've never seen an inspiring and dedicated teacher like you. During my IELTS journey, there were times when I felt completely demotivated and could not see the way forward. You guided me through those difficult moments and showed me the right direction. I'm truly grateful for everything you've done for me."
+    },
+    {
+      "studentName": "Xusan Maxkamov",
+      "overallBand": 7,
+      "listening": 7.5,
+      "reading": 7,
+      "writing": 7,
+      "speaking": 7,
+      "testDate": "2026-09-19",
+      "certificateUrl": "/test-media/trf-36-xusan-maxkamov.jpg",
+      "quoteEn": "I'm truly grateful for your patience, support and dedication throughout this journey. You've inspired me to keep improving every day, and I'll always appreciate everything you've taught me. I promise I'll come back with an even stronger result in the future! Thank you, Mr Davronbek Nabiev."
+    },
+    {
+      "studentName": "Dilnura Reyimbayeva",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 6.5,
+      "writing": 6.5,
+      "speaking": 6,
+      "testDate": "2026-07-20",
+      "certificateUrl": "/test-media/trf-37-dilnura-reyimbayeva.jpg",
+      "quoteEn": "I'm truly grateful to my teacher, Davronbek Nabiev, for his support and valuable knowledge that helped me achieve my IELTS goals."
+    },
+    {
+      "studentName": "Osiyo Pardaeva",
+      "overallBand": 7,
+      "listening": 7,
+      "reading": 7.5,
+      "writing": 7,
+      "speaking": 7,
+      "testDate": "2026-09-15",
+      "certificateUrl": "/test-media/trf-38-osiyo-pardaeva.jpg",
+      "quoteEn": "Thank you for helping me achieve this result. Your teaching style helped me stay motivated throughout this journey. I truly appreciate all your effort and encouragement. I'll never be able to find a teacher like you again. Thank you for everything, Nabiyev Davronbek."
+    },
+    {
+      "studentName": "Sherali Usmonjonov",
+      "overallBand": 7,
+      "listening": 7.5,
+      "reading": 6.5,
+      "writing": 6.5,
+      "speaking": 6.5,
+      "testDate": "2026-09-29",
+      "certificateUrl": "/test-media/trf-39-sherali-usmonjonov.jpg",
+      "quoteEn": "A special thank you to my teachers, Davronbek and Muzaffarxon. Thank you for your patience and for always pushing me to do better! I learned not only English, but also valuable lessons about life and things far beyond the classroom. Those are lessons I'll carry with me for a long time!"
+    },
+    {
+      "studentName": "Sabina Alisherova",
+      "overallBand": 7,
+      "listening": 7.5,
+      "reading": 7,
+      "writing": 6.5,
+      "speaking": 6,
+      "testDate": "2026-08-16",
+      "certificateUrl": "/test-media/trf-40-sabina-alisherova.jpg",
+      "quoteEn": "A huge thank you to my teacher, Davronbek, for all the support, patience and guidance throughout my IELTS preparation. I truly appreciate all your effort and encouragement. I'm really grateful to have had you as my teacher!"
+    },
+    {
+      "studentName": "Nuriddin Ibrohimov",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 8.5,
+      "writing": 6,
+      "speaking": 6,
+      "testDate": "2026-08-16",
+      "certificateUrl": "/test-media/trf-41-nuriddin-ibrohimov.jpg",
+      "quoteEn": "I'm really grateful to my teacher Davronbek Nabiyev. His advice and lessons really helped me to achieve such a great result, and I'm proud to have achieved this result."
+    },
+    {
+      "studentName": "Odinaxon Mavlonxonova",
+      "overallBand": 7,
+      "listening": 7,
+      "reading": 8,
+      "writing": 5.5,
+      "speaking": 6.5,
+      "testDate": "2026-08-16",
+      "certificateUrl": "/test-media/trf-42-odinaxon-mavlonxonova.jpg",
+      "quoteEn": "I truly appreciate everything you have done for me. Your dedication, patience, guidance and constant encouragement have meant more to me than I can put into words. Thank you for believing in me and for being such an amazing teacher!"
+    },
+    {
+      "studentName": "Ozoda Hoshimova",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 8.5,
+      "writing": 6,
+      "speaking": 6,
+      "testDate": "2026-09-01",
+      "certificateUrl": "/test-media/trf-43-ozoda-hoshimova.jpg",
+      "quoteEn": "My IELTS journey at Everest Learning Centre was shaped by my teacher Mr Davron and his assistants. Their feedback and encouragement helped me develop my skills, broaden my knowledge and ultimately get this certificate. Huge thanks to you all for your support throughout this journey!"
+    },
+    {
+      "studentName": "Bekzod Ortiqov",
+      "overallBand": 7,
+      "listening": 6.5,
+      "reading": 7,
+      "writing": 6.5,
+      "speaking": 7,
+      "testDate": "2026-08-28",
+      "certificateUrl": "/test-media/trf-44-bekzod-ortiqov.jpg",
+      "quoteEn": "I am really grateful that I had a wonderful IELTS journey with Mr Davronbek Nabiyev. His methods and approach to lessons are dedicated to achieving each student's dream score."
+    },
+    {
+      "studentName": "Zebo Abdujabborova",
+      "overallBand": 7,
+      "listening": 8,
+      "reading": 6.5,
+      "writing": 6.5,
+      "speaking": 6.5,
+      "testDate": "2026-07-30",
+      "certificateUrl": "/test-media/trf-45-zebo-abdujabborova.jpg",
+      "quoteEn": "Thank you, Mr Davronbek Nabiyev, for your support, patience and for always pushing me to do my best. I'm truly grateful to have had you as my teacher. This achievement is also yours."
+    },
+    {
+      "studentName": "Erkinjon Voxidjonov",
+      "overallBand": 7,
+      "listening": 8.5,
+      "reading": 7,
+      "writing": 7,
+      "speaking": 6,
+      "testDate": "2026-08-20",
+      "certificateUrl": "/test-media/trf-46-erkinjon-voxidjonov-first-sitting.jpg",
+      "quoteEn": "A huge thank you to my teacher, Davronbek Nabiyev! Your guidance, knowledge and dedication played a huge role in my IELTS journey, and I'm proud to have achieved this result. Thank you for believing in me, teacher."
+    },
+    {
+      "studentName": "Mavridaxon Majitxanova",
+      "overallBand": 7,
+      "listening": 7.5,
+      "reading": 8.5,
+      "writing": 6,
+      "speaking": 6.5,
+      "testDate": "2026-08-25",
+      "certificateUrl": "/test-media/trf-47-mavridaxon-majitxanova.jpg",
+      "quoteEn": "Thank you from the bottom of my heart for teaching me IELTS and guiding me towards my goals. Thank you for being such a wonderful teacher! I wish you good health, happiness and continued success!"
     }
   ]
 }
