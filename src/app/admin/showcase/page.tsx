@@ -75,8 +75,8 @@ export default async function ShowcaseAdminPage() {
           <Link href="/results" className="font-semibold text-brand-blue hover:underline">
             /results
           </Link>
-          . Hidden rows stay saved but are not published. The arrows set the home page order;
-          the results page leads with the highest band and only uses this order to break a tie.
+          . Hidden rows stay saved but are not published. The arrows set the order on both pages:
+          the home page shows the first eight of each list, and /results shows them all.
         </>
       }
     >

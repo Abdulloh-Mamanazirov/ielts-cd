@@ -3,18 +3,28 @@ import { AdminPage, EmptyState } from "@/components/admin/AdminPage";
 import { prisma } from "@/lib/db";
 import { cn } from "@/lib/utils";
 
+const SHOWN = 60;
+
 export default async function MarkingQueuePage() {
+  const queue = {
+    status: "SUBMITTED" as const,
+    // Only work the student asked to have marked. Practice they finished on
+    // their own is theirs, not a job for the queue.
+    reviewRequested: true,
+    test: { skill: { in: ["WRITING" as const, "SPEAKING" as const] } },
+  };
+
+  // The list stops at SHOWN, so the counts come from the database, not from it.
+  const [waiting, total] = await Promise.all([
+    prisma.attempt.count({ where: { ...queue, band: null } }),
+    prisma.attempt.count({ where: queue }),
+  ]);
+
   const attempts = await prisma.attempt.findMany({
-    where: {
-      status: "SUBMITTED",
-      // Only work the student asked to have marked. Practice they finished on
-      // their own is theirs, not a job for the queue.
-      reviewRequested: true,
-      test: { skill: { in: ["WRITING", "SPEAKING"] } },
-    },
+    where: queue,
     // Unmarked first, then oldest first — a queue, not a feed.
     orderBy: [{ band: { sort: "asc", nulls: "first" } }, { submittedAt: "asc" }],
-    take: 60,
+    take: SHOWN,
     select: {
       id: true,
       band: true,
@@ -27,14 +37,19 @@ export default async function MarkingQueuePage() {
     },
   });
 
-  const waiting = attempts.filter((attempt) => attempt.band === null);
-
   return (
     <AdminPage
       eyebrow="MARKING"
-      title={waiting.length === 0 ? "Nothing waiting." : `${waiting.length} to mark.`}
+      title={waiting === 0 ? "Nothing waiting." : `${waiting} to mark.`}
       subtitle="Writing and speaking are marked by you. A band here is what puts the result on the student's dashboard and into any full mock it belongs to."
     >
+      {attempts.length > 0 && (
+        <p className="mb-3 text-xs tabular-nums text-ink-subtle">
+          {total > attempts.length
+            ? `Showing ${attempts.length} of ${total} · unmarked first, then oldest first.`
+            : `${total} in the queue · unmarked first, then oldest first.`}
+        </p>
+      )}
       {attempts.length === 0 ? (
         <EmptyState>No writing or speaking has been submitted yet.</EmptyState>
       ) : (

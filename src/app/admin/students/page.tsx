@@ -53,8 +53,16 @@ const MOCK_FILTERS = [
   { value: "none", label: "Never sat one" },
 ];
 
-export default async function StudentsPage({ searchParams }: { searchParams: Promise<Filters> }) {
-  const filters = await searchParams;
+const PAGE_SIZE = 100;
+
+export default async function StudentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Filters & { page?: string }>;
+}) {
+  // The page number stays out of `filters`, so changing a filter or searching
+  // starts again from page 1.
+  const { page: pageParam, ...filters } = await searchParams;
   const { q, plan, student, source, mocks, invited } = filters;
 
   const where: Prisma.UserWhereInput = { role: "STUDENT" };
@@ -92,12 +100,17 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   if (invited === "some") where.referrals = { some: { status: "JOINED" } };
   if (invited === "goal") where.referralGoalAt = { not: null };
 
-  const referral = await loadReferralSettings();
+  const [referral, total] = await Promise.all([loadReferralSettings(), prisma.user.count({ where })]);
+
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Number.parseInt(pageParam ?? "", 10) || 1));
 
   const students = await prisma.user.findMany({
     where,
-    orderBy: [{ createdAt: "desc" }],
-    take: 300,
+    // The id breaks ties, so a student never shows on two pages or on none.
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
     select: {
       id: true,
       fullName: true,
@@ -155,7 +168,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   return (
     <AdminPage
       eyebrow="STUDENTS"
-      title={`${rows.length} student${rows.length === 1 ? "" : "s"}.`}
+      title={`${total} student${total === 1 ? "" : "s"}.`}
       subtitle="Edit a student to change their name, phone, plan and mock allowance. Changes take effect on their next request."
     >
       <form method="get" className="mb-4 flex flex-wrap items-center gap-2">
@@ -190,18 +203,103 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       {rows.length === 0 ? (
         <EmptyState>No student matches these filters.</EmptyState>
       ) : (
-        <ul className="space-y-px bg-rule">
-          {rows.map((row) => (
-            <StudentRow
-              key={row.id}
-              student={row}
-              referralGoal={referral.goal}
-              referralHoldDays={referral.holdDays}
-            />
-          ))}
-        </ul>
+        <>
+          <Pager page={page} pages={pages} total={total} shown={rows.length} filters={filters} />
+          <ul className="space-y-px bg-rule">
+            {rows.map((row) => (
+              <StudentRow
+                key={row.id}
+                student={row}
+                referralGoal={referral.goal}
+                referralHoldDays={referral.holdDays}
+              />
+            ))}
+          </ul>
+          {pages > 1 && (
+            <Pager page={page} pages={pages} total={total} shown={rows.length} filters={filters} />
+          )}
+        </>
       )}
     </AdminPage>
+  );
+}
+
+function studentsHref(filters: Filters, page: number): string {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) params.set(key, value);
+  }
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query ? `/admin/students?${query}` : "/admin/students";
+}
+
+/** The pages to offer: the first, the last, and two either side of this one. */
+function pageNumbers(page: number, pages: number): Array<number | "gap"> {
+  const wanted = new Set([1, pages, page - 2, page - 1, page, page + 1, page + 2]);
+  const sorted = [...wanted].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  const out: Array<number | "gap"> = [];
+  for (const [index, n] of sorted.entries()) {
+    if (index > 0 && n - sorted[index - 1] > 1) out.push("gap");
+    out.push(n);
+  }
+  return out;
+}
+
+function Pager({
+  page,
+  pages,
+  total,
+  shown,
+  filters,
+}: {
+  page: number;
+  pages: number;
+  total: number;
+  shown: number;
+  filters: Filters;
+}) {
+  const first = (page - 1) * PAGE_SIZE + 1;
+  const link = "rounded-[7px] px-2.5 py-1.5 text-[11.5px] font-bold tabular-nums transition";
+
+  return (
+    <nav aria-label="Pages" className="my-3 flex flex-wrap items-center justify-between gap-3">
+      <p className="text-xs tabular-nums text-ink-subtle">
+        {first}–{first + shown - 1} of {total}
+        {pages > 1 && ` · page ${page} of ${pages}`}
+      </p>
+
+      {pages > 1 && (
+        <div className="flex flex-wrap items-center gap-1">
+          {page > 1 ? (
+            <Link href={studentsHref(filters, page - 1)} className={cn(link, "bg-white text-ink-muted hover:bg-ink/10")}>
+              ← Newer
+            </Link>
+          ) : null}
+          {pageNumbers(page, pages).map((entry, index) =>
+            entry === "gap" ? (
+              <span key={`gap-${index}`} className="px-1 text-xs text-ink-subtle">
+                …
+              </span>
+            ) : (
+              <Link
+                key={entry}
+                href={studentsHref(filters, entry)}
+                aria-current={entry === page ? "page" : undefined}
+                className={cn(link, entry === page ? "bg-ink text-white" : "bg-white text-ink-muted hover:bg-ink/10")}
+              >
+                {entry}
+              </Link>
+            ),
+          )}
+          {page < pages ? (
+            <Link href={studentsHref(filters, page + 1)} className={cn(link, "bg-white text-ink-muted hover:bg-ink/10")}>
+              Older →
+            </Link>
+          ) : null}
+        </div>
+      )}
+    </nav>
   );
 }
 

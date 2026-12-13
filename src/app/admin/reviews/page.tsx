@@ -2,11 +2,16 @@ import { AdminPage, EmptyState } from "@/components/admin/AdminPage";
 import { ReviewDecision } from "@/components/admin/ReviewDecision";
 import { prisma } from "@/lib/db";
 
+const SHOWN = 100;
+
 export default async function AnswerReviewsPage() {
+  // The list stops at SHOWN, so the total comes from the database, not from it.
+  const total = await prisma.answerReview.count({ where: { status: "PENDING" } });
+
   const reviews = await prisma.answerReview.findMany({
     where: { status: "PENDING" },
     orderBy: [{ occurrences: "desc" }, { createdAt: "asc" }],
-    take: 100,
+    take: SHOWN,
     select: {
       id: true,
       questionNumber: true,
@@ -20,9 +25,14 @@ export default async function AnswerReviewsPage() {
   return (
     <AdminPage
       eyebrow="ANSWER REVIEWS"
-      title={reviews.length === 0 ? "Nothing to review." : `${reviews.length} to decide.`}
+      title={total === 0 ? "Nothing to review." : `${total} to decide.`}
       subtitle="Typed answers the grader marked wrong, grouped by how many students gave them. Accepting one adds it to the answer key for every future sitting; attempts already marked are left alone."
     >
+      {total > reviews.length && (
+        <p className="mb-3 text-xs tabular-nums text-ink-subtle">
+          Showing the {reviews.length} given by the most students, of {total}. Deciding one brings the next into the list.
+        </p>
+      )}
       {reviews.length === 0 ? (
         <EmptyState>
           No unrecognised answers are waiting. They appear here as students sit tests.
