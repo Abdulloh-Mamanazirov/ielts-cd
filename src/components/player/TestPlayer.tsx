@@ -474,6 +474,7 @@ export function TestPlayer({
         verdictFor={verdictFor}
         reviewMode={reviewMode}
         onSelectQuestion={goToQuestion}
+        onToggleFlag={handleToggleFlag}
       />
 
       <SubmitDialog

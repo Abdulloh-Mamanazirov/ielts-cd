@@ -58,6 +58,21 @@ function statsOf(run: Run, now: number, dur: number): TypingStats {
   };
 }
 
+/**
+ * Three wrong letters in a row at the cursor. Past that point a student is
+ * almost always a letter ahead or behind the text — one skipped or doubled key
+ * shifts everything after it — so every key they press, right or not, comes
+ * out red. The box stops moving there and says how to get back in step, rather
+ * than painting the rest of the line red.
+ */
+const OUT_OF_STEP = 3;
+function outOfStep(run: Run): boolean {
+  const n = run.typed.length;
+  if (n < OUT_OF_STEP) return false;
+  for (let k = 1; k <= OUT_OF_STEP; k++) if (run.typed[n - k] === run.text[n - k]) return false;
+  return true;
+}
+
 /** Removes the last typed character. */
 function pop(run: Run): Run {
   const i = run.typed.length - 1;
@@ -87,6 +102,8 @@ export function TypeBox(props: TypeBoxProps) {
   });
   const [now, setNow] = useState(0);
   const [focused, setFocused] = useState(false);
+  /** A key the keyboard itself got wrong: Caps Lock on, or a non-English layout. */
+  const [notice, setNotice] = useState<"caps" | "layout" | null>(null);
 
   const boxRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -163,12 +180,32 @@ export function TypeBox(props: TypeBoxProps) {
     const expected = run.text[i];
     if (expected === undefined) return;
 
+    // Not the student's mistake, so not counted as one and the cursor stays:
+    // a letter of another alphabet means the keyboard has been switched to
+    // another language (Alt+Shift on Windows does it by accident), and the
+    // right letter in the wrong case means Caps Lock. Either one used to turn
+    // every following key red with nothing on screen to say why.
+    if (/[^\x00-\x7f]/.test(ev.key) && /^[\x00-\x7f]$/.test(expected)) {
+      setNotice("layout");
+      return;
+    }
+    if (
+      ev.key !== expected &&
+      ev.getModifierState("CapsLock") &&
+      ev.key.toLowerCase() === expected.toLowerCase() &&
+      expected.toLowerCase() !== expected.toUpperCase()
+    ) {
+      setNotice("caps");
+      return;
+    }
+    if (notice) setNotice(null);
+
     const at = Date.now();
     const ok = ev.key === expected;
     const base = SHIFTMAP[expected] ?? expected.toLowerCase();
     if (base !== " ") props.onKeystroke(base, ok);
 
-    if (strict && !ok) {
+    if (!ok && (strict || outOfStep(run))) {
       // Counted as a mistake, but the cursor stays until the right key comes.
       setRun({ ...run, start: run.start || at, keys: run.keys + 1, errs: run.errs + 1, miss: i });
       setNow(at);
@@ -202,6 +239,15 @@ export function TypeBox(props: TypeBoxProps) {
   const cursor = run.typed.length;
   const chars = [...run.text];
 
+  const warning =
+    notice === "caps"
+      ? "Caps Lock is on. Press Caps Lock to turn it off, then carry on."
+      : notice === "layout"
+        ? "Your keyboard is typing in another language. Switch it to English (on Windows: Alt+Shift, or Windows key+Space), then carry on."
+        : !strict && !run.done && outOfStep(run)
+          ? "Three wrong letters in a row: you may have skipped or doubled a letter. Press Backspace back to the first red letter."
+          : null;
+
   return (
     <div className="dnt-card dnt-type-card">
       <div className="dnt-live">
@@ -219,6 +265,12 @@ export function TypeBox(props: TypeBoxProps) {
         </span>
       </div>
 
+      {warning && (
+        <p className="dnt-warn" role="status">
+          {warning}
+        </p>
+      )}
+
       <div
         ref={boxRef}
         className={`dnt-tbox${focused ? "" : " dnt-blur"}`}
@@ -228,6 +280,10 @@ export function TypeBox(props: TypeBoxProps) {
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onKeyDown={onKeyDown}
+        onKeyUp={(ev) => {
+          // The warning goes as soon as Caps Lock does.
+          if (notice === "caps" && !ev.getModifierState("CapsLock")) setNotice(null);
+        }}
       >
         <div className="dnt-words">
           <div className="dnt-text" ref={trackRef}>

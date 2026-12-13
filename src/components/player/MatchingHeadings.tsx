@@ -23,9 +23,11 @@ import { RichHtml } from "./SlotHtml";
 
 // Cambridge labels the lettered blocks of a passage "Paragraph A" in some books
 // and "Section A" in others; both mean the same thing to the headings board.
-const PARAGRAPH = /(?:paragraph|section)\s+([A-Za-z])\b/i;
+// Some volumes number the paragraphs instead ("Paragraph 1", with the number in
+// bold at the start of each), which works the same way.
+const PARAGRAPH = /(?:paragraph|section)\s+([A-Za-z]|\d{1,2})\b/i;
 
-/** A `matching` group whose every item is "Paragraph A", "Paragraph B", … */
+/** A `matching` group whose every item is "Paragraph A", "Paragraph B", … (or 1, 2, …) */
 export function isMatchingHeadings(group: QuestionGroup): boolean {
   const questions = group.questions ?? [];
   return (

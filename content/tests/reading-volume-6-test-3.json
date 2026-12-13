@@ -19,7 +19,7 @@
             "type": "completion",
             "rubricHtml": "<h3>Questions 1–7</h3>Complete the notes below. Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.",
             "selectCount": 1,
-            "bodyHtml": "<div class=\"notes-title\"><strong>Farming in the ancient world</strong></div><div><p>Prehistoric times – people collected wild plants, and {{1}} to get meat</p><ul><li>11,500 years ago – people began growing crops, probably {{2}}, e.g. rice or corn – people started to domesticate various types of animals</li><li>Creation of a {{3}} led to the exchange of goods and the beginnings of trade, which resulted in the emergence of cities and the growth of {{4}}</li><li>Farmers gradually began using better {{5}} made from different materials</li><li>Systems of providing a supply of {{6}} were invented in Mesopotamia</li><li>{{7}} years ago, a large proportion of people worldwide had become dependent on farming</li></ul></div>",
+            "bodyHtml": "<div class=\"notes-title\"><strong>Farming in the ancient world</strong></div><div><p>Prehistoric times – people collected wild plants, and followed {{1}} migrations to get meat</p><ul><li>11,500 years ago – people began growing crops, probably {{2}}, e.g. rice or corn – people started to domesticate various types of animals</li><li>Creation of a {{3}} led to the exchange of goods and the beginnings of trade, which resulted in the emergence of cities and the growth of {{4}}</li><li>Farmers gradually began using better {{5}} made from different materials</li><li>Systems of providing a supply of {{6}} were invented in Mesopotamia</li><li>{{7}} years ago, a large proportion of people worldwide had become dependent on farming</li></ul></div>",
             "maxWords": 2
           },
           {
@@ -275,8 +275,9 @@
     "answers": {
       "1": {
         "accepted": [
-          "following"
+          "animal"
         ],
+        "explanation": "Before farming, people lived by \"following animal migrations and gathering wild plants\": they followed the migrating animals to hunt them for meat.",
         "evidence": {
           "snippet": "following animal migrations and gathering wild plants"
         }
@@ -515,7 +516,8 @@
       },
       "33": {
         "accepted": [
-          "electrodes"
+          "electrodes",
+          "scalp electrodes"
         ],
         "evidence": {
           "snippet": "he used a network of scalp electrodes"
@@ -566,8 +568,9 @@
       },
       "40": {
         "accepted": [
-          "FALSE"
+          "NOT GIVEN"
         ],
+        "explanation": "The passage names spatial awareness and language as two separate creative skills, each tied to its own part of the brain, but it never says that one matters more than the other.",
         "evidence": {
           "snippet": "whatever the skill, it is limited to some extent to a particular brain part"
         }

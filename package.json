@@ -18,6 +18,7 @@
     "convert": "tsx scripts/convert/index.ts",
     "audio:upload": "tsx scripts/upload-audio.ts",
     "regrade": "tsx scripts/regrade.ts",
+    "tests:sync": "tsx scripts/sync-tests.ts",
     "telegram:webhook": "tsx scripts/telegram-webhook.ts"
   },
   "dependencies": {

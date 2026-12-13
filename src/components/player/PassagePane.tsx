@@ -173,7 +173,7 @@ export function PassagePane({
         return `<span data-mh-para="${up}"></span>${whole}`;
       };
       source = source.replace(/<[a-z][a-z0-9]*[^>]*\sid="para-([A-Za-z0-9]+)"[^>]*>/g, mark);
-      source = source.replace(/<p>\s*<strong>\s*([A-Za-z])\s*<\/strong>/g, mark);
+      source = source.replace(/<p>\s*<strong>\s*([A-Za-z]|\d{1,2})\s*<\/strong>/g, mark);
     }
 
     const options: HTMLReactParserOptions = {

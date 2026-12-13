@@ -28,6 +28,7 @@ export function QuestionNav({
   verdictFor,
   reviewMode,
   onSelectQuestion,
+  onToggleFlag,
 }: {
   parts: NavPart[];
   activePart: number;
@@ -37,6 +38,8 @@ export function QuestionNav({
   verdictFor: (questionNumber: number) => "correct" | "incorrect" | undefined;
   reviewMode: boolean;
   onSelectQuestion: (question: number) => void;
+  /** Flags the current question: the one way to flag a gap in a sentence or a table. */
+  onToggleFlag?: (question: number) => void;
 }) {
   const all = parts.flatMap((part) => part.questions);
   const at = all.indexOf(activeQuestion);
@@ -123,6 +126,13 @@ export function QuestionNav({
       </div>
 
       <div className="flex flex-none items-center gap-1">
+        {!reviewMode && onToggleFlag && at >= 0 && (
+          <FlagCurrent
+            number={activeQuestion}
+            on={flags.includes(activeQuestion)}
+            onClick={() => onToggleFlag(activeQuestion)}
+          />
+        )}
         <Step
           label="Previous question"
           disabled={previous === null}
@@ -200,6 +210,34 @@ function Chip({
           className="absolute -right-px -top-px h-[6px] w-[6px] rounded-full bg-brand-red ring-2 ring-white"
         />
       )}
+    </button>
+  );
+}
+
+/**
+ * Flag the question you are on. The bookmark beside a multiple-choice question
+ * has nowhere to go in a gap inside a sentence, a table or a flow-chart, so
+ * this one works for every kind: it acts on the current question, the one
+ * boxed in the strip.
+ */
+function FlagCurrent({ number, on, onClick }: { number: number; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      aria-label={on ? `Question ${number} is flagged. Remove the flag` : `Flag question ${number} for review`}
+      className={cn(
+        "mr-1 flex h-[34px] items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-bold transition",
+        on
+          ? "bg-brand-red text-white hover:bg-brand-red/90"
+          : "bg-surface-alt text-ink hover:bg-ink hover:text-white",
+      )}
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden>
+        <path d="M6 3v18l6-4.5 6 4.5V3z" />
+      </svg>
+      <span className="hidden tabular-nums sm:inline">{on ? `Flagged ${number}` : `Flag ${number}`}</span>
     </button>
   );
 }

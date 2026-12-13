@@ -39,9 +39,35 @@ export function AnswerInput({
   // it gives way; a word box reserves a strip on the right for it.
   const showNumber = !filled || !letterOnly;
 
+  const box = cn(
+    "rounded-[3px] bg-white px-2 py-[3px] text-[0.92em] text-ink outline-none transition",
+    "shadow-[inset_0_0_0_1px_rgba(11,17,32,.4)]",
+  );
+
   return (
     <span className="inline-flex items-baseline gap-1.5 align-baseline">
       <span className="relative inline-block">
+        {verdict ? (
+          // Marked: the answer is printed, not put back in a fixed-width field,
+          // which cut a long one off mid-word ("wrong pronunciati") — exactly
+          // the part a student needs to see to understand the mark.
+          <span
+            id={`q${questionNumber}`}
+            className={cn(
+              box,
+              "inline-block max-w-full break-words align-baseline",
+              letterOnly ? "w-12 text-center uppercase" : "min-w-40 pr-7",
+              verdict === "correct" && "bg-ok-soft shadow-[inset_0_0_0_1.5px_#0b7a52]",
+              // Wrong answers are outlined, never filled. A block of red behind a
+              // student's own handwriting reads as a telling-off; the ring, the
+              // strike-through and the correct answer beside it already say it.
+              verdict === "incorrect" &&
+                "text-brand-red-cta line-through shadow-[inset_0_0_0_1.5px_#e10046]",
+            )}
+          >
+            {value || " "}
+          </span>
+        ) : (
         <input
           id={`q${questionNumber}`}
           type="text"
@@ -56,20 +82,14 @@ export function AnswerInput({
           maxLength={letterOnly ? 1 : 60}
           aria-label={`Answer for question ${questionNumber}`}
           className={cn(
-            "rounded-[3px] bg-white px-2 py-[3px] text-[0.92em] text-ink outline-none transition",
-            "shadow-[inset_0_0_0_1px_rgba(11,17,32,.4)]",
+            box,
             "focus:shadow-[inset_0_0_0_2px_#0154f8]",
             letterOnly ? "w-12 text-center uppercase" : "w-40 pr-7",
-            isActive && !verdict && "shadow-[inset_0_0_0_2px_#0154f8]",
-            verdict === "correct" && "bg-ok-soft shadow-[inset_0_0_0_1.5px_#0b7a52]",
-            // Wrong answers are outlined, never filled. A block of red behind a
-            // student's own handwriting reads as a telling-off; the ring, the
-            // strike-through and the correct answer beside it already say it.
-            verdict === "incorrect" &&
-              "text-brand-red-cta line-through shadow-[inset_0_0_0_1.5px_#e10046]",
+            isActive && "shadow-[inset_0_0_0_2px_#0154f8]",
             disabled && "cursor-default",
           )}
         />
+        )}
 
         {showNumber && (
           <span

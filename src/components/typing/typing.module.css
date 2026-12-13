@@ -165,6 +165,7 @@
 .root :global(.dnt-blurmsg){position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink);pointer-events:none}
 .root :global(.dnt-tbox):not(:global(.dnt-blur)) :global(.dnt-blurmsg){display:none}
 .root :global(.dnt-hint){display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.root :global(.dnt-warn){margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--bad);border-radius:8px;background:var(--bad-soft);font-size:15px;font-weight:600;line-height:1.45}
 
 /* ---------- keyboard ---------- */
 .root :global(.dnt-kb){display:flex;flex-direction:column;gap:5px;align-items:safe center;user-select:none;overflow-x:auto;padding:4px 0}

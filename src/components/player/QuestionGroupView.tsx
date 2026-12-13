@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 
+import { choiceRubric } from "@/lib/tests/rubric";
 import type { QuestionGroup } from "@/lib/tests/schema";
 import { cn } from "@/lib/utils";
 import { AnswerInput } from "./AnswerInput";
@@ -71,10 +72,7 @@ export function QuestionGroupView(props: GroupViewProps) {
       {/* The rubric is set as plain exam prose — no rule, no tint, no shrunken
           grey. In the real test the instructions read at the same weight as the
           questions, and students are told to read them that carefully. */}
-      <RichHtml
-        html={group.rubricHtml}
-        className="mb-4 text-[0.95em] leading-relaxed text-ink [&_h3]:mb-1.5 [&_h3]:text-[1.08em] [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-1.5 [&_strong]:font-bold [&_strong]:text-ink"
-      />
+      <Rubric group={group} />
 
       {group.type === "map_labeling" ? (
         <MapLabelling {...props} />
@@ -85,6 +83,21 @@ export function QuestionGroupView(props: GroupViewProps) {
       ) : isDragBoard(group) ? (
         // The board draws its own answer box, so no separate word bank above it.
         <MatchingBoard {...props} />
+      ) : group.bodyHtml && group.wordBank && group.wordBank.length > 0 ? (
+        // Gaps answered from a lettered list (a flow-chart, a summary): where
+        // there is room — a listening test, which has the full width — the list
+        // sits beside the gaps and stays put while they scroll, so a student
+        // reads across rather than up and down. Narrower, it goes on top.
+        <div className="@container">
+          <div className="grid @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @4xl:items-start @4xl:gap-8">
+            <div className="@4xl:sticky @4xl:top-0 @4xl:order-2">
+              <WordBank group={group} armed={armed} onArm={setArmed} disabled={props.reviewMode} />
+            </div>
+            <div className="@4xl:order-1">
+              <CompletionBody {...props} armed={armed} onPlaced={() => setArmed(null)} />
+            </div>
+          </div>
+        </div>
       ) : (
         <>
           {group.wordBank && group.wordBank.length > 0 && (
@@ -98,6 +111,82 @@ export function QuestionGroupView(props: GroupViewProps) {
         </>
       )}
     </section>
+  );
+}
+
+const RUBRIC_TEXT = "mb-4 text-[0.95em] leading-relaxed text-ink";
+
+/**
+ * The group's instructions. TRUE/FALSE and YES/NO groups are set the way the
+ * exam sets them — each choice on its own line with what it means — whatever
+ * shape the source stored them in (see lib/tests/rubric). Everything else is
+ * the stored HTML as it is.
+ */
+function Rubric({ group }: { group: QuestionGroup }) {
+  const choices = choiceRubric(group);
+
+  if (!choices) {
+    return (
+      <RichHtml
+        html={group.rubricHtml}
+        className={cn(
+          RUBRIC_TEXT,
+          "[&_h3]:mb-1.5 [&_h3]:text-[1.08em] [&_h3]:font-bold [&_h3]:text-ink [&_p]:mt-1.5 [&_strong]:font-bold [&_strong]:text-ink",
+        )}
+      />
+    );
+  }
+
+  return (
+    <div className={RUBRIC_TEXT}>
+      <h3 className="mb-1.5 text-[1.08em] font-bold">{choices.heading}</h3>
+      {choices.question && <p className="mt-1.5">{choices.question}</p>}
+      <p className="mt-1.5">Choose</p>
+      <table className="mt-1">
+        <tbody>
+          {choices.rows.map((row) => (
+            <tr key={row.choice}>
+              <th scope="row" className="whitespace-nowrap py-0.5 pr-6 text-left align-top font-bold">
+                {row.choice}
+              </th>
+              <td className="py-0.5">{row.meaning}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The bookmark that flags a question to come back to; filled once flagged. */
+export function FlagToggle({
+  number,
+  on,
+  onToggle,
+  className,
+}: {
+  number: number;
+  on: boolean;
+  onToggle: (questionNumber: number) => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onToggle(number)}
+      aria-pressed={on}
+      aria-label={`Flag question ${number} for review`}
+      title={on ? "Flagged — click to remove" : "Flag for review"}
+      className={cn(
+        "flex h-7 w-7 flex-none items-center justify-center rounded transition",
+        on ? "bg-brand-red text-white" : "text-ink-faint hover:bg-surface-alt hover:text-ink-muted",
+        className,
+      )}
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden>
+        <path d="M6 3v18l6-4.5 6 4.5V3z" />
+      </svg>
+    </button>
   );
 }
 
@@ -136,11 +225,13 @@ function QuestionNumber({
 function MapLabelling({
   group,
   answers,
+  flags,
   activeQuestion,
   reviewMode,
   reviewFor,
   onAnswer,
   onFocusQuestion,
+  onToggleFlag,
 }: GroupViewProps) {
   const letters = (group.wordBank ?? []).map((item) => item.letter);
 
@@ -165,7 +256,7 @@ function MapLabelling({
             letters start at the same place however long the place name is.
             Narrower, each row wraps its letters under the name instead. */}
         <div className="@container/labels">
-          <ol className="flex flex-col gap-y-1.5 @lg/labels:grid @lg/labels:grid-cols-[auto_minmax(0,max-content)_1fr]">
+          <ol className="flex flex-col gap-y-1.5 @lg/labels:grid @lg/labels:grid-cols-[auto_minmax(0,max-content)_1fr_auto]">
             {group.questions?.map((question) => {
               const review = reviewFor(question.number);
               const value = (answers[String(question.number)] ?? "").toUpperCase();
@@ -175,7 +266,7 @@ function MapLabelling({
                   key={question.number}
                   id={`q${question.number}`}
                   className={cn(
-                    "relative flex flex-wrap items-center gap-3 rounded-md py-1.5 transition @lg/labels:col-span-3 @lg/labels:grid @lg/labels:grid-cols-subgrid @lg/labels:gap-y-1",
+                    "relative flex flex-wrap items-center gap-3 rounded-md py-1.5 transition @lg/labels:col-span-4 @lg/labels:grid @lg/labels:grid-cols-subgrid @lg/labels:gap-y-1",
                     review?.correct && "bg-ok-soft px-2",
                     review && !review.correct && "bg-bad-soft px-2",
                   )}
@@ -227,8 +318,17 @@ function MapLabelling({
                     })}
                   </span>
 
+                  {!reviewMode && (
+                    <FlagToggle
+                      number={question.number}
+                      on={flags.includes(question.number)}
+                      onToggle={onToggleFlag}
+                      className="ml-auto"
+                    />
+                  )}
+
                   {review && !review.correct && (
-                    <span className="w-full text-xs font-bold text-ok @lg/labels:col-span-3">
+                    <span className="w-full text-xs font-bold text-ok @lg/labels:col-span-4">
                       Correct answer: {review.expected}
                     </span>
                   )}
@@ -267,8 +367,11 @@ function WordBank({
   onArm: (letter: string | null) => void;
   disabled: boolean;
 }) {
+  // Two columns only where the list itself has the room: beside the gaps it is
+  // a narrow column, and two there would wrap every option onto two lines.
   return (
-    <ul className="mb-5 grid gap-x-6 gap-y-1.5 rounded-md bg-surface-alt px-4 py-3.5 text-[0.95em] sm:grid-cols-2">
+    <div className="@container/bank">
+    <ul className="mb-5 grid gap-x-6 gap-y-1.5 rounded-md bg-surface-alt px-4 py-3.5 text-[0.95em] @lg/bank:grid-cols-2">
       {group.wordBank?.map((item) => {
         // Same guard as AnswerOption: never print the control letter twice when
         // a source stores it as the entry's whole text.
@@ -311,6 +414,7 @@ function WordBank({
         );
       })}
     </ul>
+    </div>
   );
 }
 
@@ -492,22 +596,7 @@ function QuestionItem({
         {textHtml && <RichHtml html={textHtml} className="flex-1 leading-relaxed text-ink" />}
 
         {!reviewMode && (
-          <button
-            type="button"
-            onClick={() => onToggleFlag(number)}
-            aria-pressed={flags.includes(number)}
-            aria-label={`Flag question ${number} for review`}
-            className={cn(
-              "flex h-7 w-7 flex-none items-center justify-center rounded transition",
-              flags.includes(number)
-                ? "bg-brand-red text-white"
-                : "text-ink-faint hover:bg-surface-alt hover:text-ink-muted",
-            )}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill={flags.includes(number) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden>
-              <path d="M6 3v18l6-4.5 6 4.5V3z" />
-            </svg>
-          </button>
+          <FlagToggle number={number} on={flags.includes(number)} onToggle={onToggleFlag} />
         )}
       </div>
 

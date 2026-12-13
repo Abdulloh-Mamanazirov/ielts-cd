@@ -52,7 +52,7 @@
             "type": "completion",
             "rubricHtml": "<h3>Questions 11–13</h3><p>Complete the sentences below.</p><p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>",
             "selectCount": 1,
-            "bodyHtml": "<div class=\"summary\"><p>The colour of the two objects shown to Alex was {{11}}.</p><p>Alex recognised a {{12}} mistake in a younger bird’s speech.</p><p>Pepperberg says Alex behaves like {{13}}.</p></div>",
+            "bodyHtml": "<div class=\"summary\"><p>The colour of the two objects shown to Alex was {{11}}.</p><p>Alex recognised a {{12}} mistake in a younger bird’s speech.</p><p>Pepperberg says Alex behaves like a {{13}}.</p></div>",
             "maxWords": 1
           }
         ]
